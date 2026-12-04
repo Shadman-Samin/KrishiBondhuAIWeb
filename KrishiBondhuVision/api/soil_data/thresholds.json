@@ -1,0 +1,21 @@
+{
+  "_note": "SAMPLE CONFIGURATION, NOT AGRONOMIST VERIFIED. TODO: replace with method-specific SRDI/BARC thresholds and a validated soil-health rubric before field use. Upper bounds are exclusive.",
+  "version": 1,
+  "is_sample": true,
+  "levels": {
+    "nitrogen": {"unit": "total_pct", "bounds": [0.12, 0.24, 0.36], "ideal": [0.12, 0.36]},
+    "phosphorus": {"unit": "mg/kg", "bounds": [10, 20, 30], "ideal": [10, 30]},
+    "potassium": {"unit": "cmol/kg", "bounds": [0.12, 0.24, 0.36], "ideal": [0.12, 0.36]},
+    "organic_matter": {"unit": "%", "bounds": [1.5, 3, 5], "ideal": [3, 5]}
+  },
+  "acidity": {"strongly_acidic_below": 5, "acidic_below": 5.5, "alkaline_above": 7.5, "ideal": [5.5, 7.5]},
+  "score": {
+    "level_points": {"low": 35, "medium": 70, "high": 100, "very_high": 75},
+    "acidity_points": {"strongly_acidic": 20, "acidic": 55, "balanced": 100, "alkaline": 50},
+    "weights": {"acidity": 1, "nitrogen": 1, "phosphorus": 1, "potassium": 1, "organic_matter": 1},
+    "minimum_properties": 3,
+    "verdict": {"good_at": 70, "fair_at": 45}
+  },
+  "confidence": {"medium_at": 0.5, "high_at": 0.8, "fallback_cap": 0.4},
+  "units": {"hectare_sqm": 10000, "acre_sqm": 4046.8564224, "decimals_per_acre": 100, "decimals_per_bigha": 33}
+}

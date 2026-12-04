@@ -74,6 +74,10 @@ def get_model():
 
 app = FastAPI(title="KrishiBondhu Disease Detection")
 
+from .soil import router as soil_router
+
+app.include_router(soil_router)
+
 app.add_middleware(
     GZipMiddleware,
     minimum_size=500,

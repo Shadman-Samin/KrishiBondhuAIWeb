@@ -1,0 +1,703 @@
+{
+  "title": "Bangladesh Subnational Administrative Boundaries COD-AB v03",
+  "source_url": "https://data.humdata.org/dataset/cod-ab-bgd",
+  "license": "CC BY 3.0 IGO",
+  "license_url": "https://creativecommons.org/licenses/by/3.0/igo/",
+  "attribution": "Bangladesh Bureau of Statistics (BBS), OCHA Field Information Services Section (FISS), via Humanitarian Data Exchange (HDX)",
+  "valid_on": "2023-05-21",
+  "accessed": "2026-12-04",
+  "transform": "Polygon/MultiPolygon retained; Douglas-Peucker tolerance 0.0001 degrees (~11m north-south); coordinates rounded to 6 decimal places. Approximate at edges. Source centroids must be checked inside polygons before querying.",
+  "counts": {
+    "country": 1,
+    "division": 8,
+    "district": 64,
+    "admin3": 507
+  },
+  "admin3_note": "495 upazilas and 12 city corporations; a dated administrative snapshot, not a current official register.",
+  "names_source": "https://github.com/ifahimreza/bangladesh-geojson",
+  "names_license": "MIT, Copyright (c) 2026 Fahim Reza and contributors",
+  "name_join": "Normalized exact match within district. Unmatched Bangla names retain English; verify spelling and add reviewed translations.",
+  "unmatched_bangla": [
+    {
+      "id": "BD2046",
+      "name_en": "Khagrachhari",
+      "district": "Khagrachhari"
+    },
+    {
+      "id": "BD4572",
+      "name_en": "Netrakona",
+      "district": "Netrakona"
+    },
+    {
+      "id": "BD5070",
+      "name_en": "Chapainababganj",
+      "district": "Chapainababganj"
+    },
+    {
+      "id": "BD5088",
+      "name_en": "Sirajganj",
+      "district": "Sirajganj"
+    },
+    {
+      "id": "BD6058",
+      "name_en": "Moulvibazar",
+      "district": "Moulvibazar"
+    },
+    {
+      "id": "BD20030073",
+      "name_en": "Naikkhongchhari",
+      "district": "Bandarban"
+    },
+    {
+      "id": "BD20120004",
+      "name_en": "Banchharampur",
+      "district": "Brahmanbaria"
+    },
+    {
+      "id": "BD20130049",
+      "name_en": "Hajiganj",
+      "district": "Chandpur"
+    },
+    {
+      "id": "BD20150039",
+      "name_en": "Karnaphuli",
+      "district": "Chattogram"
+    },
+    {
+      "id": "BD20150053",
+      "name_en": "Mirsarai",
+      "district": "Chattogram"
+    },
+    {
+      "id": "BD20190067",
+      "name_en": "Adarsha Sadar",
+      "district": "Cumilla"
+    },
+    {
+      "id": "BD20190018",
+      "name_en": "Burichang",
+      "district": "Cumilla"
+    },
+    {
+      "id": "BD20190073",
+      "name_en": "Lalmai",
+      "district": "Cumilla"
+    },
+    {
+      "id": "BD20190074",
+      "name_en": "Manoharganj",
+      "district": "Cumilla"
+    },
+    {
+      "id": "BD20190033",
+      "name_en": "Sadar Dakkhin",
+      "district": "Cumilla"
+    },
+    {
+      "id": "BD20300014",
+      "name_en": "Chhagalnaiya",
+      "district": "Feni"
+    },
+    {
+      "id": "BD20300025",
+      "name_en": "Daganbhuiyan",
+      "district": "Feni"
+    },
+    {
+      "id": "BD20300041",
+      "name_en": "Fulgazi",
+      "district": "Feni"
+    },
+    {
+      "id": "BD20300051",
+      "name_en": "Parashuram",
+      "district": "Feni"
+    },
+    {
+      "id": "BD20460043",
+      "name_en": "Dighinala",
+      "district": "Khagrachhari"
+    },
+    {
+      "id": "BD20460047",
+      "name_en": "Guimara",
+      "district": "Khagrachhari"
+    },
+    {
+      "id": "BD20460049",
+      "name_en": "Khagrachhari Sadar",
+      "district": "Khagrachhari"
+    },
+    {
+      "id": "BD20460061",
+      "name_en": "Lakkhichhari",
+      "district": "Khagrachhari"
+    },
+    {
+      "id": "BD20460065",
+      "name_en": "Mahalchhari",
+      "district": "Khagrachhari"
+    },
+    {
+      "id": "BD20460067",
+      "name_en": "Manikchhari",
+      "district": "Khagrachhari"
+    },
+    {
+      "id": "BD20460070",
+      "name_en": "Matiranga",
+      "district": "Khagrachhari"
+    },
+    {
+      "id": "BD20460077",
+      "name_en": "Panchhari",
+      "district": "Khagrachhari"
+    },
+    {
+      "id": "BD20460080",
+      "name_en": "Ramgarh",
+      "district": "Khagrachhari"
+    },
+    {
+      "id": "BD20510033",
+      "name_en": "Kamalnagar",
+      "district": "Lakshmipur"
+    },
+    {
+      "id": "BD20750021",
+      "name_en": "Companiganj",
+      "district": "Noakhali"
+    },
+    {
+      "id": "BD20750036",
+      "name_en": "Hatiya",
+      "district": "Noakhali"
+    },
+    {
+      "id": "BD20750047",
+      "name_en": "Kabirhat",
+      "district": "Noakhali"
+    },
+    {
+      "id": "BD20750080",
+      "name_en": "Senbag",
+      "district": "Noakhali"
+    },
+    {
+      "id": "BD20750085",
+      "name_en": "Subarnachar",
+      "district": "Noakhali"
+    },
+    {
+      "id": "BD20840007",
+      "name_en": "Baghaichhari",
+      "district": "Rangamati"
+    },
+    {
+      "id": "BD20840047",
+      "name_en": "Jurachhari",
+      "district": "Rangamati"
+    },
+    {
+      "id": "BD20840025",
+      "name_en": "Kawkhali",
+      "district": "Rangamati"
+    },
+    {
+      "id": "BD20840075",
+      "name_en": "Naniarchar",
+      "district": "Rangamati"
+    },
+    {
+      "id": "BD30290090",
+      "name_en": "Saltha",
+      "district": "Faridpur"
+    },
+    {
+      "id": "BD30330032",
+      "name_en": "Kaliakair",
+      "district": "Gazipur"
+    },
+    {
+      "id": "BD30330086",
+      "name_en": "Sreepur",
+      "district": "Gazipur"
+    },
+    {
+      "id": "BD30480002",
+      "name_en": "Austagram",
+      "district": "Kishoreganj"
+    },
+    {
+      "id": "BD30560078",
+      "name_en": "Shibalay",
+      "district": "Manikganj"
+    },
+    {
+      "id": "BD30590044",
+      "name_en": "Louhajang",
+      "district": "Munshiganj"
+    },
+    {
+      "id": "BD30680052",
+      "name_en": "Manohardi",
+      "district": "Narsingdi"
+    },
+    {
+      "id": "BD30680064",
+      "name_en": "Raipura",
+      "district": "Narsingdi"
+    },
+    {
+      "id": "BD30820029",
+      "name_en": "Goalanda",
+      "district": "Rajbari"
+    },
+    {
+      "id": "BD30860094",
+      "name_en": "Zajira",
+      "district": "Shariatpur"
+    },
+    {
+      "id": "BD30930019",
+      "name_en": "Bhuanpur",
+      "district": "Tangail"
+    },
+    {
+      "id": "BD40010060",
+      "name_en": "Morelganj",
+      "district": "Bagerhat"
+    },
+    {
+      "id": "BD40010077",
+      "name_en": "Sharankhola",
+      "district": "Bagerhat"
+    },
+    {
+      "id": "BD40410009",
+      "name_en": "Bagharpara",
+      "district": "Jashore"
+    },
+    {
+      "id": "BD40440014",
+      "name_en": "Harinakundu",
+      "district": "Jhenaidah"
+    },
+    {
+      "id": "BD40870004",
+      "name_en": "Ashashuni",
+      "district": "Satkhira"
+    },
+    {
+      "id": "BD50100033",
+      "name_en": "Dupchachia",
+      "district": "Bogura"
+    },
+    {
+      "id": "BD50100085",
+      "name_en": "Shajahanpur",
+      "district": "Bogura"
+    },
+    {
+      "id": "BD50700018",
+      "name_en": "Bholahat",
+      "district": "Chapainababganj"
+    },
+    {
+      "id": "BD50700066",
+      "name_en": "Chapainawabganj Sadar",
+      "district": "Chapainababganj"
+    },
+    {
+      "id": "BD50700037",
+      "name_en": "Gomastapur",
+      "district": "Chapainababganj"
+    },
+    {
+      "id": "BD50700056",
+      "name_en": "Nachole",
+      "district": "Chapainababganj"
+    },
+    {
+      "id": "BD50700088",
+      "name_en": "Shibganj",
+      "district": "Chapainababganj"
+    },
+    {
+      "id": "BD50640050",
+      "name_en": "Mahadebpur",
+      "district": "Naogaon"
+    },
+    {
+      "id": "BD50690041",
+      "name_en": "Gurudaspur",
+      "district": "Natore"
+    },
+    {
+      "id": "BD50690055",
+      "name_en": "Naldanga",
+      "district": "Natore"
+    },
+    {
+      "id": "BD50690091",
+      "name_en": "Singra",
+      "district": "Natore"
+    },
+    {
+      "id": "BD50880011",
+      "name_en": "Belkuchi",
+      "district": "Sirajganj"
+    },
+    {
+      "id": "BD50880027",
+      "name_en": "Chouhali",
+      "district": "Sirajganj"
+    },
+    {
+      "id": "BD50880044",
+      "name_en": "Kamarkhanda",
+      "district": "Sirajganj"
+    },
+    {
+      "id": "BD50880050",
+      "name_en": "Kazipur",
+      "district": "Sirajganj"
+    },
+    {
+      "id": "BD50880061",
+      "name_en": "Rayganj",
+      "district": "Sirajganj"
+    },
+    {
+      "id": "BD50880067",
+      "name_en": "Shahjadpur",
+      "district": "Sirajganj"
+    },
+    {
+      "id": "BD50880078",
+      "name_en": "Sirajganj Sadar",
+      "district": "Sirajganj"
+    },
+    {
+      "id": "BD50880089",
+      "name_en": "Tarash",
+      "district": "Sirajganj"
+    },
+    {
+      "id": "BD50880094",
+      "name_en": "Ullapara",
+      "district": "Sirajganj"
+    },
+    {
+      "id": "BD10060051",
+      "name_en": "Barishal Sadar (Kotwali)",
+      "district": "Barishal"
+    },
+    {
+      "id": "BD10060036",
+      "name_en": "Hijla",
+      "district": "Barishal"
+    },
+    {
+      "id": "BD10060094",
+      "name_en": "Ujirpur",
+      "district": "Barishal"
+    },
+    {
+      "id": "BD10090021",
+      "name_en": "Borhanuddin",
+      "district": "Bhola"
+    },
+    {
+      "id": "BD10090065",
+      "name_en": "Monpura",
+      "district": "Bhola"
+    },
+    {
+      "id": "BD10420040",
+      "name_en": "Jhalokathi Sadar",
+      "district": "Jhalokati"
+    },
+    {
+      "id": "BD10420043",
+      "name_en": "Kanthalia",
+      "district": "Jhalokati"
+    },
+    {
+      "id": "BD10420073",
+      "name_en": "Nalchhity",
+      "district": "Jhalokati"
+    },
+    {
+      "id": "BD10790090",
+      "name_en": "Indurkani",
+      "district": "Pirojpur"
+    },
+    {
+      "id": "BD10790047",
+      "name_en": "Kawkhali",
+      "district": "Pirojpur"
+    },
+    {
+      "id": "BD10790087",
+      "name_en": "Nesarabad (Swarupkathi)",
+      "district": "Pirojpur"
+    },
+    {
+      "id": "BD45390007",
+      "name_en": "Bakshiganj",
+      "district": "Jamalpur"
+    },
+    {
+      "id": "BD45610081",
+      "name_en": "Fulpur",
+      "district": "Mymensingh"
+    },
+    {
+      "id": "BD45610022",
+      "name_en": "Gafargaon",
+      "district": "Mymensingh"
+    },
+    {
+      "id": "BD45610023",
+      "name_en": "Gouripur",
+      "district": "Mymensingh"
+    },
+    {
+      "id": "BD45610088",
+      "name_en": "Tarakanda",
+      "district": "Mymensingh"
+    },
+    {
+      "id": "BD45720004",
+      "name_en": "Atpara",
+      "district": "Netrakona"
+    },
+    {
+      "id": "BD45720009",
+      "name_en": "Barhatta",
+      "district": "Netrakona"
+    },
+    {
+      "id": "BD45720018",
+      "name_en": "Durgapur",
+      "district": "Netrakona"
+    },
+    {
+      "id": "BD45720040",
+      "name_en": "Kalmakanda",
+      "district": "Netrakona"
+    },
+    {
+      "id": "BD45720047",
+      "name_en": "Kendua",
+      "district": "Netrakona"
+    },
+    {
+      "id": "BD45720038",
+      "name_en": "Khaliajuri",
+      "district": "Netrakona"
+    },
+    {
+      "id": "BD45720056",
+      "name_en": "Madan",
+      "district": "Netrakona"
+    },
+    {
+      "id": "BD45720063",
+      "name_en": "Mohanganj",
+      "district": "Netrakona"
+    },
+    {
+      "id": "BD45720074",
+      "name_en": "Netrakona Sadar",
+      "district": "Netrakona"
+    },
+    {
+      "id": "BD45720083",
+      "name_en": "Purbadhala",
+      "district": "Netrakona"
+    },
+    {
+      "id": "BD55270017",
+      "name_en": "Birol",
+      "district": "Dinajpur"
+    },
+    {
+      "id": "BD55270038",
+      "name_en": "Fulbari",
+      "district": "Dinajpur"
+    },
+    {
+      "id": "BD55270069",
+      "name_en": "Nababganj",
+      "district": "Dinajpur"
+    },
+    {
+      "id": "BD55490008",
+      "name_en": "Rajibpur",
+      "district": "Kurigram"
+    },
+    {
+      "id": "BD55490079",
+      "name_en": "Roumari",
+      "district": "Kurigram"
+    },
+    {
+      "id": "BD55520055",
+      "name_en": "Lalmonirhat Sadar",
+      "district": "Lalmonirhat"
+    },
+    {
+      "id": "BD55770004",
+      "name_en": "Atowari",
+      "district": "Panchagarh"
+    },
+    {
+      "id": "BD55770090",
+      "name_en": "Tentulia",
+      "district": "Panchagarh"
+    },
+    {
+      "id": "BD55940086",
+      "name_en": "Ranishankail",
+      "district": "Thakurgaon"
+    },
+    {
+      "id": "BD60360011",
+      "name_en": "Baniachong",
+      "district": "Habiganj"
+    },
+    {
+      "id": "BD60580014",
+      "name_en": "Baralekha",
+      "district": "Moulvibazar"
+    },
+    {
+      "id": "BD60580035",
+      "name_en": "Juri",
+      "district": "Moulvibazar"
+    },
+    {
+      "id": "BD60580056",
+      "name_en": "Kamalganj",
+      "district": "Moulvibazar"
+    },
+    {
+      "id": "BD60580065",
+      "name_en": "Kulaura",
+      "district": "Moulvibazar"
+    },
+    {
+      "id": "BD60580074",
+      "name_en": "Moulvibazar Sadar",
+      "district": "Moulvibazar"
+    },
+    {
+      "id": "BD60580080",
+      "name_en": "Rajnagar",
+      "district": "Moulvibazar"
+    },
+    {
+      "id": "BD60580083",
+      "name_en": "Sreemangal",
+      "district": "Moulvibazar"
+    },
+    {
+      "id": "BD60900018",
+      "name_en": "Bishwambharpur",
+      "district": "Sunamganj"
+    },
+    {
+      "id": "BD60900032",
+      "name_en": "Dharmapasha",
+      "district": "Sunamganj"
+    },
+    {
+      "id": "BD60900086",
+      "name_en": "Shalla",
+      "district": "Sunamganj"
+    },
+    {
+      "id": "BD60900087",
+      "name_en": "Shantiganj",
+      "district": "Sunamganj"
+    },
+    {
+      "id": "BD60910031",
+      "name_en": "Dakkhin Surma",
+      "district": "Sylhet"
+    },
+    {
+      "id": "BD60910053",
+      "name_en": "Jaintapur",
+      "district": "Sylhet"
+    },
+    {
+      "id": "BD60910060",
+      "name_en": "Osmaninagar",
+      "district": "Sylhet"
+    },
+    {
+      "id": "BD20151600",
+      "name_en": "Chattogram City Corporation",
+      "district": "Chattogram"
+    },
+    {
+      "id": "BD20195000",
+      "name_en": "Cumilla City Corporation",
+      "district": "Cumilla"
+    },
+    {
+      "id": "BD30262500",
+      "name_en": "Dhaka North City Corporation",
+      "district": "Dhaka"
+    },
+    {
+      "id": "BD30262000",
+      "name_en": "Dhaka South City Corporation",
+      "district": "Dhaka"
+    },
+    {
+      "id": "BD30333300",
+      "name_en": "Gazipur City Corporation",
+      "district": "Gazipur"
+    },
+    {
+      "id": "BD30674400",
+      "name_en": "Narayanganj City Corporation",
+      "district": "Narayanganj"
+    },
+    {
+      "id": "BD40473300",
+      "name_en": "Khulna City Corporation",
+      "district": "Khulna"
+    },
+    {
+      "id": "BD50816600",
+      "name_en": "Rajshahi City Corporation",
+      "district": "Rajshahi"
+    },
+    {
+      "id": "BD10065000",
+      "name_en": "Barishal City Corporation",
+      "district": "Barishal"
+    },
+    {
+      "id": "BD45614000",
+      "name_en": "Mymensingh City Corporation",
+      "district": "Mymensingh"
+    },
+    {
+      "id": "BD55857500",
+      "name_en": "Rangpur City Corporation",
+      "district": "Rangpur"
+    },
+    {
+      "id": "BD60915000",
+      "name_en": "Sylhet City Corporation",
+      "district": "Sylhet"
+    }
+  ],
+  "sha256": "a966451bceef21fa521545c2d1ee3d2804c4cb3785542a3e7f0616fd63d137b2"
+}

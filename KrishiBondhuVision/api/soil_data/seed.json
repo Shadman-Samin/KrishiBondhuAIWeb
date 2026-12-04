@@ -1,0 +1,63 @@
+{
+  "_note": "SAMPLE SOIL/CROP/FERTILIZER DATA FOR UI AND CONTRACT TESTING ONLY. All soil values, suitability conditions, AEZ notes and fertilizer quantities need agronomist verification. The limited administrative list here is an emergency fallback; the separate licensed HDX catalog supplies complete boundaries. Seed centroids are approximate and are NOT boundaries. TODO: replace sample soil profiles with measured data.",
+  "updated_at": "2026-12-04",
+  "admin_areas": [
+    {"id":"bd","parent_id":null,"level":"country","name_en":"Bangladesh","name_bn":"বাংলাদেশ"},
+    {"id":"dhaka","parent_id":"bd","level":"division","name_en":"Dhaka","name_bn":"ঢাকা"},
+    {"id":"chattogram","parent_id":"bd","level":"division","name_en":"Chattogram","name_bn":"চট্টগ্রাম"},
+    {"id":"rajshahi","parent_id":"bd","level":"division","name_en":"Rajshahi","name_bn":"রাজশাহী"},
+    {"id":"khulna","parent_id":"bd","level":"division","name_en":"Khulna","name_bn":"খুলনা"},
+    {"id":"sylhet","parent_id":"bd","level":"division","name_en":"Sylhet","name_bn":"সিলেট"},
+    {"id":"mymensingh","parent_id":"bd","level":"division","name_en":"Mymensingh","name_bn":"ময়মনসিংহ"},
+    {"id":"barishal","parent_id":"bd","level":"division","name_en":"Barishal","name_bn":"বরিশাল"},
+    {"id":"rangpur","parent_id":"bd","level":"division","name_en":"Rangpur","name_bn":"রংপুর"},
+    {"id":"dhaka-district","parent_id":"dhaka","level":"district","name_en":"Dhaka","name_bn":"ঢাকা"},
+    {"id":"cumilla","parent_id":"chattogram","level":"district","name_en":"Cumilla","name_bn":"কুমিল্লা"},
+    {"id":"chattogram-district","parent_id":"chattogram","level":"district","name_en":"Chattogram","name_bn":"চট্টগ্রাম"},
+    {"id":"rajshahi-district","parent_id":"rajshahi","level":"district","name_en":"Rajshahi","name_bn":"রাজশাহী"},
+    {"id":"bogura","parent_id":"rajshahi","level":"district","name_en":"Bogura","name_bn":"বগুড়া"},
+    {"id":"khulna-district","parent_id":"khulna","level":"district","name_en":"Khulna","name_bn":"খুলনা"},
+    {"id":"sylhet-district","parent_id":"sylhet","level":"district","name_en":"Sylhet","name_bn":"সিলেট"},
+    {"id":"mymensingh-district","parent_id":"mymensingh","level":"district","name_en":"Mymensingh","name_bn":"ময়মনসিংহ"},
+    {"id":"barishal-district","parent_id":"barishal","level":"district","name_en":"Barishal","name_bn":"বরিশাল"},
+    {"id":"rangpur-district","parent_id":"rangpur","level":"district","name_en":"Rangpur","name_bn":"রংপুর"},
+    {"id":"savar","parent_id":"dhaka-district","level":"upazila","name_en":"Savar","name_bn":"সাভার","centroid_lat":23.8583,"centroid_lng":90.2667,"aez_code":"sample-aez"},
+    {"id":"cumilla-adarsha","parent_id":"cumilla","level":"upazila","name_en":"Cumilla Adarsha Sadar","name_bn":"কুমিল্লা আদর্শ সদর","centroid_lat":23.46,"centroid_lng":91.18,"aez_code":"sample-aez"},
+    {"id":"patiya","parent_id":"chattogram-district","level":"upazila","name_en":"Patiya","name_bn":"পটিয়া","centroid_lat":22.30,"centroid_lng":91.98},
+    {"id":"paba","parent_id":"rajshahi-district","level":"upazila","name_en":"Paba","name_bn":"পবা","centroid_lat":24.44,"centroid_lng":88.62},
+    {"id":"bogura-sadar","parent_id":"bogura","level":"upazila","name_en":"Bogura Sadar","name_bn":"বগুড়া সদর","centroid_lat":24.85,"centroid_lng":89.37},
+    {"id":"dumuria","parent_id":"khulna-district","level":"upazila","name_en":"Dumuria","name_bn":"ডুমুরিয়া","centroid_lat":22.80,"centroid_lng":89.42},
+    {"id":"sylhet-sadar","parent_id":"sylhet-district","level":"upazila","name_en":"Sylhet Sadar","name_bn":"সিলেট সদর","centroid_lat":24.95,"centroid_lng":91.87},
+    {"id":"mymensingh-sadar","parent_id":"mymensingh-district","level":"upazila","name_en":"Mymensingh Sadar","name_bn":"ময়মনসিংহ সদর","centroid_lat":24.75,"centroid_lng":90.40},
+    {"id":"barishal-sadar","parent_id":"barishal-district","level":"upazila","name_en":"Barishal Sadar","name_bn":"বরিশাল সদর","centroid_lat":22.70,"centroid_lng":90.36},
+    {"id":"rangpur-sadar","parent_id":"rangpur-district","level":"upazila","name_en":"Rangpur Sadar","name_bn":"রংপুর সদর","centroid_lat":25.74,"centroid_lng":89.27}
+  ],
+  "aez_zones": [{"code":"sample-aez","name_en":"Unverified sample zone","name_bn":"যাচাই হয়নি এমন নমুনা অঞ্চল","soil_notes":{"en":"Sample only; obtain SRDI AEZ mapping.","bn":"শুধু নমুনা; এসআরডিআই থেকে অঞ্চল যাচাই করুন।"},"common_problems":[]}],
+  "soil_profiles": [
+    {"area_id":"cumilla-adarsha","values":{"ph":6.2,"nitrogen":0.10,"phosphorus":null,"potassium":null,"organic_matter":1.7,"texture":"silt-loam","salinity":null,"drainage":null}},
+    {"area_id":"savar","values":{"ph":5.2,"nitrogen":0.11,"phosphorus":null,"potassium":null,"organic_matter":1.4,"texture":"clay","salinity":null,"drainage":null}},
+    {"area_id":"rajshahi-district","values":{"ph":6.7,"nitrogen":0.13,"phosphorus":null,"potassium":null,"organic_matter":1.8,"texture":"loam","salinity":null,"drainage":null}},
+    {"area_id":"dumuria","values":{"ph":6.9,"nitrogen":0.15,"phosphorus":null,"potassium":null,"organic_matter":2.1,"texture":"clay","salinity":"medium","drainage":"slow"}}
+  ],
+  "crop_suitability": [
+    {"crop":"aman","name_en":"Aman Rice","name_bn":"আমন ধান","season":"kharif2","conditions":{"ph":[5.5,7.5],"textures":["clay","loam","silt-loam"],"salinity":["low"],"drainage":["slow","moderate"]}},
+    {"crop":"boro","name_en":"Boro Rice","name_bn":"বোরো ধান","season":"rabi","conditions":{"ph":[5.5,7.5],"textures":["clay","loam","silt-loam"],"salinity":["low"],"drainage":["slow","moderate"]}},
+    {"crop":"aus","name_en":"Aus Rice","name_bn":"আউশ ধান","season":"kharif1","conditions":{"ph":[5.5,7.5],"textures":["loam","silt-loam"],"salinity":["low"],"drainage":["moderate"]}},
+    {"crop":"wheat","name_en":"Wheat","name_bn":"গম","season":"rabi","conditions":{"ph":[6,7.5],"textures":["loam","silt-loam","sandy-loam"],"salinity":["low"],"drainage":["fast","moderate"]}},
+    {"crop":"maize","name_en":"Maize","name_bn":"ভুট্টা","season":"rabi","conditions":{"ph":[5.8,7.5],"textures":["loam","silt-loam","sandy-loam"],"salinity":["low"],"drainage":["fast","moderate"]}},
+    {"crop":"potato","name_en":"Potato","name_bn":"আলু","season":"rabi","conditions":{"ph":[5,6.5],"textures":["loam","sandy-loam"],"salinity":["low"],"drainage":["fast","moderate"]}},
+    {"crop":"jute","name_en":"Jute","name_bn":"পাট","season":"kharif1","conditions":{"ph":[5.5,7],"textures":["loam","silt-loam"],"salinity":["low"],"drainage":["moderate"]}},
+    {"crop":"mustard","name_en":"Mustard","name_bn":"সরিষা","season":"rabi","conditions":{"ph":[6,7.5],"textures":["loam","silt-loam","sandy-loam"],"salinity":["low"],"drainage":["fast","moderate"]}}
+  ],
+  "fertilizer_sample": {
+    "_note":"These deliberately generic fixture quantities demonstrate the BARC-style crop x soil-class x fertilizer x split-schedule structure. They are NOT extracted from or endorsed by BARC. TODO replace every quantity, soil-class match and schedule with a cited agronomist-approved rule.",
+    "soil_class":"*",
+    "items":[
+      {"fertilizer":"urea","kg_per_hectare":100,"schedule":[{"stage":"basal","days":0,"fraction":0.3333333333333333},{"stage":"first_topdress","days":20,"fraction":0.3333333333333333},{"stage":"second_topdress","days":40,"fraction":0.3333333333333333}]},
+      {"fertilizer":"tsp","kg_per_hectare":40,"schedule":[{"stage":"basal","days":0,"fraction":1}]},
+      {"fertilizer":"mop","kg_per_hectare":60,"schedule":[{"stage":"basal","days":0,"fraction":1}]},
+      {"fertilizer":"gypsum","kg_per_hectare":20,"schedule":[{"stage":"basal","days":0,"fraction":1}]},
+      {"fertilizer":"zinc_sulphate","kg_per_hectare":2,"schedule":[{"stage":"basal","days":0,"fraction":1}]}
+    ]
+  }
+}
