@@ -92,7 +92,7 @@ Python 3.10 venv at `KrishiBondhuVision/.venv/`. Run:
 | `GET /health` | `{ok, model, classes}` |
 | `GET /market-prices` (+`/history?crop=&days=`) | live rows / rolling points |
 | `POST /agent/run` | agentic loop + trace |
-| `POST /agent/task` | bounded site planner + weather/market tools + validated browser actions; see `docs/agent-mode.md` (production rollout pending) |
+| `POST /agent/task` | bounded plan/read/reflect loop + weather/market tools + validated browser actions; see `docs/agent-mode.md` (2026-12-11 execution improvements need deployment) |
 | `GET /admin/stats` · `/admin/audit` | token-gated RBAC |
 | `POST /disease/detect` (+`/api/…`) | app REST-compat (any client, incl. the separately maintained Flutter app) |
 | `POST /assistant/chat` (+`/api/…`) | app chat |

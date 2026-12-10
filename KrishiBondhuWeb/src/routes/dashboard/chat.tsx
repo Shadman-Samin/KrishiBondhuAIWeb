@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import { Bot, History, Loader2, MapPin, MessageCircle, Plus, Send, Sparkles } from "lucide-react";
@@ -14,7 +14,8 @@ import {
   type ChatLang,
   type ChatMessage,
 } from "@/lib/model-api";
-import { applyAgentActions, revertAgentChanges } from "@/lib/agent-actions";
+import { applyAgentActions, revertAgentChanges, type AgentPage } from "@/lib/agent-actions";
+import { loadChatStore } from "@/lib/chat-sessions";
 import { ChatError, chatErrorMessage } from "@/lib/chat-errors";
 import {
   AgentActivityPanel,
@@ -95,6 +96,7 @@ const GREETINGS = {
 };
 
 function ChatPage() {
+  const navigate = useNavigate();
   const { user } = useAuth();
   const { lang } = useLang();
   const t = (en: string, bn: string) => (lang === "bn" ? bn : en);
@@ -126,6 +128,11 @@ function ChatPage() {
   const [streamedReply, setStreamedReply] = useState("");
   const [mode, setMode] = useState<"chat" | "agent">("chat");
   const [agentActivity, setAgentActivity] = useState<AgentActivity>();
+  const [pendingNavigation, setPendingNavigation] = useState<{
+    sessionId: string;
+    page: AgentPage;
+    reply: string;
+  }>();
   const [pendingSessionId, setPendingSessionId] = useState<string | null>(null);
   const [error, setError] = useState<{ sessionId: string; message: string } | null>(null);
   const [mobileHistoryOpen, setMobileHistoryOpen] = useState(false);
@@ -145,6 +152,24 @@ function ChatPage() {
       mounted.current = false;
     };
   }, []);
+
+  useEffect(() => {
+    if (!pendingNavigation || sending) return;
+    setPendingNavigation(undefined);
+    const savedSession = loadChatStore(user?.uid ?? null).sessions.find(
+      (session) => session.id === pendingNavigation.sessionId,
+    );
+    const completedSession = sessions.find((session) => session.id === pendingNavigation.sessionId);
+    if (
+      mounted.current &&
+      !cancelledRequest.current &&
+      activeSessionRef.current === pendingNavigation.sessionId &&
+      savedSession?.messages.at(-1)?.content === pendingNavigation.reply &&
+      JSON.stringify(savedSession.messages) === JSON.stringify(completedSession?.messages)
+    ) {
+      void navigate({ to: `/dashboard/${pendingNavigation.page}` });
+    }
+  }, [pendingNavigation, sending, navigate, user?.uid, sessions]);
 
   useEffect(() => {
     if (!openSoilQuestion || !soilReady || !soilProfile || soilPrefilled.current) return;
@@ -193,6 +218,7 @@ function ChatPage() {
     let partialReply = "";
     try {
       let reply: string | null;
+      let page: AgentPage | undefined;
       if (agentRequest) {
         const result = await runAgent(
           question,
@@ -262,6 +288,7 @@ function ChatPage() {
                 .join("\n\n");
             }
             activity.pages = applied.pages;
+            page = result.actions.filter((action) => action.type === "open_page").at(-1)?.page;
           } catch {
             activity.error = t(
               "Farm changes could not be saved. Check browser storage and try again. No changes were applied.",
@@ -281,6 +308,7 @@ function ChatPage() {
       if (!mounted.current) return;
       if (reply) {
         appendMessage(targetId, { role: "assistant", content: reply });
+        if (page) setPendingNavigation({ sessionId: targetId, page, reply });
       } else throw new ChatError("unavailable");
     } catch (cause) {
       if (mounted.current && partialReply) {
@@ -296,7 +324,7 @@ function ChatPage() {
                 "এজেন্ট কাজটি শেষ করতে পারেনি। খামারে কোনো পরিবর্তন করা হয়নি। আবার চেষ্টা করুন।",
               )
             : partialReply
-              ? ""
+              ? chatErrorMessage(new ChatError("interrupted"), chatLang)
               : chatErrorMessage(cause, chatLang),
         });
     } finally {

@@ -32,6 +32,15 @@ INIT = r"""(() => {
   window.__agentFixture = {reply: 'Ready.', trace: [], actions: []};
   window.__agentStatus = 200;
   window.__agentHold = false;
+  window.__agentNavigations = [];
+  const nativePushState = history.pushState.bind(history);
+  history.pushState = (...args) => {
+    const path = new URL(String(args[2]), location.href).pathname;
+    if (location.pathname === '/dashboard/chat' && path !== '/dashboard/chat') {
+      window.__agentNavigations.push({path, chats: localStorage.getItem('kb_chat_sessions_v1_demo-aman')});
+    }
+    return nativePushState(...args);
+  };
   window.__appErrors = [];
   addEventListener('error', event => window.__appErrors.push(event.message));
   const nativeFetch = window.fetch.bind(window);
@@ -186,7 +195,6 @@ click('radio', 'Agent')
 fixture([
     {'type': 'add_crop', 'crop': {'name': 'Cucumber', 'nameBn': '\u09b6\u09b8\u09be', 'plantingDate': '2026-12-10'}},
     {'type': 'update_profile', 'patch': {'upazila': 'Browser test area'}},
-    {'type': 'open_page', 'page': 'weather'},
 ])
 send('Add cucumber planted on 2026-12-10 and set my upazila to Browser test area. Check the weather.')
 wait('window.__agentRequests.length === 1', 'Agent mode did not call task endpoint')
@@ -197,10 +205,9 @@ assert saved['upazila'] == 'Browser test area'
 assert any(crop['name'] == 'Cucumber' and crop['plantingDate'] == '2026-12-10' for crop in saved['crops'])
 assert saved['isDemo'] == initial['isDemo']
 assert js("location.pathname === '/dashboard/chat'")
-assert js("[...document.querySelectorAll('a[href]')].some(a => a.getAttribute('href') === '/dashboard/weather')")
 request = js('window.__agentRequests[0]')
 assert request['context']['farm'] == initial
-check('Agent sends current farm context, applies actions, and offers an internal page link')
+check('Agent sends current farm context and applies changes without unrequested navigation')
 capture_screenshot(str(artifacts / 'agent-desktop.png'))
 click('button', 'Undo changes')
 wait('JSON.stringify(JSON.parse(localStorage.getItem(' + json.dumps(farm_key) + '))) === ' + json.dumps(json.dumps(initial, separators=(',', ':'), ensure_ascii=False)), 'Undo did not restore farm')
@@ -208,6 +215,7 @@ assert profile() == initial
 check('Undo restores exactly the farm changes made by the agent')
 
 fixture([
+    {'type': 'open_page', 'page': 'weather'},
     {'type': 'update_profile', 'patch': {'upazila': 'Must not persist'}},
     {'type': 'open_page', 'page': 'https://example.invalid/'},
 ])
@@ -218,26 +226,67 @@ assert profile() == initial
 assert js("location.pathname === '/dashboard/chat'")
 check('Unknown destinations reject the entire action list without partial writes')
 
-fixture([{'type': 'update_profile', 'patch': {'upazila': 'Must not persist'}}])
+fixture([{'type': 'update_profile', 'patch': {'upazila': 'Must not persist'}},
+         {'type': 'open_page', 'page': 'weather'}])
 js('window.__agentStatus = 503')
 send('Update my farm with a service failure.')
 wait('window.__agentRequests.length === 3', 'Failure fixture request missing')
 done()
 assert profile() == initial
+assert js("location.pathname === '/dashboard/chat'")
 check('Service failure leaves the farm profile unchanged')
 
-fixture([{'type': 'update_profile', 'patch': {'upazila': 'Must not persist'}}])
+fixture([{'type': 'update_profile', 'patch': {'upazila': 'Must not persist'}},
+         {'type': 'open_page', 'page': 'weather'}])
 js('window.__nativeStorageSet = Storage.prototype.setItem; Storage.prototype.setItem = function(key, value) { if (key === ' + json.dumps(farm_key) + ') throw new DOMException("Fixture quota exceeded", "QuotaExceededError"); return window.__nativeStorageSet.call(this, key, value); }')
 send('Update my farm while storage is full.')
 wait('window.__agentRequests.length === 4', 'Storage failure fixture request missing')
 done()
 assert profile() == initial
+assert js("location.pathname === '/dashboard/chat'")
 assert not js("document.querySelector('[aria-label=\"Agent activity\"]')?.innerText.includes('Saved in this browser')")
 js('Storage.prototype.setItem = window.__nativeStorageSet')
 check('Storage quota failure reports failure without a mutation or success receipt')
 
-fixture([{'type': 'update_profile', 'patch': {'upazila': 'Must not follow switched chat'}}], 'Delayed original conversation reply.')
-js('window.__agentHold = true')
+fixture([{'type': 'update_crop', 'cropId': 'missing-crop', 'patch': {'stage': 'flowering'}},
+         {'type': 'open_page', 'page': 'weather'}])
+send('Update a crop that no longer exists and open weather.')
+wait('window.__agentRequests.length === 5', 'Failed action request missing')
+done()
+assert profile() == initial
+assert js("location.pathname === '/dashboard/chat'")
+check('A failed crop action prevents navigation and partial farm changes')
+
+fixture([{'type': 'open_page', 'page': 'crop-calendar'}], 'Navigation reply must be saved first.')
+js('Storage.prototype.setItem = function(key, value) { if (key === "kb_chat_sessions_v1_demo-aman") throw new DOMException("Fixture quota exceeded", "QuotaExceededError"); return window.__nativeStorageSet.call(this, key, value); }')
+send('Open the crop calendar while chat storage is full.')
+wait('window.__agentRequests.length === 6', 'Chat storage failure request missing')
+done()
+assert js("location.pathname === '/dashboard/chat'")
+assert profile() == initial
+js('Storage.prototype.setItem = window.__nativeStorageSet')
+check('Chat storage failure keeps the completed reply visible and prevents navigation')
+
+fixture([{'type': 'update_profile', 'patch': {'upazila': 'Must not use stale farm'}},
+         {'type': 'open_page', 'page': 'weather'}])
+js('window.__agentHold = true; window.__releaseAgent = undefined')
+send('Update my upazila and open weather while the farm changes.')
+wait('typeof window.__releaseAgent === "function"', 'Held stale-farm request missing')
+click('combobox', 'District')
+for key, code in [('Home', 36), ('Enter', 13)]:
+    cdp('Input.dispatchKeyEvent', type='keyDown', key=key, windowsVirtualKeyCode=code)
+    cdp('Input.dispatchKeyEvent', type='keyUp', key=key, windowsVirtualKeyCode=code)
+wait('JSON.parse(localStorage.getItem(' + json.dumps(farm_key) + ')).district !== ' + json.dumps(initial['district']), 'District edit did not persist')
+initial = profile()
+js('window.__releaseAgent()')
+done()
+assert profile() == initial
+assert js("location.pathname === '/dashboard/chat'")
+check('A concurrent farm edit prevents stale actions and navigation')
+
+fixture([{'type': 'update_profile', 'patch': {'upazila': 'Must not follow switched chat'}},
+         {'type': 'open_page', 'page': 'weather'}], 'Delayed original conversation reply.')
+js('window.__agentHold = true; window.__releaseAgent = undefined')
 send('Read my farm profile slowly.')
 wait('typeof window.__releaseAgent === "function"', 'Held request missing')
 click('button', 'New chat')
@@ -246,6 +295,7 @@ done()
 assert not js("[...document.querySelectorAll('p')].some(p => p.textContent === 'Delayed original conversation reply.')")
 assert not js('document.body.innerText.includes("Agent activity")')
 assert profile() == initial
+assert js("location.pathname === '/dashboard/chat'")
 check('Switching chats cancels late farm changes and keeps the result in its original conversation')
 
 cdp('Emulation.setDeviceMetricsOverride', width=390, height=844, deviceScaleFactor=1, mobile=True)
@@ -255,6 +305,26 @@ activate_tab(current_tab())
 time.sleep(0.5)
 capture_screenshot(str(artifacts / 'agent-mobile.png'))
 check('390px advisor layout has no horizontal overflow')
+
+fixture([
+    {'type': 'update_profile', 'patch': {'upazila': 'Navigation saved area'}},
+    {'type': 'open_page', 'page': 'crop-calendar'},
+    {'type': 'open_page', 'page': 'weather'},
+    {'type': 'open_page', 'page': 'crop-calendar'},
+], 'Requested pages checked; farm change prepared.')
+send('Set my upazila to Navigation saved area. Open the crop calendar, weather, then the crop calendar.')
+wait("location.pathname === '/dashboard/crop-calendar'", 'Explicit open-page task did not navigate')
+assert profile()['upazila'] == 'Navigation saved area'
+navigations = js('window.__agentNavigations')
+assert len(navigations) == 1, 'Agent navigated before success or more than once'
+assert navigations[0]['path'] == '/dashboard/crop-calendar'
+saved_chats = json.loads(navigations[0]['chats'])['sessions']
+assert any(message['role'] == 'assistant' and
+           'Requested pages checked; farm change prepared.' in message['content'] and
+           'Saved in this browser:' in message['content'] and
+           'Navigation saved area' in message['content']
+           for session in saved_chats for message in session['messages'])
+check('Explicit page task opens only the last requested page after saving its reply and farm receipt')
 assert not js('window.__appErrors'), 'Browser runtime errors'
 print('Artifacts: ' + str(artifacts), flush=True)
 """

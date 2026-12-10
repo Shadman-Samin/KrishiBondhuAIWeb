@@ -1,11 +1,14 @@
 # AI Advisor: Chat and Agent modes
 
-Implemented locally on 2026-12-10. Production rollout is pending.
+The initial agent shipped on 2026-12-10. The execution improvements described
+below are local changes from 2026-12-11 and need a web and REST backend deployment.
 
-Chat keeps the existing conversational advisor. Agent uses the shared provider
-router to plan up to six allowed steps, fetches real service results, and returns
-validated browser actions. Provider failure can fall back to another configured
-provider. Agent mode does not change provider access restrictions.
+Chat keeps the conversational advisor. Agent uses the shared provider router to
+plan, run read tools, inspect their results, and choose the next steps. A task is
+bounded to four planning rounds and six distinct tool steps. Conditional farm
+changes wait for the relevant service observations. Repeated reads run once;
+unfinished tasks return their available evidence without farm writes. Provider
+failure can fall back to another configured provider.
 
 ## Supported tasks
 
@@ -14,13 +17,17 @@ provider. Agent mode does not change provider access restrictions.
 - Retrieve matching market quotations, preserving units, dates, sources and snapshot labels.
 - Add a crop, or update an existing crop's planting date or stage.
 - Update district, upazila, land area/unit, irrigation or storage availability when explicitly requested.
-- Provide links to Weather, Marketplace, Crop Calendar, Disease Detection or Soil Analysis.
+- Open Weather, Marketplace, Crop Calendar, Disease Detection or Soil Analysis
+  after saving the task's reply. With multiple destinations, open the last one
+  and retain the earlier links in the activity panel while it is visible.
 
 Examples:
 
 - “Add tomatoes planted today to my farm and check the weather.”
 - “Set my farm district to Rajshahi and check its forecast.”
 - “Compare the available potato prices.”
+- “If Rajshahi's rain chance is at least 60%, set my storage availability to yes.
+  Check the forecast first.”
 - “আজ রোপণ করা টমেটো আমার খামারে যোগ করুন ও আবহাওয়া দেখুন।”
 
 Custom schedules, reminders, deletions, purchases, messaging and arbitrary code
@@ -41,9 +48,15 @@ manual edits. A task completing after an account unmount cannot change a farm.
 Switching chats or editing the farm during a pending task prevents its farm
 writes; send the task again to use the current profile.
 
+Missing details produce a specific clarification question. Recent conversation
+text can resolve a crop or district reference, but cannot authorize a farm write:
+after a clarification, include the requested change in the next message.
 Unknown tools, fields, districts, dates, crop IDs and malformed plans fail closed.
 How-to questions, quoted examples and negated edits do not authorize mutations.
-This is a bounded planner with factual tool summaries, not an unrestricted agent.
+Read-only conclusions accompany the source summaries. Requests to change the farm
+use factual action summaries until the browser supplies a save receipt; if no
+change was prepared, the response says so. Only browser save receipts establish
+that a farm change was applied.
 
 Local reliability improvements on 2026-12-10:
 
@@ -58,18 +71,10 @@ Local reliability improvements on 2026-12-10:
   reasoning and provider error details are withheld. Retrieved disease cards are
   references, not diagnoses inferred from a crop name.
 
-Recommended next improvements, in order:
-
-1. Ask one targeted clarification when a district, crop, date or intended change
-   is missing. Store the pending task separately from conversation text; require
-   fresh, explicit authorization for any write.
-2. Add a short explanation after tool results: what was found, a practical next
-   step, the supporting source/date, and what remains unknown. Keep completed
-   reads, prepared actions and browser save receipts distinct.
-3. Expand the small knowledge base with reviewed bilingual crop guidance and
-   source dates, then evaluate common English/Bengali questions and follow-ups
-   against expected facts. Track successful tasks, empty/failed replies and time
-   to first answer without logging private farmer data or provider keys.
+The read tools currently cover farm data, weather and market quotations. Custom
+tools and unsupported tasks still need an implementation before the agent can
+carry them out. Farm changes remain browser-local. A later failed observation
+can prevent dependent actions, even if another part of the task succeeded.
 
 ## Hosting
 
@@ -105,8 +110,9 @@ Request:
 Response fields are `reply`, `trace`, `actions`, and `response_mode`
 (`tools`, `clarification`, or `unavailable`). Reads execute on the backend;
 actions are strictly validated again before the frontend applies them.
-Inputs are bounded to 4000 message characters and 32 KB of context, with six
-steps maximum and the existing per-IP 30/minute rate limit. Trace statuses are
+Inputs are bounded to 4000 message characters, 32 KB of context and twelve recent
+history messages (1000 characters each), with six distinct steps maximum and the
+existing per-IP 30/minute rate limit. Trace statuses are
 `completed`, `unavailable` or `prepared`.
 
 ## Verification
@@ -128,3 +134,11 @@ Live synthetic provider probes on 2026-12-10 produced valid English and Bengali
 crop actions plus real district forecast results. A market query correctly
 reported no matching quotation rather than inventing a price. These probes did
 not mutate a real user's farm or deploy this feature.
+
+Local execution validation on 2026-12-11: 75 relevant backend tests, 90 frontend
+tests, 16 browser checks, TypeScript, focused ESLint and the production build
+passed. Real provider probes with synthetic farm/service fixtures covered true
+and false rain thresholds, a district follow-up, combined Bengali weather/market
+reads and an ambiguous crop clarification. Threshold probes observed the forecast
+before preparing an action; a 20% forecast produced no change for a 60% threshold.
+These probes did not write a real farm or verify a production deployment.

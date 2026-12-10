@@ -57,7 +57,10 @@ samples; administrative coverage does not imply measured soil-data coverage.
 
 The advisor has a Chat/Agent selector. Agent can check weather and market
 quotations, read the saved farm, add/update crops and farm details, and offer
-page shortcuts. It displays actual tool results, saved-change receipts and Undo.
+page navigation. It inspects tool results before planning dependent actions,
+retains recent context for follow-ups and asks specific clarification questions.
+It displays actual tool results, saved-change receipts and Undo. Explicit page
+requests navigate after the task reply is saved.
 Changes use the current account's browser storage. Custom schedules and reminders
 are not implemented. See [Agent mode](../docs/agent-mode.md) for contracts and checks.
 
