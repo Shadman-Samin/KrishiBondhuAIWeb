@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="https://krishibondhu-ai-web.vercel.app/dashboard"><img src="https://img.shields.io/badge/Open_Web_App-16A34A?style=for-the-badge" alt="Open the web app dashboard" /></a>
-  <a href="https://github.com/ausabbir76/Krsishi-Bondhu-AI-App/releases/download/V1/Krishi-Bondhu-AI-arm64-v8a.apk"><img src="https://img.shields.io/badge/Download_Android-183D2A?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Download the Android V1 ARM64 APK" /></a>
+  <a href="https://github.com/ausabbir76/Krsishi-Bondhu-AI-App/releases/download/V1/Krishi_Bondhu_Ai_arm64-v8a.apk"><img src="https://img.shields.io/badge/Download_Android-183D2A?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Download the Android V1 ARM64 APK" /></a>
   <a href="https://www.youtube.com/watch?v=KZEimU8eRxo"><img src="https://img.shields.io/badge/Watch_Demo-8C682A?style=for-the-badge&amp;logo=youtube&amp;logoColor=white" alt="Watch the three-minute project demo" /></a>
 </p>
 
@@ -75,7 +75,7 @@
 
 | Get the app | Explore the project |
 |---|---|
-| [**Download V1 ARM64 APK**](https://github.com/ausabbir76/Krsishi-Bondhu-AI-App/releases/download/V1/Krishi-Bondhu-AI-arm64-v8a.apk) | [**Flutter source repository**](https://github.com/ausabbir76/Krsishi-Bondhu-AI-App) |
+| [**Download V1 ARM64 APK**](https://github.com/ausabbir76/Krsishi-Bondhu-AI-App/releases/download/V1/Krishi_Bondhu_Ai_arm64-v8a.apk) | [**Flutter source repository**](https://github.com/ausabbir76/Krsishi-Bondhu-AI-App) |
 | [Latest release and other builds](https://github.com/ausabbir76/Krsishi-Bondhu-AI-App/releases/latest) | [Mobile setup and documentation](https://github.com/ausabbir76/Krsishi-Bondhu-AI-App#readme) |
 
 1. Download the **ARM64 APK** for most recent Android phones.

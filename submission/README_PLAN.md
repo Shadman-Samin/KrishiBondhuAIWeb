@@ -20,7 +20,7 @@ Make the GitHub landing page useful to a farmer, evaluator, app user, or develop
 - Source: https://github.com/ausabbir76/Krsishi-Bondhu-AI-App
 - Latest release: https://github.com/ausabbir76/Krsishi-Bondhu-AI-App/releases/latest
 - Release V1: https://github.com/ausabbir76/Krsishi-Bondhu-AI-App/releases/tag/V1
-- ARM64 APK: https://github.com/ausabbir76/Krsishi-Bondhu-AI-App/releases/download/V1/Krishi-Bondhu-AI-arm64-v8a.apk
+- ARM64 APK: https://github.com/ausabbir76/Krsishi-Bondhu-AI-App/releases/download/V1/Krishi_Bondhu_Ai_arm64-v8a.apk
 - x86 APK: available on the release page; avoid presenting it as a universal phone build.
 
 GitHub's public release-assets page lists both APKs. Current main has changes after V1, so current source documentation does not prove feature parity in the APK. GitHub CLI is unavailable and the public REST API returned 403; public HTML and raw source were used instead.
