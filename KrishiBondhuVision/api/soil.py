@@ -366,6 +366,7 @@ def soil_result(area_id, crop="aman", refinements=None, path=None):
     with connect_db(target) as db:
         area, profile, fallback, is_sample, updated, note = _load_profile(db, area_id)
         apply_refinements(profile, refinements)
+        is_sample = any(prop.get("is_sample", False) for prop in profile.values())
         levels = {name: derive_level(name, profile["ph" if name == "acidity" else name]["value"])
                   for name in ("acidity", "nitrogen", "phosphorus", "potassium", "organic_matter")}
         confidences = [profile[name]["confidence"] if profile[name]["value"] is not None else 0 for name in PROPERTY_UNITS]

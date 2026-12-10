@@ -1,0 +1,9 @@
+KrishiBondhu AI covers that journey in one bilingual assistant.
+
+1. Detection: the farmer uploads a crop photo. KrishiDrishti-11X, a YOLO11x detector we continued-training in Google Colab on an 89-class public plant-disease set merged with a 27-class field-disease set (cassava, corn, tomato), returns a confidence-ranked summary of what it found. The public web runs this on a free Hugging Face ZeroGPU Space with automatic CPU fallback, so an exhausted GPU quota does not break a scan.
+
+2. Bilingual advice: the top detection plus a matched curated disease card go to one hosted language-model call that must return strict {"en","bn"} JSON - a status line and 2-3 farmer-friendly action steps. A knowledge-base fallback covers malformed JSON, so the language toggle always has something honest to show.
+
+3. Advisor: ask anything in Bangla or English. The web folds the selected district's live weather and current national market prices into the question as silent context. The separate REST API and local FastAPI mode additionally ground answers with top-2 TF-IDF passages from a curated agronomy knowledge base and expose an SSE streaming chat endpoint; the current web chat page uses the non-streaming call.
+
+4. Marketplace and tools: daily national retail prices from Bangladesh's Department of Agricultural Marketing, merged from bilingual pages and cached, with an explicitly dated shipped-dataset fallback when the feed is down (the UI labels it, never passing old prices off as today's). Weather comes from OpenWeather. Local mode adds a bounded intent-to-retrieve-to-advise-to-verify agent loop, an admin stats and audit console, and an MCP server exposing read-only market tools.

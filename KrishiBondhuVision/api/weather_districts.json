@@ -1,0 +1,642 @@
+[
+  {
+    "name": "Bagerhat",
+    "nameBn": "বাগেরহাট",
+    "division": "Khulna",
+    "divisionBn": "খুলনা",
+    "lat": 22.651568,
+    "lon": 89.785938,
+    "aliases": [],
+    "code": "BD4001"
+  },
+  {
+    "name": "Bandarban",
+    "nameBn": "বান্দরবান",
+    "division": "Chattogram",
+    "divisionBn": "চট্টগ্রাম",
+    "lat": 22.1953275,
+    "lon": 92.2183773,
+    "aliases": [],
+    "code": "BD2003"
+  },
+  {
+    "name": "Barguna",
+    "nameBn": "বরগুনা",
+    "division": "Barishal",
+    "divisionBn": "বরিশাল",
+    "lat": 22.159182,
+    "lon": 90.125581,
+    "aliases": [],
+    "code": "BD1004"
+  },
+  {
+    "name": "Barishal",
+    "nameBn": "বরিশাল",
+    "division": "Barishal",
+    "divisionBn": "বরিশাল",
+    "lat": 22.7004179,
+    "lon": 90.3731568,
+    "aliases": ["Barisal"],
+    "code": "BD1006"
+  },
+  {
+    "name": "Bhola",
+    "nameBn": "ভোলা",
+    "division": "Barishal",
+    "divisionBn": "বরিশাল",
+    "lat": 22.685923,
+    "lon": 90.648179,
+    "aliases": [],
+    "code": "BD1009"
+  },
+  {
+    "name": "Bogura",
+    "nameBn": "বগুড়া",
+    "division": "Rajshahi",
+    "divisionBn": "রাজশাহী",
+    "lat": 24.8465228,
+    "lon": 89.377755,
+    "aliases": ["Bogra"],
+    "code": "BD5010"
+  },
+  {
+    "name": "Brahmanbaria",
+    "nameBn": "ব্রাহ্মণবাড়িয়া",
+    "division": "Chattogram",
+    "divisionBn": "চট্টগ্রাম",
+    "lat": 23.9570904,
+    "lon": 91.1119286,
+    "aliases": ["Brahman Baria"],
+    "code": "BD2012"
+  },
+  {
+    "name": "Chandpur",
+    "nameBn": "চাঁদপুর",
+    "division": "Chattogram",
+    "divisionBn": "চট্টগ্রাম",
+    "lat": 23.2332585,
+    "lon": 90.6712912,
+    "aliases": [],
+    "code": "BD2013"
+  },
+  {
+    "name": "Chapainababganj",
+    "nameBn": "চাঁপাইনবাবগঞ্জ",
+    "division": "Rajshahi",
+    "divisionBn": "রাজশাহী",
+    "lat": 24.5965034,
+    "lon": 88.2775122,
+    "aliases": ["Chapainawabganj", "Chapai Nawabganj", "Nawabganj"],
+    "code": "BD5070"
+  },
+  {
+    "name": "Chittagong",
+    "nameBn": "চট্টগ্রাম",
+    "division": "Chattogram",
+    "divisionBn": "চট্টগ্রাম",
+    "lat": 22.335109,
+    "lon": 91.834073,
+    "aliases": ["Chattogram"],
+    "code": "BD2015"
+  },
+  {
+    "name": "Chuadanga",
+    "nameBn": "চুয়াডাঙ্গা",
+    "division": "Khulna",
+    "divisionBn": "খুলনা",
+    "lat": 23.6401961,
+    "lon": 88.841841,
+    "aliases": [],
+    "code": "BD4018"
+  },
+  {
+    "name": "Comilla",
+    "nameBn": "কুমিল্লা",
+    "division": "Chattogram",
+    "divisionBn": "চট্টগ্রাম",
+    "lat": 23.4682747,
+    "lon": 91.1788135,
+    "aliases": ["Cumilla"],
+    "code": "BD2019"
+  },
+  {
+    "name": "Cox's Bazar",
+    "nameBn": "কক্সবাজার",
+    "division": "Chattogram",
+    "divisionBn": "চট্টগ্রাম",
+    "lat": 21.44315751,
+    "lon": 91.97381741,
+    "aliases": ["Coxs Bazar", "Coxsbazar"],
+    "code": "BD2022"
+  },
+  {
+    "name": "Dhaka",
+    "nameBn": "ঢাকা",
+    "division": "Dhaka",
+    "divisionBn": "ঢাকা",
+    "lat": 23.7115253,
+    "lon": 90.4111451,
+    "aliases": [],
+    "code": "BD3026"
+  },
+  {
+    "name": "Dinajpur",
+    "nameBn": "দিনাজপুর",
+    "division": "Rangpur",
+    "divisionBn": "রংপুর",
+    "lat": 25.6217061,
+    "lon": 88.6354504,
+    "aliases": [],
+    "code": "BD5527"
+  },
+  {
+    "name": "Faridpur",
+    "nameBn": "ফরিদপুর",
+    "division": "Dhaka",
+    "divisionBn": "ঢাকা",
+    "lat": 23.6070822,
+    "lon": 89.8429406,
+    "aliases": [],
+    "code": "BD3029"
+  },
+  {
+    "name": "Feni",
+    "nameBn": "ফেনী",
+    "division": "Chattogram",
+    "divisionBn": "চট্টগ্রাম",
+    "lat": 23.023231,
+    "lon": 91.3840844,
+    "aliases": [],
+    "code": "BD2030"
+  },
+  {
+    "name": "Gaibandha",
+    "nameBn": "গাইবান্ধা",
+    "division": "Rangpur",
+    "divisionBn": "রংপুর",
+    "lat": 25.328751,
+    "lon": 89.528088,
+    "aliases": [],
+    "code": "BD5532"
+  },
+  {
+    "name": "Gazipur",
+    "nameBn": "গাজীপুর",
+    "division": "Dhaka",
+    "divisionBn": "ঢাকা",
+    "lat": 24.0022858,
+    "lon": 90.4264283,
+    "aliases": [],
+    "code": "BD3033"
+  },
+  {
+    "name": "Gopalganj",
+    "nameBn": "গোপালগঞ্জ",
+    "division": "Dhaka",
+    "divisionBn": "ঢাকা",
+    "lat": 23.0050857,
+    "lon": 89.8266059,
+    "aliases": [],
+    "code": "BD3035"
+  },
+  {
+    "name": "Habiganj",
+    "nameBn": "হবিগঞ্জ",
+    "division": "Sylhet",
+    "divisionBn": "সিলেট",
+    "lat": 24.374945,
+    "lon": 91.41553,
+    "aliases": [],
+    "code": "BD6036"
+  },
+  {
+    "name": "Jamalpur",
+    "nameBn": "জামালপুর",
+    "division": "Mymensingh",
+    "divisionBn": "ময়মনসিংহ",
+    "lat": 24.937533,
+    "lon": 89.937775,
+    "aliases": [],
+    "code": "BD4539"
+  },
+  {
+    "name": "Jessore",
+    "nameBn": "যশোর",
+    "division": "Khulna",
+    "divisionBn": "খুলনা",
+    "lat": 23.16643,
+    "lon": 89.2081126,
+    "aliases": ["Jashore"],
+    "code": "BD4041"
+  },
+  {
+    "name": "Jhalokati",
+    "nameBn": "ঝালকাঠি",
+    "division": "Barishal",
+    "divisionBn": "বরিশাল",
+    "lat": 22.6422689,
+    "lon": 90.2003932,
+    "aliases": ["Jhalokathi", "Jhalakathi"],
+    "code": "BD1042"
+  },
+  {
+    "name": "Jhenaidah",
+    "nameBn": "ঝিনাইদহ",
+    "division": "Khulna",
+    "divisionBn": "খুলনা",
+    "lat": 23.5448176,
+    "lon": 89.1539213,
+    "aliases": ["Jhenidah"],
+    "code": "BD4044"
+  },
+  {
+    "name": "Joypurhat",
+    "nameBn": "জয়পুরহাট",
+    "division": "Rajshahi",
+    "divisionBn": "রাজশাহী",
+    "lat": 25.09636876,
+    "lon": 89.0400428,
+    "aliases": [],
+    "code": "BD5038"
+  },
+  {
+    "name": "Khagrachhari",
+    "nameBn": "খাগড়াছড়ি",
+    "division": "Chattogram",
+    "divisionBn": "চট্টগ্রাম",
+    "lat": 23.119285,
+    "lon": 91.984663,
+    "aliases": ["Khagrachari"],
+    "code": "BD2046"
+  },
+  {
+    "name": "Khulna",
+    "nameBn": "খুলনা",
+    "division": "Khulna",
+    "divisionBn": "খুলনা",
+    "lat": 22.815774,
+    "lon": 89.568679,
+    "aliases": [],
+    "code": "BD4047"
+  },
+  {
+    "name": "Kishoreganj",
+    "nameBn": "কিশোরগঞ্জ",
+    "division": "Dhaka",
+    "divisionBn": "ঢাকা",
+    "lat": 24.444937,
+    "lon": 90.776575,
+    "aliases": ["Kishorganj"],
+    "code": "BD3048"
+  },
+  {
+    "name": "Kurigram",
+    "nameBn": "কুড়িগ্রাম",
+    "division": "Rangpur",
+    "divisionBn": "রংপুর",
+    "lat": 25.805445,
+    "lon": 89.636174,
+    "aliases": [],
+    "code": "BD5549"
+  },
+  {
+    "name": "Kushtia",
+    "nameBn": "কুষ্টিয়া",
+    "division": "Khulna",
+    "divisionBn": "খুলনা",
+    "lat": 23.901258,
+    "lon": 89.120482,
+    "aliases": [],
+    "code": "BD4050"
+  },
+  {
+    "name": "Lakshmipur",
+    "nameBn": "লক্ষ্মীপুর",
+    "division": "Chattogram",
+    "divisionBn": "চট্টগ্রাম",
+    "lat": 22.942477,
+    "lon": 90.841184,
+    "aliases": ["Laxmipur"],
+    "code": "BD2051"
+  },
+  {
+    "name": "Lalmonirhat",
+    "nameBn": "লালমনিরহাট",
+    "division": "Rangpur",
+    "divisionBn": "রংপুর",
+    "lat": 25.9165451,
+    "lon": 89.4532409,
+    "aliases": [],
+    "code": "BD5552"
+  },
+  {
+    "name": "Madaripur",
+    "nameBn": "মাদারীপুর",
+    "division": "Dhaka",
+    "divisionBn": "ঢাকা",
+    "lat": 23.164102,
+    "lon": 90.1896805,
+    "aliases": [],
+    "code": "BD3054"
+  },
+  {
+    "name": "Magura",
+    "nameBn": "মাগুরা",
+    "division": "Khulna",
+    "divisionBn": "খুলনা",
+    "lat": 23.487337,
+    "lon": 89.419956,
+    "aliases": [],
+    "code": "BD4055"
+  },
+  {
+    "name": "Manikganj",
+    "nameBn": "মানিকগঞ্জ",
+    "division": "Dhaka",
+    "divisionBn": "ঢাকা",
+    "lat": 23.8602262,
+    "lon": 90.0018293,
+    "aliases": [],
+    "code": "BD3056"
+  },
+  {
+    "name": "Meherpur",
+    "nameBn": "মেহেরপুর",
+    "division": "Khulna",
+    "divisionBn": "খুলনা",
+    "lat": 23.762213,
+    "lon": 88.631821,
+    "aliases": [],
+    "code": "BD4057"
+  },
+  {
+    "name": "Moulvibazar",
+    "nameBn": "মৌলভীবাজার",
+    "division": "Sylhet",
+    "divisionBn": "সিলেট",
+    "lat": 24.482934,
+    "lon": 91.777417,
+    "aliases": ["Maulvibazar"],
+    "code": "BD6058"
+  },
+  {
+    "name": "Munshiganj",
+    "nameBn": "মুন্সিগঞ্জ",
+    "division": "Dhaka",
+    "divisionBn": "ঢাকা",
+    "lat": 23.5435742,
+    "lon": 90.5354327,
+    "aliases": [],
+    "code": "BD3059"
+  },
+  {
+    "name": "Mymensingh",
+    "nameBn": "ময়মনসিংহ",
+    "division": "Mymensingh",
+    "divisionBn": "ময়মনসিংহ",
+    "lat": 24.746567,
+    "lon": 90.4072093,
+    "aliases": [],
+    "code": "BD4561"
+  },
+  {
+    "name": "Naogaon",
+    "nameBn": "নওগাঁ",
+    "division": "Rajshahi",
+    "divisionBn": "রাজশাহী",
+    "lat": 24.83256191,
+    "lon": 88.92485205,
+    "aliases": [],
+    "code": "BD5064"
+  },
+  {
+    "name": "Narail",
+    "nameBn": "নড়াইল",
+    "division": "Khulna",
+    "divisionBn": "খুলনা",
+    "lat": 23.172534,
+    "lon": 89.512672,
+    "aliases": [],
+    "code": "BD4065"
+  },
+  {
+    "name": "Narayanganj",
+    "nameBn": "নারায়ণগঞ্জ",
+    "division": "Dhaka",
+    "divisionBn": "ঢাকা",
+    "lat": 23.63366,
+    "lon": 90.496482,
+    "aliases": [],
+    "code": "BD3067"
+  },
+  {
+    "name": "Narsingdi",
+    "nameBn": "নরসিংদী",
+    "division": "Dhaka",
+    "divisionBn": "ঢাকা",
+    "lat": 23.932233,
+    "lon": 90.71541,
+    "aliases": [],
+    "code": "BD3068"
+  },
+  {
+    "name": "Natore",
+    "nameBn": "নাটোর",
+    "division": "Rajshahi",
+    "divisionBn": "রাজশাহী",
+    "lat": 24.420556,
+    "lon": 89.000282,
+    "aliases": [],
+    "code": "BD5069"
+  },
+  {
+    "name": "Netrakona",
+    "nameBn": "নেত্রকোণা",
+    "division": "Mymensingh",
+    "divisionBn": "ময়মনসিংহ",
+    "lat": 24.870955,
+    "lon": 90.727887,
+    "aliases": ["Netrokona"],
+    "code": "BD4572"
+  },
+  {
+    "name": "Nilphamari",
+    "nameBn": "নীলফামারী",
+    "division": "Rangpur",
+    "divisionBn": "রংপুর",
+    "lat": 25.931794,
+    "lon": 88.856006,
+    "aliases": [],
+    "code": "BD5573"
+  },
+  {
+    "name": "Noakhali",
+    "nameBn": "নোয়াখালী",
+    "division": "Chattogram",
+    "divisionBn": "চট্টগ্রাম",
+    "lat": 22.869563,
+    "lon": 91.099398,
+    "aliases": [],
+    "code": "BD2075"
+  },
+  {
+    "name": "Pabna",
+    "nameBn": "পাবনা",
+    "division": "Rajshahi",
+    "divisionBn": "রাজশাহী",
+    "lat": 23.998524,
+    "lon": 89.233645,
+    "aliases": [],
+    "code": "BD5076"
+  },
+  {
+    "name": "Panchagarh",
+    "nameBn": "পঞ্চগড়",
+    "division": "Rangpur",
+    "divisionBn": "রংপুর",
+    "lat": 26.3411,
+    "lon": 88.5541606,
+    "aliases": [],
+    "code": "BD5577"
+  },
+  {
+    "name": "Patuakhali",
+    "nameBn": "পটুয়াখালী",
+    "division": "Barishal",
+    "divisionBn": "বরিশাল",
+    "lat": 22.3596316,
+    "lon": 90.3298712,
+    "aliases": [],
+    "code": "BD1078"
+  },
+  {
+    "name": "Pirojpur",
+    "nameBn": "পিরোজপুর",
+    "division": "Barishal",
+    "divisionBn": "বরিশাল",
+    "lat": 22.5781398,
+    "lon": 89.9983909,
+    "aliases": [],
+    "code": "BD1079"
+  },
+  {
+    "name": "Rajbari",
+    "nameBn": "রাজবাড়ী",
+    "division": "Dhaka",
+    "divisionBn": "ঢাকা",
+    "lat": 23.7574305,
+    "lon": 89.6444665,
+    "aliases": [],
+    "code": "BD3082"
+  },
+  {
+    "name": "Rajshahi",
+    "nameBn": "রাজশাহী",
+    "division": "Rajshahi",
+    "divisionBn": "রাজশাহী",
+    "lat": 24.37230298,
+    "lon": 88.56307623,
+    "aliases": [],
+    "code": "BD5081"
+  },
+  {
+    "name": "Rangamati",
+    "nameBn": "রাঙ্গামাটি",
+    "division": "Chattogram",
+    "divisionBn": "চট্টগ্রাম",
+    "lat": 22.65561018,
+    "lon": 92.17541121,
+    "aliases": [],
+    "code": "BD2084"
+  },
+  {
+    "name": "Rangpur",
+    "nameBn": "রংপুর",
+    "division": "Rangpur",
+    "divisionBn": "রংপুর",
+    "lat": 25.7558096,
+    "lon": 89.244462,
+    "aliases": [],
+    "code": "BD5585"
+  },
+  {
+    "name": "Satkhira",
+    "nameBn": "সাতক্ষীরা",
+    "division": "Khulna",
+    "divisionBn": "খুলনা",
+    "lat": 22.7180905,
+    "lon": 89.0687033,
+    "aliases": [],
+    "code": "BD4087"
+  },
+  {
+    "name": "Shariatpur",
+    "nameBn": "শরীয়তপুর",
+    "division": "Dhaka",
+    "divisionBn": "ঢাকা",
+    "lat": 23.2060195,
+    "lon": 90.3477725,
+    "aliases": [],
+    "code": "BD3086"
+  },
+  {
+    "name": "Sherpur",
+    "nameBn": "শেরপুর",
+    "division": "Mymensingh",
+    "divisionBn": "ময়মনসিংহ",
+    "lat": 25.0204933,
+    "lon": 90.0152966,
+    "aliases": [],
+    "code": "BD4589"
+  },
+  {
+    "name": "Sirajganj",
+    "nameBn": "সিরাজগঞ্জ",
+    "division": "Rajshahi",
+    "divisionBn": "রাজশাহী",
+    "lat": 24.4533978,
+    "lon": 89.7006815,
+    "aliases": [],
+    "code": "BD5088"
+  },
+  {
+    "name": "Sunamganj",
+    "nameBn": "সুনামগঞ্জ",
+    "division": "Sylhet",
+    "divisionBn": "সিলেট",
+    "lat": 25.0658042,
+    "lon": 91.3950115,
+    "aliases": [],
+    "code": "BD6090"
+  },
+  {
+    "name": "Sylhet",
+    "nameBn": "সিলেট",
+    "division": "Sylhet",
+    "divisionBn": "সিলেট",
+    "lat": 24.8897956,
+    "lon": 91.8697894,
+    "aliases": [],
+    "code": "BD6091"
+  },
+  {
+    "name": "Tangail",
+    "nameBn": "টাঙ্গাইল",
+    "division": "Dhaka",
+    "divisionBn": "ঢাকা",
+    "lat": 24.264145,
+    "lon": 89.918029,
+    "aliases": [],
+    "code": "BD3093"
+  },
+  {
+    "name": "Thakurgaon",
+    "nameBn": "ঠাকুরগাঁও",
+    "division": "Rangpur",
+    "divisionBn": "রংপুর",
+    "lat": 26.0336945,
+    "lon": 88.4616834,
+    "aliases": [],
+    "code": "BD5594"
+  }
+]

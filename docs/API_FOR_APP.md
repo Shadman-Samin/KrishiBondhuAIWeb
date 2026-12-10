@@ -16,13 +16,15 @@ Point your HTTP client's `baseUrl` at this single value (e.g. Dio `BaseOptions(b
 
 The backend is **online by default**; the main failure mode is a cold start, not "offline".
 
+The shared provider router is deployed in the current Space revisions (demo `d6e2a35acdf1c554eba279cde2b97b5e3fee0ad7`, API `50f7af0c2b380ba94b5c0b27b145a464f539431b`). Existing primary and the tested OpenRouter backup are configured with request rotation. Hosted functional probes are pending Space rebuild verification.
+
 - **Ready probe:** `GET /health` → `{"ok":true,"model":"jktk_x.pt","classes":116}`.
   - ⚠️ On this deployment `/health` *warms the model*: the first call after a container restart can take as long as the model warm-up below. Don't poll it every few seconds as a liveness check — call it once with a generous timeout, or just let the first detect absorb the wait.
 - **Sleep/wake:** after ~48 h with no traffic the Space sleeps. The first request then takes **~1–2 minutes**. The default Dio `connectTimeout` (15 s) will fire — retry once or raise timeouts.
 - **Model warm-up:** the YOLO model (`jktk_x.pt`, ~436 MB) is fetched on the **first `/disease/detect` or `/predict`** after a container restart. Measured: **~10 s** when the weights are cached, up to **~2–5 min** when they must download. Later scans are fast.
 - **Platform-level errors:** an HTML error page (not JSON), or 502/503 in the first seconds — the Space is booting or rebuilding. Wait ~2–5 min and retry. This only happens after backend updates.
 - **Rate limits:** only the web-native heavy routes are limited — **30 req/min per IP** on `/predict`, `/chat`, `/chat/stream`, `/agent/run`. On `429` (`{"detail":"Rate limit exceeded, retry in Ns."}`) back off. The app endpoints (`/disease/detect`, `/assistant/chat`, `/market/prices`, `/weather/forecast`) are **not** rate limited.
-- **Chat LLM:** hosted upstream. If it's temporarily down, `/assistant/chat` returns `502 {"detail":"…"}` and `/chat` returns `200 {"reply":null}` — treat both as "retry later", not as a fatal error.
+- **Chat LLM:** hosted upstream. The local revision returns a sanitized, localized `503 {"detail":"…"}` when chat is unavailable (`/chat` also includes `"reply":null`). Older deployments may return `502` from `/assistant/chat` or `200 {"reply":null}` from `/chat`; handle those as retryable failures too. The new behavior requires a REST Space deployment.
 
 ## 3. Auth / headers
 
@@ -110,7 +112,8 @@ curl -X POST https://hodoly163-krishibondhu-api.hf.space/assistant/chat \
 curl -X POST https://hodoly163-krishibondhu-api.hf.space/chat \
   -H "Content-Type: application/json" \
   -d '{"messages":[{"role":"user","content":"hi"}],"lang":"en","context":{"farmer":{"district":"Rajshahi"}}}'
-# {"reply":"…"}   |   {"reply":null} when the LLM is down
+# 200 {"reply":"…"}; local revision: 503 {"reply":null,"detail":"…"} if unavailable
+# Older deployments may still return 200 {"reply":null} on provider failure.
 ```
 
 **Streaming — `POST /chat/stream`** (SSE, same body as `/chat`):
@@ -118,15 +121,19 @@ curl -X POST https://hodoly163-krishibondhu-api.hf.space/chat \
 ```bash
 curl -N -X POST https://hodoly163-krishibondhu-api.hf.space/chat/stream \
   -H "Content-Type: application/json" -d '{"messages":[{"role":"user","content":"hi"}],"lang":"en","context":{}}'
-# data: {"id":"chatcmpl-…","object":"chat.completion.chunk","choices":[{"index":0,"delta":{"role":"assistant","content":""},…}],…}
-# data: {"id":"chatcmpl-…","choices":[{"index":0,"delta":{"reasoning":"User","channel":"analysis"},…}],…}   <-- ignore
-# data: {"id":"chatcmpl-…","choices":[{"index":0,"delta":{"content":"Hi."},…}],…}
+# data: {"choices":[{"delta":{"content":"Hi."}}]}
 # data: [DONE]
 ```
 
 Parse line-by-line: ignore empty lines; every payload after `data: ` is JSON; `data: [DONE]` ends the stream.
 
-⚠️ **Only read `choices[0].delta.content` and skip chunks that don't have it.** The upstream model streams its private thinking as `delta.reasoning` (observed: ~110 of 114 chunks in a short reply) — rendering those would leak the model's internal analysis into your UI. Append `content` only; ignore `reasoning` and empty `content`.
+**Only read `choices[0].delta.content` and skip chunks that don't have it.** The
+provider-router version filters reasoning upstream and emits a sanitized
+`{"error":{"message":"…"}}` event on failure, followed by `[DONE]`. Handle that event as a
+failed or interrupted reply. This router is deployed in the current Space revisions (see
+`docs/DEPLOY.md`); older deployments may still emit `delta.reasoning`, which
+clients must ignore. A provider can change before the first content chunk;
+after partial text, the stream reports failure without joining another answer.
 
 ### 4.5 Market prices
 
@@ -202,7 +209,7 @@ Future<T> attemptTwice<T>(Future<T> Function() call) async {
 }
 ```
 
-Streaming chat: `dio.post('/chat/stream', data: body, options: Options(responseType: ResponseType.stream))`, then split the byte stream on `\n`, ignore blanks, stop at `data: [DONE]`, `jsonDecode` each `data: {…}` payload, and append **only** `choices[0].delta.content` (skip `delta.reasoning` — see §4.4).
+Streaming chat: `dio.post('/chat/stream', data: body, options: Options(responseType: ResponseType.stream))`, then split the byte stream on `\n`, ignore blanks, stop at `data: [DONE]`, `jsonDecode` each `data: {…}` payload, handle `error.message` as failure, and append **only** `choices[0].delta.content` (see §4.4; older deployments may emit reasoning fields to ignore).
 
 Never surface a raw network error to the user for the cases in §2 — "waking up, retrying" is the correct message for the first ~2 minutes after idle.
 

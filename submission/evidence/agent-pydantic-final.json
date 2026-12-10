@@ -1,0 +1,21 @@
+{
+  "framework": "Pydantic-AI",
+  "model": "qwen2.5:0.5b",
+  "base_url": "http://127.0.0.1:11434/v1",
+  "max_output_tokens": 150,
+  "network_policy": "loopback-only",
+  "timestamp_utc": "2026-11-20T16:30:33.588032+00:00",
+  "command": "E:\\Temp_User\\opencode\\agent-workbench-venv\\Scripts\\python.exe KrishiBondhuVision/scripts/agent_workbench.py pydantic --output submission/evidence/agent-pydantic-final.json",
+  "grounding_source": "KrishiBondhuVision/api/rag/store.py::_DOCS[general]",
+  "passage": "Use clean seed, balanced fertilizer, and good field hygiene. Remove affected leaves and spray neem oil (5 ml/L) every 5-7 days. Consult local extension for targeted fungicide for the specific crop. Maintain regular monitoring. Clear drainage channels before monsoon.",
+  "versions": {
+    "pydantic-ai-slim": "0.8.1",
+    "openai": "1.109.1"
+  },
+  "success": true,
+  "response": "1. Use clean seed, balanced fertilizer, and good field hygiene.\n2. Remove affected leaves and spray neem oil (5 ml/L) every 5-7 days. Consult local extension for targeted fungicide for the specific crop. Maintain regular monitoring. Clear drainage channels before monsoon.",
+  "error": null,
+  "scope": "local SDK comparison, not production or multiagent",
+  "usage": "RunUsage(input_tokens=115, cache_read_tokens=114, output_tokens=60, requests=1)",
+  "elapsed_seconds": 6.125
+}

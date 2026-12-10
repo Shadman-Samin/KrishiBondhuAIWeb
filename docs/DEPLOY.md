@@ -1,5 +1,62 @@
 # Deploy — Public Demo (HF Spaces + Vercel + Groq)
 
+## Advisor and marketplace release (2026-12-10)
+
+Chat/Agent selection and `/agent/task` are implemented and verified.
+Agent performs bounded weather/market/profile tools with validated browser-local
+farm changes and Undo. Both Space bundles were uploaded and reached RUNNING:
+
+- Demo: `8d3c9409e800e09bd0856ca7df31552ea7fdebbd`.
+- REST API: `f03450de49bb97f81ef8b752e631f255f9476419`.
+
+Hosted REST probes returned 200 for market latest, divisions, OpenAPI and chat.
+The market probe returned the dated dataset fallback; DAM was unreachable from
+that host. Successful live responses cache for 15 minutes; fallback responses
+retry after five minutes. Publication dates and units remain unknown when DAM
+does not supply them. Retrieval time never becomes a publication date.
+
+Vercel production and preview builds have `VITE_MARKET_API_URL`,
+`VITE_SOIL_API_URL` and `VITE_AGENT_API_URL` set to the REST Space origin.
+The web release is built by the GitHub `main` integration.
+
+Advisor context is selected by question: greetings and general questions do not
+attach farm details, explicit crops and districts override saved defaults, and
+relevant follow-ups retain recent user context. Marketplace prices, history and
+the calculator start collapsed; demo listings, bookmarks and message drafts
+persist only in the current account's browser storage.
+
+Release validation: 90 frontend tests, 94 backend tests, frontend typecheck and
+focused lint passed. See [agent-mode.md](agent-mode.md) for the agent contract.
+
+## Advisor provider fallback — deployed, hosted probes pending (2026-12-10)
+
+The shared `KrishiBondhuVision/api/llm.py` router is deployed in both Spaces.
+Existing Groq remains the `primary`; the tested OpenRouter provider is configured
+as `openrouter` with `ADVISE_PROVIDERS=primary,openrouter` and
+`ADVISE_STRATEGY=round_robin`. Keys remain Space Secrets and are never stored in
+this repository. The low-cost metered backup has no uptime guarantee.
+
+Current Space revisions:
+
+- Demo: `8d3c9409e800e09bd0856ca7df31552ea7fdebbd` — RUNNING.
+- API: `f03450de49bb97f81ef8b752e631f255f9476419` — RUNNING.
+
+The provider keys and routing variables are set on both Spaces. Canonical
+provider checks passed before deployment for English, Bengali, bilingual JSON and
+Bengali streaming at the application token/temperature limits. Hosted functional
+probes against the rebuilt Spaces are still pending; do not treat this section as
+an endpoint smoke-test claim until those probes complete.
+
+To repeat the sanitized live check locally:
+
+```powershell
+& .\KrishiBondhuVision\.venv\Scripts\python.exe scripts/verify-llm-providers.py --provider primary --provider openrouter --output .\provider-check.json
+```
+
+The demo bundle must continue to include `app.py`, `api/llm.py` and empty
+`api/__init__.py` together. The REST Space bundle includes the full `api/`
+directory. Rebuild completion must be confirmed before hosted probes.
+
 ## LIVE: App-compat REST backend Space (free ZeroGPU) ✅ 2026-10-19
 
 **https://huggingface.co/spaces/hodoly163/krishibondhu-api**
@@ -60,8 +117,9 @@ Source: `space-demo/` (`app.py`, `requirements.txt`, `README.md`, `examples/`).
 Verified live: `/predict` (rice blast 0.96 + Groq advice), `/chat` (real reply),
 `/market` (graceful fallback). Use this URL for the **Live Demo** submission field.
 Secrets live in Space Settings → Secrets (`ADVISE_API_KEY` set; never in code).
-Re-push: `upload_folder`/`upload_file` via huggingface_hub (`hf upload` 402s on free
-accounts; git push needs XET for images).
+Re-push: stage a complete bundle with `scripts/stage-demo-space.py`, then use
+`upload_folder` via huggingface_hub so `app.py` and shared router ship together
+(`hf upload` 402s on free accounts; git push needs XET for images).
 
 ## Frontend → Vercel, powered by the Space (✅ LIVE 2026-10-16)
 

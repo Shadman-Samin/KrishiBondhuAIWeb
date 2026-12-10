@@ -1,0 +1,45 @@
+{
+  "runtime_directory": "E:\\Temp_User\\opencode\\data-workbench-runtime-r131ife3",
+  "prefect": {
+    "success": true,
+    "state": "Completed",
+    "flow_run_id": "507d94e4-21e7-4143-b6f5-0cbe7d62a602",
+    "local_api_url": "http://127.0.0.1:8360/api",
+    "validation_row_count": 22,
+    "snapshot": {
+      "archive_path": "F:\\KrishiBondhu\\submission\\evidence\\data\\csv-snapshot-03\\prefect-delta",
+      "row_count": 22,
+      "duckdb_row_count": 22,
+      "delta_version": 0,
+      "read_back_equal": true,
+      "committed_parquet_files": [
+        "F:/KrishiBondhu/submission/evidence/data/csv-snapshot-03/prefect-delta/part-00000-d316d9fe-61a2-4dfa-857c-159bc1569df4-c000.snappy.parquet"
+      ],
+      "read_method": "DeltaTable.file_uris -> DuckDB read_parquet; in-memory DuckDB"
+    },
+    "validation_task": {
+      "state": "Completed",
+      "task_run_id": "01a1f8e2-4d00-7e7d-b6ba-1085007a0f16"
+    },
+    "snapshot_task": {
+      "state": "Completed",
+      "task_run_id": "01a1f8e2-4eb8-778a-b10a-13b4e76d9e5b"
+    },
+    "temporary_server_stopped": true
+  },
+  "dagster": {
+    "success": true,
+    "run_id": "f7db71a3-48e0-4312-88b1-1acd2f2ff87f",
+    "snapshot": {
+      "archive_path": "F:\\KrishiBondhu\\submission\\evidence\\data\\csv-snapshot-03\\dagster-delta",
+      "row_count": 22,
+      "duckdb_row_count": 22,
+      "delta_version": 0,
+      "read_back_equal": true,
+      "committed_parquet_files": [
+        "F:/KrishiBondhu/submission/evidence/data/csv-snapshot-03/dagster-delta/part-00000-295602e2-130c-4bfc-b086-1afa24e0168d-c000.snappy.parquet"
+      ],
+      "read_method": "DeltaTable.file_uris -> DuckDB read_parquet; in-memory DuckDB"
+    }
+  }
+}

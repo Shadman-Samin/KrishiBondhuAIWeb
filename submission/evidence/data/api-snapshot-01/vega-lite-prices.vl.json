@@ -1,0 +1,271 @@
+{
+  "config": {
+    "view": {
+      "continuousWidth": 300,
+      "continuousHeight": 300,
+      "stroke": null
+    },
+    "axis": {
+      "labelColor": "#1D3327",
+      "titleColor": "#1D3327",
+      "gridColor": "#E2E8DE",
+      "labelFontSize": 13
+    },
+    "background": "#FFFFFF",
+    "font": "Inter",
+    "legend": {
+      "labelColor": "#1D3327",
+      "titleColor": "#1D3327",
+      "labelFontSize": 13
+    }
+  },
+  "data": {
+    "values": [
+      {
+        "crop": "Aman-Coarse",
+        "price": 49.0,
+        "date": "2026-11-20",
+        "market": "",
+        "unit": "kg",
+        "source": "dam"
+      },
+      {
+        "crop": "Aman-Fine",
+        "price": 73.5,
+        "date": "2026-11-20",
+        "market": "",
+        "unit": "kg",
+        "source": "dam"
+      },
+      {
+        "crop": "Aman-Medium",
+        "price": 58.0,
+        "date": "2026-11-20",
+        "market": "",
+        "unit": "kg",
+        "source": "dam"
+      },
+      {
+        "crop": "Ata (packet)",
+        "price": 59.5,
+        "date": "2026-11-20",
+        "market": "",
+        "unit": "kg",
+        "source": "dam"
+      },
+      {
+        "crop": "Beef",
+        "price": 739.5,
+        "date": "2026-11-20",
+        "market": "",
+        "unit": "kg",
+        "source": "dam"
+      },
+      {
+        "crop": "Boro-Coarse",
+        "price": 48.0,
+        "date": "2026-11-20",
+        "market": "",
+        "unit": "kg",
+        "source": "dam"
+      },
+      {
+        "crop": "Boro-Fine",
+        "price": 68.0,
+        "date": "2026-11-20",
+        "market": "",
+        "unit": "kg",
+        "source": "dam"
+      },
+      {
+        "crop": "Boro-Medium",
+        "price": 56.0,
+        "date": "2026-11-20",
+        "market": "",
+        "unit": "kg",
+        "source": "dam"
+      },
+      {
+        "crop": "Egg Farm-Red",
+        "price": 47.5,
+        "date": "2026-11-20",
+        "market": "",
+        "unit": "kg",
+        "source": "dam"
+      },
+      {
+        "crop": "Farm-raised Hen",
+        "price": 164.5,
+        "date": "2026-11-20",
+        "market": "",
+        "unit": "kg",
+        "source": "dam"
+      },
+      {
+        "crop": "Garlic-Imported",
+        "price": 198.0,
+        "date": "2026-11-20",
+        "market": "",
+        "unit": "kg",
+        "source": "dam"
+      },
+      {
+        "crop": "Garlic-local",
+        "price": 179.5,
+        "date": "2026-11-20",
+        "market": "",
+        "unit": "kg",
+        "source": "dam"
+      },
+      {
+        "crop": "Ginger-Imported",
+        "price": 176.5,
+        "date": "2026-11-20",
+        "market": "",
+        "unit": "kg",
+        "source": "dam"
+      },
+      {
+        "crop": "Ginger-local",
+        "price": 164.0,
+        "date": "2026-11-20",
+        "market": "",
+        "unit": "kg",
+        "source": "dam"
+      },
+      {
+        "crop": "Gram-Whole",
+        "price": 87.5,
+        "date": "2026-11-20",
+        "market": "",
+        "unit": "kg",
+        "source": "dam"
+      },
+      {
+        "crop": "Green Chili",
+        "price": 227.5,
+        "date": "2026-11-20",
+        "market": "",
+        "unit": "kg",
+        "source": "dam"
+      },
+      {
+        "crop": "Iodized Salt (Packed)",
+        "price": 36.0,
+        "date": "2026-11-20",
+        "market": "",
+        "unit": "kg",
+        "source": "dam"
+      },
+      {
+        "crop": "Mung",
+        "price": 125.0,
+        "date": "2026-11-20",
+        "market": "",
+        "unit": "kg",
+        "source": "dam"
+      },
+      {
+        "crop": "Mutton",
+        "price": 1000.0,
+        "date": "2026-11-20",
+        "market": "",
+        "unit": "kg",
+        "source": "dam"
+      },
+      {
+        "crop": "Onion-local",
+        "price": 62.0,
+        "date": "2026-11-20",
+        "market": "",
+        "unit": "kg",
+        "source": "dam"
+      },
+      {
+        "crop": "Soybean",
+        "price": 164.0,
+        "date": "2026-11-20",
+        "market": "",
+        "unit": "kg",
+        "source": "dam"
+      },
+      {
+        "crop": "Sugar (Local)",
+        "price": 133.5,
+        "date": "2026-11-20",
+        "market": "",
+        "unit": "kg",
+        "source": "dam"
+      }
+    ]
+  },
+  "mark": {
+    "type": "circle",
+    "opacity": 0.8,
+    "size": 80
+  },
+  "encoding": {
+    "color": {
+      "field": "date",
+      "legend": {
+        "orient": "bottom"
+      },
+      "scale": {
+        "range": [
+          "#16A34A",
+          "#1D3327",
+          "#8A5A24",
+          "#497A93",
+          "#7D5277",
+          "#536D30"
+        ]
+      },
+      "title": "Source date",
+      "type": "nominal"
+    },
+    "tooltip": [
+      {
+        "field": "crop",
+        "type": "nominal"
+      },
+      {
+        "field": "price",
+        "type": "quantitative"
+      },
+      {
+        "field": "date",
+        "title": "Source date",
+        "type": "nominal"
+      },
+      {
+        "field": "market",
+        "type": "nominal"
+      },
+      {
+        "field": "unit",
+        "type": "nominal"
+      },
+      {
+        "field": "source",
+        "type": "nominal"
+      }
+    ],
+    "x": {
+      "field": "price",
+      "scale": {
+        "zero": false
+      },
+      "title": "Price (BDT per recorded unit)",
+      "type": "quantitative"
+    },
+    "y": {
+      "field": "crop",
+      "sort": "ascending",
+      "title": null,
+      "type": "nominal"
+    }
+  },
+  "height": 604,
+  "width": "container",
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.20.1.json"
+}

@@ -1,0 +1,4 @@
+# Downloaded editing assets stay local, not in the application repository.
+*.mp4
+previews/
+clip-previews/

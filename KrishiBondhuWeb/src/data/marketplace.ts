@@ -13,6 +13,9 @@ export type Listing = {
   date: string;
   seller: string;
   sellerBn: string;
+  description?: string;
+  descriptionBn?: string;
+  createdAt?: string;
 };
 
 export const MARKET_LISTINGS: Listing[] = [
@@ -28,9 +31,12 @@ export const MARKET_LISTINGS: Listing[] = [
     quantity: "5 tons",
     location: "Comilla",
     locationBn: "কুমিল্লা",
-    date: "Jul 19",
+    date: "Dec 10",
     seller: "Abdur Rahman",
     sellerBn: "আব্দুর রহমান",
+    description: "Clean, sun-dried Boro paddy from this season's harvest. Pickup by arrangement.",
+    descriptionBn: "এ মৌসুমের পরিষ্কার, রোদে শুকানো বোরো ধান। আলোচনা করে সংগ্রহ করা যাবে।",
+    createdAt: "2026-12-10T08:20:00+06:00",
   },
   {
     id: 2,
@@ -44,9 +50,12 @@ export const MARKET_LISTINGS: Listing[] = [
     quantity: "2 tons",
     location: "Rajshahi",
     locationBn: "রাজশাহী",
-    date: "Jul 18",
+    date: "Dec 9",
     seller: "Karimullah Sardar",
     sellerBn: "করিমুল্লাহ সরদার",
+    description: "Baled jute fiber, sorted and ready for local mill collection.",
+    descriptionBn: "বাছাই করা পাটের আঁশ বস্তাবন্দী; স্থানীয় মিলে নেওয়ার জন্য প্রস্তুত।",
+    createdAt: "2026-12-09T15:10:00+06:00",
   },
   {
     id: 3,
@@ -60,9 +69,12 @@ export const MARKET_LISTINGS: Listing[] = [
     quantity: "500 kg",
     location: "Rangpur",
     locationBn: "রংপুর",
-    date: "Jul 18",
+    date: "Dec 10",
     seller: "Fazlul Haque",
     sellerBn: "ফজলুল হক",
+    description: "Mustard seed from a small farm lot. Sample available before a bulk order.",
+    descriptionBn: "ছোট খামারের সরিষার বীজ। বড় অর্ডারের আগে নমুনা দেখা যাবে।",
+    createdAt: "2026-12-10T07:45:00+06:00",
   },
   {
     id: 4,
@@ -76,9 +88,12 @@ export const MARKET_LISTINGS: Listing[] = [
     quantity: "1 ton",
     location: "Dhaka",
     locationBn: "ঢাকা",
-    date: "Jul 19",
+    date: "Dec 10",
     seller: "Karwan Bazar Traders",
     sellerBn: "কারওয়ান বাজার ব্যবসায়ী",
+    description: "Seeking clean food-grade wheat; delivery terms can be discussed.",
+    descriptionBn: "খাদ্যমানের পরিষ্কার গম প্রয়োজন; সরবরাহের শর্ত আলোচনা করা যাবে।",
+    createdAt: "2026-12-10T09:05:00+06:00",
   },
   {
     id: 5,
@@ -92,9 +107,12 @@ export const MARKET_LISTINGS: Listing[] = [
     quantity: "200 kg",
     location: "Jessore",
     locationBn: "যশোর",
-    date: "Jul 17",
+    date: "Dec 9",
     seller: "Monira Begum",
     sellerBn: "মনিরা বেগম",
+    description: "Freshly picked tomatoes, mixed sizes. Local collection preferred.",
+    descriptionBn: "সদ্য তোলা বিভিন্ন আকারের টমেটো। স্থানীয়ভাবে সংগ্রহ অগ্রাধিকার।",
+    createdAt: "2026-12-09T17:30:00+06:00",
   },
   {
     id: 6,
@@ -108,9 +126,12 @@ export const MARKET_LISTINGS: Listing[] = [
     quantity: "10 tons",
     location: "Tangail",
     locationBn: "টাঙ্গাইল",
-    date: "Jul 19",
+    date: "Dec 10",
     seller: "Momin Uddin Ltd",
     sellerBn: "মোমিন উদ্দিন লিমিটেড",
+    description: "Looking for graded potatoes for a wholesale supply order.",
+    descriptionBn: "পাইকারি সরবরাহের জন্য বাছাই করা আলু প্রয়োজন।",
+    createdAt: "2026-12-10T06:50:00+06:00",
   },
   {
     id: 7,
@@ -124,9 +145,12 @@ export const MARKET_LISTINGS: Listing[] = [
     quantity: "500 dozen",
     location: "Chittagong",
     locationBn: "চট্টগ্রাম",
-    date: "Jul 18",
+    date: "Dec 9",
     seller: "Habibullah Mia",
     sellerBn: "হাবিবুল্লাহ মিয়া",
+    description: "Cavendish banana bunches offered by the dozen; harvest timing is flexible.",
+    descriptionBn: "ডজন হিসেবে ক্যাভেন্ডিশ কলার ছড়া; সংগ্রহের সময় আলোচনা করা যাবে।",
+    createdAt: "2026-12-09T12:15:00+06:00",
   },
   {
     id: 8,
@@ -140,9 +164,12 @@ export const MARKET_LISTINGS: Listing[] = [
     quantity: "800 kg",
     location: "Bogra",
     locationBn: "বগুড়া",
-    date: "Jul 17",
+    date: "Dec 10",
     seller: "Salma Khatun",
     sellerBn: "সালমা খাতুন",
+    description: "Clean mung bean harvest, packed in 50 kg sacks.",
+    descriptionBn: "পরিষ্কার মুগের ফসল, ৫০ কেজির বস্তায় প্যাক করা।",
+    createdAt: "2026-12-10T05:40:00+06:00",
   },
 ];
 

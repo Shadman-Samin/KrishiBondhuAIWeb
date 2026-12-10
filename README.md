@@ -107,7 +107,11 @@ VITE_SPACE_URL=https://hodoly163-krishibondhu-demo.hf.space
 VITE_OPENWEATHER_API_KEY=your_openweather_key
 ```
 
-If your checkout includes Firebase sign-in, configure its `VITE_FIREBASE_*` settings using the [frontend authentication guide](KrishiBondhuWeb/README.md#authentication-firebase-auth). That dashboard requires the Firebase configuration before sign-in is available. Do not assume authentication changes in a development checkout are already deployed.
+Firebase config enables Google and email/password accounts; three browser-local showcase profiles
+remain available without it. See the [frontend authentication
+guide](KrishiBondhuWeb/README.md#authentication-firebase-auth) for setup. Showcase profiles are
+sample sessions, not authenticated accounts. Do not assume authentication changes in a development
+checkout are already deployed.
 
 ```sh
 bun run dev

@@ -1,0 +1,328 @@
+{
+  "recorded_at_utc": "2026-11-20T16:30:44.686361+00:00",
+  "scope": "Local development only; genuine stdio MCP calls, no deployment claims",
+  "python_version": "3.10.5 (tags/v3.10.5:f377153, Jun  6 2022, 16:14:13) [MSC v.1929 64 bit (AMD64)]",
+  "mcp_version": "2.3.0",
+  "services": [
+    {
+      "service": "agronomy",
+      "expected_name": "krishibondhu-agronomy-workbench",
+      "language": "Python",
+      "transport": "stdio",
+      "tool": "lookup_agronomy_card",
+      "arguments": {
+        "card": "rice_blast"
+      },
+      "success": true,
+      "initialize": {
+        "_meta": null,
+        "protocolVersion": "2025-11-25",
+        "capabilities": {
+          "experimental": null,
+          "logging": null,
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "subscribe": false,
+            "listChanged": false
+          },
+          "tools": {
+            "listChanged": false
+          },
+          "completions": null,
+          "extensions": null,
+          "tasks": null
+        },
+        "serverInfo": {
+          "name": "krishibondhu-agronomy-workbench",
+          "title": null,
+          "version": "1.0.0",
+          "description": null,
+          "websiteUrl": null,
+          "icons": null
+        },
+        "instructions": "Three isolated, development-only, read-only MCP services (stdio only)."
+      },
+      "list_tools": {
+        "_meta": null,
+        "ttlMs": 0,
+        "cacheScope": "private",
+        "nextCursor": null,
+        "tools": [
+          {
+            "name": "lookup_agronomy_card",
+            "title": null,
+            "description": "Read one existing curated agronomy card; not diagnosis or generated advice.",
+            "inputSchema": {
+              "properties": {
+                "card": {
+                  "enum": [
+                    "rice_blast",
+                    "late_blight",
+                    "general"
+                  ],
+                  "title": "Card",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "card"
+              ],
+              "type": "object",
+              "title": "lookup_agronomy_cardArguments"
+            },
+            "execution": null,
+            "outputSchema": null,
+            "icons": null,
+            "annotations": {
+              "title": null,
+              "readOnlyHint": true,
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false
+            },
+            "_meta": null
+          }
+        ],
+        "resultType": "complete"
+      },
+      "call_tool": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"id\": \"rice_blast\",\n  \"title\": \"Rice Blast\",\n  \"text\": \"Rice Blast is caused by Magnaporthe oryzae. Severity Moderate. Organic treatment: spray neem oil solution (5 ml/L) on affected leaves every 5-7 days. Remove and burn heavily infected plants. Chemical treatment: apply Tricyclazole 75 WP (0.6 g/L) within 3 days. Repeat after 10-12 days if lesions persist. Prevention: use resistant varieties, avoid excess nitrogen, keep field free of standing water at night.\",\n  \"source\": \"KrishiBondhuVision/api/rag/store.py::_DOCS\",\n  \"local_only\": true,\n  \"disclaimer\": \"Curated reference only; verify treatments with local extension and product labels.\"\n}",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false,
+        "resultType": "complete"
+      },
+      "rejected_card": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "Error executing tool lookup_agronomy_card: 1 validation error for lookup_agronomy_cardArguments\ncard\n  Input should be 'rice_blast', 'late_blight' or 'general' [type=literal_error, input_value='../../secret', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/literal_error",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": true,
+        "resultType": "complete"
+      },
+      "rejected_unknown_tool": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "Unknown tool: execute_sql",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": true,
+        "resultType": "complete"
+      }
+    },
+    {
+      "service": "weather",
+      "expected_name": "krishibondhu-weather-workbench",
+      "language": "Python",
+      "transport": "stdio",
+      "tool": "get_dhaka_weather",
+      "arguments": {},
+      "success": true,
+      "initialize": {
+        "_meta": null,
+        "protocolVersion": "2025-11-25",
+        "capabilities": {
+          "experimental": null,
+          "logging": null,
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "subscribe": false,
+            "listChanged": false
+          },
+          "tools": {
+            "listChanged": false
+          },
+          "completions": null,
+          "extensions": null,
+          "tasks": null
+        },
+        "serverInfo": {
+          "name": "krishibondhu-weather-workbench",
+          "title": null,
+          "version": "1.0.0",
+          "description": null,
+          "websiteUrl": null,
+          "icons": null
+        },
+        "instructions": "Three isolated, development-only, read-only MCP services (stdio only)."
+      },
+      "list_tools": {
+        "_meta": null,
+        "ttlMs": 0,
+        "cacheScope": "private",
+        "nextCursor": null,
+        "tools": [
+          {
+            "name": "get_dhaka_weather",
+            "title": null,
+            "description": "Fetch real Open-Meteo current weather at fixed Dhaka coordinates; no fallback.",
+            "inputSchema": {
+              "properties": {},
+              "type": "object",
+              "title": "get_dhaka_weatherArguments"
+            },
+            "execution": null,
+            "outputSchema": null,
+            "icons": null,
+            "annotations": {
+              "title": null,
+              "readOnlyHint": true,
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": true
+            },
+            "_meta": null
+          }
+        ],
+        "resultType": "complete"
+      },
+      "call_tool": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"source\": \"Open-Meteo\",\n  \"request_url\": \"https://api.open-meteo.com/v1/forecast?latitude=23.8103&longitude=90.4125&current=temperature_2m,relative_humidity_2m,precipitation,weather_code&timezone=Asia%2FDhaka&forecast_days=1\",\n  \"location\": \"Dhaka, Bangladesh\",\n  \"requested_coordinates\": {\n    \"latitude\": 23.8103,\n    \"longitude\": 90.4125\n  },\n  \"timezone\": \"Asia/Dhaka\",\n  \"current\": {\n    \"time\": \"2026-11-20T22:30\",\n    \"interval\": 900,\n    \"temperature_2m\": 22.5,\n    \"relative_humidity_2m\": 96,\n    \"precipitation\": 0.4,\n    \"weather_code\": 61\n  },\n  \"current_units\": {\n    \"time\": \"iso8601\",\n    \"interval\": \"seconds\",\n    \"temperature_2m\": \"\u00b0C\",\n    \"relative_humidity_2m\": \"%\",\n    \"precipitation\": \"mm\",\n    \"weather_code\": \"wmo code\"\n  },\n  \"local_only\": true,\n  \"disclaimer\": \"Development-only public weather lookup; not a production integration or warning service.\"\n}",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false,
+        "resultType": "complete"
+      },
+      "rejected_unknown_tool": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "Unknown tool: execute_sql",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": true,
+        "resultType": "complete"
+      }
+    },
+    {
+      "service": "warehouse",
+      "expected_name": "krishibondhu-warehouse-workbench",
+      "language": "Python",
+      "transport": "stdio",
+      "tool": "summarize_price_snapshot",
+      "arguments": {},
+      "success": true,
+      "initialize": {
+        "_meta": null,
+        "protocolVersion": "2025-11-25",
+        "capabilities": {
+          "experimental": null,
+          "logging": null,
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "subscribe": false,
+            "listChanged": false
+          },
+          "tools": {
+            "listChanged": false
+          },
+          "completions": null,
+          "extensions": null,
+          "tasks": null
+        },
+        "serverInfo": {
+          "name": "krishibondhu-warehouse-workbench",
+          "title": null,
+          "version": "1.0.0",
+          "description": null,
+          "websiteUrl": null,
+          "icons": null
+        },
+        "instructions": "Three isolated, development-only, read-only MCP services (stdio only)."
+      },
+      "list_tools": {
+        "_meta": null,
+        "ttlMs": 0,
+        "cacheScope": "private",
+        "nextCursor": null,
+        "tools": [
+          {
+            "name": "summarize_price_snapshot",
+            "title": null,
+            "description": "Aggregate the fixed local warehouse readback, retaining crop/unit/date/source groups.",
+            "inputSchema": {
+              "properties": {},
+              "type": "object",
+              "title": "summarize_price_snapshotArguments"
+            },
+            "execution": null,
+            "outputSchema": null,
+            "icons": null,
+            "annotations": {
+              "title": null,
+              "readOnlyHint": true,
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false
+            },
+            "_meta": null
+          }
+        ],
+        "resultType": "complete"
+      },
+      "call_tool": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"snapshot\": \"submission/evidence/data/csv-snapshot-03/duckdb-readback.csv\",\n  \"row_count\": 22,\n  \"group_count\": 22,\n  \"groups\": [\n    {\n      \"crop\": \"Aman-Coarse\",\n      \"unit\": \"kg\",\n      \"date\": \"2026-11-20\",\n      \"source\": \"dam\",\n      \"count\": 1,\n      \"min_price\": 49.0,\n      \"max_price\": 49.0,\n      \"mean_price\": 49.0\n    },\n    {\n      \"crop\": \"Aman-Fine\",\n      \"unit\": \"kg\",\n      \"date\": \"2026-11-20\",\n      \"source\": \"dam\",\n      \"count\": 1,\n      \"min_price\": 73.5,\n      \"max_price\": 73.5,\n      \"mean_price\": 73.5\n    },\n    {\n      \"crop\": \"Aman-Medium\",\n      \"unit\": \"kg\",\n      \"date\": \"2026-11-20\",\n      \"source\": \"dam\",\n      \"count\": 1,\n      \"min_price\": 58.0,\n      \"max_price\": 58.0,\n      \"mean_price\": 58.0\n    },\n    {\n      \"crop\": \"Ata (packet)\",\n      \"unit\": \"kg\",\n      \"date\": \"2026-11-20\",\n      \"source\": \"dam\",\n      \"count\": 1,\n      \"min_price\": 59.5,\n      \"max_price\": 59.5,\n      \"mean_price\": 59.5\n    },\n    {\n      \"crop\": \"Beef\",\n      \"unit\": \"kg\",\n      \"date\": \"2026-11-20\",\n      \"source\": \"dam\",\n      \"count\": 1,\n      \"min_price\": 739.5,\n      \"max_price\": 739.5,\n      \"mean_price\": 739.5\n    },\n    {\n      \"crop\": \"Boro-Coarse\",\n      \"unit\": \"kg\",\n      \"date\": \"2026-11-20\",\n      \"source\": \"dam\",\n      \"count\": 1,\n      \"min_price\": 48.0,\n      \"max_price\": 48.0,\n      \"mean_price\": 48.0\n    },\n    {\n      \"crop\": \"Boro-Fine\",\n      \"unit\": \"kg\",\n      \"date\": \"2026-11-20\",\n      \"source\": \"dam\",\n      \"count\": 1,\n      \"min_price\": 68.0,\n      \"max_price\": 68.0,\n      \"mean_price\": 68.0\n    },\n    {\n      \"crop\": \"Boro-Medium\",\n      \"unit\": \"kg\",\n      \"date\": \"2026-11-20\",\n      \"source\": \"dam\",\n      \"count\": 1,\n      \"min_price\": 56.0,\n      \"max_price\": 56.0,\n      \"mean_price\": 56.0\n    },\n    {\n      \"crop\": \"Egg Farm-Red\",\n      \"unit\": \"kg\",\n      \"date\": \"2026-11-20\",\n      \"source\": \"dam\",\n      \"count\": 1,\n      \"min_price\": 47.5,\n      \"max_price\": 47.5,\n      \"mean_price\": 47.5\n    },\n    {\n      \"crop\": \"Farm-raised Hen\",\n      \"unit\": \"kg\",\n      \"date\": \"2026-11-20\",\n      \"source\": \"dam\",\n      \"count\": 1,\n      \"min_price\": 164.5,\n      \"max_price\": 164.5,\n      \"mean_price\": 164.5\n    },\n    {\n      \"crop\": \"Garlic-Imported\",\n      \"unit\": \"kg\",\n      \"date\": \"2026-11-20\",\n      \"source\": \"dam\",\n      \"count\": 1,\n      \"min_price\": 198.0,\n      \"max_price\": 198.0,\n      \"mean_price\": 198.0\n    },\n    {\n      \"crop\": \"Garlic-local\",\n      \"unit\": \"kg\",\n      \"date\": \"2026-11-20\",\n      \"source\": \"dam\",\n      \"count\": 1,\n      \"min_price\": 179.5,\n      \"max_price\": 179.5,\n      \"mean_price\": 179.5\n    },\n    {\n      \"crop\": \"Ginger-Imported\",\n      \"unit\": \"kg\",\n      \"date\": \"2026-11-20\",\n      \"source\": \"dam\",\n      \"count\": 1,\n      \"min_price\": 176.5,\n      \"max_price\": 176.5,\n      \"mean_price\": 176.5\n    },\n    {\n      \"crop\": \"Ginger-local\",\n      \"unit\": \"kg\",\n      \"date\": \"2026-11-20\",\n      \"source\": \"dam\",\n      \"count\": 1,\n      \"min_price\": 164.0,\n      \"max_price\": 164.0,\n      \"mean_price\": 164.0\n    },\n    {\n      \"crop\": \"Gram-Whole\",\n      \"unit\": \"kg\",\n      \"date\": \"2026-11-20\",\n      \"source\": \"dam\",\n      \"count\": 1,\n      \"min_price\": 87.5,\n      \"max_price\": 87.5,\n      \"mean_price\": 87.5\n    },\n    {\n      \"crop\": \"Green Chili\",\n      \"unit\": \"kg\",\n      \"date\": \"2026-11-20\",\n      \"source\": \"dam\",\n      \"count\": 1,\n      \"min_price\": 227.5,\n      \"max_price\": 227.5,\n      \"mean_price\": 227.5\n    },\n    {\n      \"crop\": \"Iodized Salt (Packed)\",\n      \"unit\": \"kg\",\n      \"date\": \"2026-11-20\",\n      \"source\": \"dam\",\n      \"count\": 1,\n      \"min_price\": 36.0,\n      \"max_price\": 36.0,\n      \"mean_price\": 36.0\n    },\n    {\n      \"crop\": \"Mung\",\n      \"unit\": \"kg\",\n      \"date\": \"2026-11-20\",\n      \"source\": \"dam\",\n      \"count\": 1,\n      \"min_price\": 125.0,\n      \"max_price\": 125.0,\n      \"mean_price\": 125.0\n    },\n    {\n      \"crop\": \"Mutton\",\n      \"unit\": \"kg\",\n      \"date\": \"2026-11-20\",\n      \"source\": \"dam\",\n      \"count\": 1,\n      \"min_price\": 1000.0,\n      \"max_price\": 1000.0,\n      \"mean_price\": 1000.0\n    },\n    {\n      \"crop\": \"Onion-local\",\n      \"unit\": \"kg\",\n      \"date\": \"2026-11-20\",\n      \"source\": \"dam\",\n      \"count\": 1,\n      \"min_price\": 62.0,\n      \"max_price\": 62.0,\n      \"mean_price\": 62.0\n    },\n    {\n      \"crop\": \"Soybean\",\n      \"unit\": \"kg\",\n      \"date\": \"2026-11-20\",\n      \"source\": \"dam\",\n      \"count\": 1,\n      \"min_price\": 164.0,\n      \"max_price\": 164.0,\n      \"mean_price\": 164.0\n    },\n    {\n      \"crop\": \"Sugar (Local)\",\n      \"unit\": \"kg\",\n      \"date\": \"2026-11-20\",\n      \"source\": \"dam\",\n      \"count\": 1,\n      \"min_price\": 133.5,\n      \"max_price\": 133.5,\n      \"mean_price\": 133.5\n    }\n  ],\n  \"local_only\": true,\n  \"disclaimer\": \"Fixed CSV DuckDB readback aggregate, not live market data or an SQL service.\"\n}",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false,
+        "resultType": "complete"
+      },
+      "rejected_unknown_tool": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "Unknown tool: execute_sql",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": true,
+        "resultType": "complete"
+      }
+    }
+  ]
+}

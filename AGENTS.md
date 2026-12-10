@@ -70,14 +70,17 @@ Python 3.10 venv at `KrishiBondhuVision/.venv/`. Run:
 
 ### Key files
 - `api/server.py` — whole backend. Lazy model load (`hf_hub_download` fallback). `/health` **calls the loader** (`get_model()`), so the first call after a restart waits for the weights; it returns `{ok:false…}` only if loading fails.
+- `api/llm.py` — shared provider rotation/fallback for FastAPI and the demo Space. Local and hosted configuration now uses `primary,openrouter` with `round_robin`; existing primary settings remain unchanged. Named backups use `ADVISE_<NAME>_{URL,MODEL,API_KEY,HOSTED}`. Setup, cooldowns and deployment: `docs/llm-providers.md`.
 - `api/rag/` — semantic chunking + Contextual RAG (context-prefixed passages) + TF-IDF cosine store + light Graph RAG (crop→disease→treatment multi-hop boost); injected silently into `/advise` + `/chat` (top-2 passages).
 - `api/agent/` — `POST /agent/run` loop: intent → retrieve → advise → verify, returning the node trace; bounded to one retrieve + one verify pass.
 - `api/admin.py` — `GET /admin/stats` (per-endpoint counters + token estimates) and `/admin/audit` (500-event ring), RBAC via `X-Admin-Token` (`ADMIN_TOKEN`; open when unset). The API Space has it **set** → `403` without the header.
 - `api/market.py` — DAM homepage-marquee scrape (bilingual `?L=E`/`?L=B`, merged by row order, regex, no session needed), daily cache; history in `market_history.json` (written **only** on live scrapes). **Never 500s:** live → last-good in-memory → shipped dataset `KrishiBondhuWeb/src/data/market-prices.json` (or `MARKET_STATIC_FILE`; 8 crops, dated) → `[]`; `/market-prices` reports which via `sources`, and static rows carry `source:"dataset"`. No second live feed (TCB/community tracker) — add here when reachable.
+- `api/soil.py` — location-based `/api/areas` and `/api/soil/*` REST routes backed by SQLite and bundled administrative boundaries. Agronomic seeds, thresholds, scores and fertilizer rules are **unverified samples**. Ingestion, privacy and hosted setup: `docs/soil-analysis.md`. Hosted Gradio web mode needs `VITE_SOIL_API_URL` pointing to a deployed REST backend; the demo Space does not serve these routes. The older `/soil/analyze` app-compat endpoint remains a stub.
 - `.env` (never commit): `ADVISE_URL`, `ADVISE_MODEL`, `ADVISE_API_KEY`, `ADVISE_HOSTED`, `KRISHI_API_KEY`, `OPENWEATHER_API_KEY`, `ADMIN_TOKEN`, `CORS_ORIGINS`, `HF_MODEL_REPO`, `MARKET_STATIC_FILE`.
 
 ### LLM modes
-- **Hosted (production):** `ADVISE_URL=https://api.groq.com/openai/v1`, `ADVISE_MODEL=openai/gpt-oss-20b`, key in Space Secrets. `llama-3.3-70b-versatile` is NOT usable on Groq's free tier (403).
+- **Provider routing:** `ADVISE_STRATEGY=round_robin` shares request counts across configured providers; `failover` prefers list order. Failed providers cool down (default 60 s; honor `Retry-After`); requests try each available provider once. Stream fallback happens only before visible text. State is per process, not shared across Spaces. Keys belong only in backend env/Space Secrets.
+- **Hosted (production):** Existing Groq `openai/gpt-oss-20b` remains primary, with tested OpenRouter `openai/gpt-oss-20b` backup enabled on both Spaces. Both passed the four canonical provider checks; hosted functional probes after the current Space rebuilds are pending. `llama-3.3-70b-versatile` is NOT usable on Groq's free tier (403).
 - **Local (dev):** LM Studio `:127.0.0.1:1234/v1`, model `qwen3.5-4b-uncensored-hauhaucs-aggressive`. Local path uses `continue_assistant_turn: True` + a `" response"` assistant turn to force reliable streaming; hosted path uses standard calls. Ollama runbook (Qwen2.5 3B / Llama 3.2 3B / DeepSeek-R1 7B eval-only) in `KrishiBondhuVision/MODELS.md`.
 
 ### Endpoints
@@ -89,6 +92,7 @@ Python 3.10 venv at `KrishiBondhuVision/.venv/`. Run:
 | `GET /health` | `{ok, model, classes}` |
 | `GET /market-prices` (+`/history?crop=&days=`) | live rows / rolling points |
 | `POST /agent/run` | agentic loop + trace |
+| `POST /agent/task` | bounded site planner + weather/market tools + validated browser actions; see `docs/agent-mode.md` (production rollout pending) |
 | `GET /admin/stats` · `/admin/audit` | token-gated RBAC |
 | `POST /disease/detect` (+`/api/…`) | app REST-compat (any client, incl. the separately maintained Flutter app) |
 | `POST /assistant/chat` (+`/api/…`) | app chat |
@@ -108,11 +112,11 @@ Middleware: CORS via `CORS_ORIGINS` (default `*` — that is the live Space's se
 - `/predict(img)` → **3 outputs** `(summary, advice_en, advice_bn)` — one LLM call requesting strict `{"en","bn"}` JSON (max_tokens 1024, knowledge-base fallback on bad JSON). `/"predict"` api-name wraps `predict_any`: try GPU (`@spaces.GPU(duration=30)`) → auto-fallback `predict_cpu` on quota/GPU errors.
 - Hidden `/predict_cpu` API (`api_name="predict"` on the cpu event). `cache_examples=False` mandatory (persisted Gradio cache re-used stale quota stubs). Blocks: JPG/PNG examples live; chat (+history, context-folded into one message, max ~6 turns), market, hidden cpu api. `demo.launch(mcp_server=True)` → Space **is** an MCP server too.
 - **Sync rule:** any change to the Space's `/predict` signature MUST be mirrored in `KrishiBondhuWeb/src/lib/space-client.ts` (and vice versa) — they share no schema library; keep them honest.
-- **Updating the Space:** use Python API from the venv —
+- **Updating the Space:** stage with `scripts/stage-demo-space.py`, then upload the printed directory in one commit using Python from the venv. The bundle must include `api/llm.py` + empty `api/__init__.py` alongside `app.py`; uploading only `app.py` breaks the shared import. See `docs/llm-providers.md`.
   ```python
-  from huggingface_hub import upload_file  # hf CLI 'upload' 402s, broken; upload_file works
-  upload_file(path_or_fileobj='space-demo/app.py', path_in_repo='app.py',
-              repo_id='hodoly163/krishibondhu-demo', repo_type='space')
+  from huggingface_hub import HfApi  # hf CLI 'upload' 402s; Python API works
+  HfApi().upload_folder(folder_path='PRINTED_STAGE_DIRECTORY',
+                       repo_id='hodoly163/krishibondhu-demo', repo_type='space')
   ```
 - Free-tier behaviour: ZeroGPU per-visitor daily quota (error text "You have exceeded your ZeroGPU runs limit"), ~48 h sleep + 1–2 min cold wake. UI copy: retry/wake/quota messaging via `describeFailure` in `space-client.ts`.
 
@@ -130,7 +134,7 @@ TanStack Start + React 19 + Vite 8 (`@lovable.dev/vite-tanstack-config`) + Tailw
 
 - `lib/model-api.ts` — backend switch + FastAPI client. `lib/space-client.ts` — Gradio adapter (per-lang advice cache `lastSpaceAdvice {en,bn}`, `composeMessage` folds `formatContext` + last ~6 turns into one `/chat` message, `withRetry` 4 s backoff ×1, `shortCause`/`describeFailure` for quota vs wake copy).
 - Routes: `__root.tsx`, `index.tsx` (landing), `dashboard.tsx` (LangProvider gate), `dashboard/*` (index, weather, soil, disease, chat, crop-calendar, marketplace, settings).
-- Marketplace fetches `/market-prices` (or Space) with a dated dataset fallback → demo-safe offline; the price-history chart only fills in `fastapi` mode (the Space has no history endpoint). Chat page streams — render **only** `choices[0].delta.content`; the stream also carries the model's private `delta.reasoning` (most chunks). Disease page appends the real failure cause (≤140 chars) to error copy, bilingual.
+- Marketplace fetches `/market-prices` (or Space) with a dated dataset fallback → demo-safe offline; the price-history chart only fills in `fastapi` mode (the Space has no history endpoint). Chat page streams — render **only** `choices[0].delta.content`; the shared router filters reasoning before forwarding SSE (hosted functional probe pending; older deployments may emit `delta.reasoning`). Disease page appends the real failure cause (≤140 chars) to error copy, bilingual.
 - ESLint: pre-existing errors in `i18n.tsx`, `dashboard/index.tsx`, `dashboard/marketplace.tsx` — leave them.
 - **TanStack version skew** breaks SSR (`MISSING_EXPORT`): `router`/`start`/vite-plugin must move together (aligned at router 1.170.44 / start 1.169.2 / plugin 1.168.46; commit `7486f21`).
 
@@ -150,4 +154,4 @@ TanStack Start + React 19 + Vite 8 (`@lovable.dev/vite-tanstack-config`) + Tailw
 - **Secrets**: `KRISHI_API_KEY` is **inert** (auth removed, header ignored) but stays in `.env`, never committed; Groq key in Space Secrets; OpenWeather key on Vercel + `.env.local`. Never log or commit any `.env` value. Public README/docs must NOT advertise that auth was removed.
 - **Public-repo hygiene** (`README.md` root = limited info): no base-model IDs or easter egg detail there — internal names only live here and in `KrishiBondhuWeb/README.md`.
 - **Eval/verification**: `scripts/eval_accuracy.py` (top-1 w/ coverage-gap accounting, documented gaps e.g. banana sigatoka), `stage_eval.py`, `test_yolo.py` gate model swaps; scripted probes: RAG precision (rice_blast hit ≥0.45 cosine), identity-leak probes, JSON-contract checks, SSE `[DONE]` checks; `audit_submission.py` audits submission char-minima. Verification is evidence-first before any completion claim.
-- **Space deploy necessity**: frontend changes need push (Vercel auto-build). Space changes need `upload_file` + wait for the Space to finish rebuilding.
+- **Space deploy necessity**: frontend changes need push (Vercel auto-build). Space changes need a complete `upload_folder` bundle (including shared modules) + wait for the Space to finish rebuilding. Current revisions (2026-12-10): demo `8d3c9409e800e09bd0856ca7df31552ea7fdebbd` (RUNNING); API `f03450de49bb97f81ef8b752e631f255f9476419` (RUNNING). Hosted REST market, divisions, OpenAPI and greeting probes passed; DAM returned the dated dataset fallback during that probe. Vercel production/preview have market, soil and agent REST origins set to the API Space. See `docs/DEPLOY.md`.

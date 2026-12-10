@@ -1,0 +1,240 @@
+{
+  "data": [
+    {
+      "customdata": [
+        [
+          "2026-11-20",
+          "",
+          "kg",
+          "dam"
+        ],
+        [
+          "2026-11-20",
+          "",
+          "kg",
+          "dam"
+        ],
+        [
+          "2026-11-20",
+          "",
+          "kg",
+          "dam"
+        ],
+        [
+          "2026-11-20",
+          "",
+          "kg",
+          "dam"
+        ],
+        [
+          "2026-11-20",
+          "",
+          "kg",
+          "dam"
+        ],
+        [
+          "2026-11-20",
+          "",
+          "kg",
+          "dam"
+        ],
+        [
+          "2026-11-20",
+          "",
+          "kg",
+          "dam"
+        ],
+        [
+          "2026-11-20",
+          "",
+          "kg",
+          "dam"
+        ],
+        [
+          "2026-11-20",
+          "",
+          "kg",
+          "dam"
+        ],
+        [
+          "2026-11-20",
+          "",
+          "kg",
+          "dam"
+        ],
+        [
+          "2026-11-20",
+          "",
+          "kg",
+          "dam"
+        ],
+        [
+          "2026-11-20",
+          "",
+          "kg",
+          "dam"
+        ],
+        [
+          "2026-11-20",
+          "",
+          "kg",
+          "dam"
+        ],
+        [
+          "2026-11-20",
+          "",
+          "kg",
+          "dam"
+        ],
+        [
+          "2026-11-20",
+          "",
+          "kg",
+          "dam"
+        ],
+        [
+          "2026-11-20",
+          "",
+          "kg",
+          "dam"
+        ],
+        [
+          "2026-11-20",
+          "",
+          "kg",
+          "dam"
+        ],
+        [
+          "2026-11-20",
+          "",
+          "kg",
+          "dam"
+        ],
+        [
+          "2026-11-20",
+          "",
+          "kg",
+          "dam"
+        ],
+        [
+          "2026-11-20",
+          "",
+          "kg",
+          "dam"
+        ],
+        [
+          "2026-11-20",
+          "",
+          "kg",
+          "dam"
+        ],
+        [
+          "2026-11-20",
+          "",
+          "kg",
+          "dam"
+        ]
+      ],
+      "hovertemplate": "%{y}: %{x} BDT \u002f %{customdata[2]}\u003cbr\u003eSource date: %{customdata[0]}\u003cbr\u003eMarket: %{customdata[1]}\u003cbr\u003eSource: %{customdata[3]}\u003cextra\u003e\u003c\u002fextra\u003e",
+      "marker": {
+        "color": "#16A34A",
+        "opacity": 0.8,
+        "size": 10
+      },
+      "mode": "markers",
+      "name": "2026-11-20",
+      "x": [
+        49.0,
+        73.5,
+        58.0,
+        59.5,
+        739.5,
+        48.0,
+        68.0,
+        56.0,
+        47.5,
+        164.5,
+        198.0,
+        179.5,
+        176.5,
+        164.0,
+        87.5,
+        227.5,
+        36.0,
+        125.0,
+        1000.0,
+        62.0,
+        164.0,
+        133.5
+      ],
+      "y": [
+        "Aman-Coarse",
+        "Aman-Fine",
+        "Aman-Medium",
+        "Ata (packet)",
+        "Beef",
+        "Boro-Coarse",
+        "Boro-Fine",
+        "Boro-Medium",
+        "Egg Farm-Red",
+        "Farm-raised Hen",
+        "Garlic-Imported",
+        "Garlic-local",
+        "Ginger-Imported",
+        "Ginger-local",
+        "Gram-Whole",
+        "Green Chili",
+        "Iodized Salt (Packed)",
+        "Mung",
+        "Mutton",
+        "Onion-local",
+        "Soybean",
+        "Sugar (Local)"
+      ],
+      "type": "scatter"
+    }
+  ],
+  "layout": {
+    "template": {
+      "data": {
+        "scatter": [
+          {
+            "type": "scatter"
+          }
+        ]
+      }
+    },
+    "font": {
+      "family": "Inter, sans-serif",
+      "size": 14,
+      "color": "#1D3327"
+    },
+    "margin": {
+      "l": 110,
+      "r": 20,
+      "t": 24,
+      "b": 90
+    },
+    "xaxis": {
+      "title": {
+        "text": "Price (BDT per recorded unit)"
+      },
+      "gridcolor": "#E2E8DE",
+      "zeroline": false
+    },
+    "yaxis": {
+      "title": {},
+      "categoryorder": "category descending"
+    },
+    "legend": {
+      "title": {
+        "text": "Source date"
+      },
+      "orientation": "h",
+      "y": -0.15
+    },
+    "height": 704,
+    "paper_bgcolor": "#FFFFFF",
+    "plot_bgcolor": "#FFFFFF"
+  }
+}

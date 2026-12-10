@@ -1,0 +1,14 @@
+{
+  "scope": "local LLM extraction of dated dataset sample; not production",
+  "model": "qwen2.5:0.5b",
+  "input": "The recorded price for Wheat is 58. This is a dated dataset sample, not today's live quote.",
+  "expected": {
+    "crop": "Wheat",
+    "price": 58
+  },
+  "actual": {
+    "crop": "Wheat",
+    "price": 58
+  },
+  "success": true
+}

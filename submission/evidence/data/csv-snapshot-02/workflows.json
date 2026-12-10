@@ -1,0 +1,23 @@
+{
+  "runtime_directory": "E:\\Temp_User\\opencode\\data-workbench-runtime-jpt8ypnq",
+  "prefect": {
+    "temporary_server_stopped": true,
+    "success": false,
+    "error_type": "PrefectHTTPStatusError"
+  },
+  "dagster": {
+    "success": true,
+    "run_id": "59d17ed0-0549-4084-9e91-83b486e37358",
+    "snapshot": {
+      "archive_path": "F:\\KrishiBondhu\\submission\\evidence\\data\\csv-snapshot-02\\dagster-delta",
+      "row_count": 22,
+      "duckdb_row_count": 22,
+      "delta_version": 0,
+      "read_back_equal": true,
+      "committed_parquet_files": [
+        "F:/KrishiBondhu/submission/evidence/data/csv-snapshot-02/dagster-delta/part-00000-52393f46-d1d1-4c4a-bcb3-78479f3e7255-c000.snappy.parquet"
+      ],
+      "read_method": "DeltaTable.file_uris -> DuckDB read_parquet; in-memory DuckDB"
+    }
+  }
+}

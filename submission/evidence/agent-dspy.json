@@ -1,0 +1,21 @@
+{
+  "framework": "DSPy",
+  "model": "qwen2.5:0.5b",
+  "base_url": "http://127.0.0.1:11434/v1",
+  "max_output_tokens": 150,
+  "network_policy": "loopback-only",
+  "timestamp_utc": "2026-11-20T16:29:18.531282+00:00",
+  "command": "E:\\Temp_User\\opencode\\agent-workbench-venv\\Scripts\\python.exe KrishiBondhuVision/scripts/agent_workbench.py dspy --output submission/evidence/agent-dspy.json",
+  "grounding_source": "KrishiBondhuVision/api/rag/store.py::_DOCS[general]",
+  "passage": "Use clean seed, balanced fertilizer, and good field hygiene. Remove affected leaves and spray neem oil (5 ml/L) every 5-7 days. Consult local extension for targeted fungicide for the specific crop. Maintain regular monitoring. Clear drainage channels before monsoon.",
+  "versions": {
+    "dspy": "3.0.3",
+    "openai": "1.109.1"
+  },
+  "success": true,
+  "response": "Use clean seed, balanced fertilizer, and good field hygiene. Remove affected leaves and spray neem oil (5 ml/L) every 5-7 days. Consult local extension for targeted fungicide for the specific crop. Maintain regular monitoring. Clear drainage channels before monsoon. [[ ## completed ## ]]",
+  "error": null,
+  "scope": "local SDK comparison, not production or multiagent",
+  "usage": "{'completion_tokens': 66, 'prompt_tokens': 225, 'total_tokens': 291, 'completion_tokens_details': None, 'prompt_tokens_details': PromptTokensDetailsWrapper(audio_tokens=None, cached_tokens=224, text_tokens=None, image_tokens=None)}",
+  "elapsed_seconds": 10.141
+}

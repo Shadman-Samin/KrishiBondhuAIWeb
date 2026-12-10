@@ -4,9 +4,23 @@ import ReactMarkdown from "react-markdown";
 import { Bot, History, Loader2, MapPin, MessageCircle, Plus, Send, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useLang } from "@/lib/i18n";
-import { useDistrict } from "@/lib/district";
+import { useFarm } from "@/lib/farm-context";
 import { DISTRICTS } from "@/lib/weather-api";
-import { buildContext, sendChat, type ChatLang, type ChatMessage } from "@/lib/model-api";
+import {
+  buildContext,
+  runAgent,
+  streamChat,
+  agentAvailable,
+  type ChatLang,
+  type ChatMessage,
+} from "@/lib/model-api";
+import { applyAgentActions, revertAgentChanges } from "@/lib/agent-actions";
+import { ChatError, chatErrorMessage } from "@/lib/chat-errors";
+import {
+  AgentActivityPanel,
+  AgentModeSwitch,
+  type AgentActivity,
+} from "@/components/dashboard/agent-activity";
 import { ChatHistoryPanel } from "@/components/dashboard/chat-history";
 import {
   Sheet,
@@ -16,8 +30,18 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 import { useChatSessions } from "@/lib/use-chat-sessions";
+import { useAuth } from "@/lib/auth";
+import {
+  canonicalDistrict,
+  soilAdvisorPrompt,
+  soilContextForDistrict,
+  useSoilProfile,
+} from "@/lib/soil-profile";
 
 export const Route = createFileRoute("/dashboard/chat")({
+  validateSearch: (search: Record<string, unknown>): { soil?: boolean } => ({
+    soil: search.soil === true || search.soil === "true" ? true : undefined,
+  }),
   component: ChatPage,
 });
 
@@ -53,16 +77,33 @@ const QUICK_PROMPTS: { en: string; bn: string; words: string[] }[] = [
   },
 ];
 
+const AGENT_PROMPTS = [
+  {
+    en: "Add tomatoes planted today to my farm and check the weather.",
+    bn: "আজ রোপণ করা টমেটো আমার খামারে যোগ করুন ও আবহাওয়া দেখুন।",
+  },
+  { en: "Compare the available potato prices.", bn: "পাওয়া আলুর বাজারদর তুলনা করুন।" },
+  {
+    en: "Show my farm crops and open the crop calendar.",
+    bn: "আমার খামারের ফসল দেখান ও ফসল পঞ্জিকা খুলুন।",
+  },
+];
+
 const GREETINGS = {
   en: "Hi! I'm your AI field assistant. Ask me anything about crops, pests, weather or selling — I'll use your location and this season's conditions to answer.",
   bn: "হ্যালো! আমি আপনার এআই সহকারী। ফসল, পোকা, আবহাওয়া বা বিক্রি নিয়ে প্রশ্ন করুন — আপনার এলাকা ও এই মৌসুমের অবস্থা দেখে উত্তর দেব।",
 };
 
 function ChatPage() {
+  const { user } = useAuth();
   const { lang } = useLang();
   const t = (en: string, bn: string) => (lang === "bn" ? bn : en);
   const chatLang = (lang === "bn" ? "bn" : "en") as ChatLang;
-  const [district, setDistrict] = useDistrict();
+  const { profile: farmProfile, updateProfile, saveProfile } = useFarm();
+  const district = farmProfile.district;
+  const { profile: soilProfile, ready: soilReady } = useSoilProfile(user?.uid ?? null);
+  const { soil: openSoilQuestion } = Route.useSearch();
+  const soilContext = soilContextForDistrict(soilProfile, district);
 
   const {
     sessions,
@@ -78,34 +119,68 @@ function ChatPage() {
     clearAll,
     selectSession,
     newChat,
-  } = useChatSessions();
+  } = useChatSessions(user?.uid ?? null);
 
   const [input, setInput] = useState("");
   const [sending, setSending] = useState(false);
+  const [streamedReply, setStreamedReply] = useState("");
+  const [mode, setMode] = useState<"chat" | "agent">("chat");
+  const [agentActivity, setAgentActivity] = useState<AgentActivity>();
   const [pendingSessionId, setPendingSessionId] = useState<string | null>(null);
   const [error, setError] = useState<{ sessionId: string; message: string } | null>(null);
   const [mobileHistoryOpen, setMobileHistoryOpen] = useState(false);
   const endRef = useRef<HTMLDivElement>(null);
   const sendingRef = useRef(false);
+  const cancelledRequest = useRef(false);
+  const soilPrefilled = useRef(false);
+  const mounted = useRef(true);
+  const farmRef = useRef(farmProfile);
+  const activeSessionRef = useRef(activeId);
+  farmRef.current = farmProfile;
+  activeSessionRef.current = activeId;
+
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!openSoilQuestion || !soilReady || !soilProfile || soilPrefilled.current) return;
+    soilPrefilled.current = true;
+    const areaDistrict = soilProfile.result.area.district_en;
+    if (areaDistrict && !farmProfile.district)
+      updateProfile({
+        district:
+          DISTRICTS.find((item) => canonicalDistrict(item.name) === canonicalDistrict(areaDistrict))
+            ?.name ?? areaDistrict,
+      });
+    setInput(soilAdvisorPrompt(soilProfile, chatLang));
+  }, [openSoilQuestion, soilReady, soilProfile, chatLang, updateProfile, farmProfile.district]);
 
   const pending = pendingSessionId !== null && pendingSessionId === activeId;
   const visibleError = error?.sessionId === activeId ? error.message : null;
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages, pending, activeId]);
+  }, [messages, pending, activeId, streamedReply]);
 
   async function send(text: string) {
     const question = text.trim();
-    if (!question || sendingRef.current) return;
+    if (!question || sendingRef.current || !ready) return;
 
     sendingRef.current = true;
+    cancelledRequest.current = false;
     setInput("");
     setError(null);
 
     const userMessage: ChatMessage = { role: "user", content: question };
     const history = [...messages, userMessage];
+    const agentRequest = mode === "agent";
     const targetId = activeId && activeSession ? activeId : createSession(userMessage);
+
+    activeSessionRef.current = targetId;
 
     if (activeId && activeSession) {
       appendMessage(activeId, userMessage);
@@ -113,36 +188,165 @@ function ChatPage() {
 
     setSending(true);
     setPendingSessionId(targetId);
+    setStreamedReply("");
+    setAgentActivity(undefined);
+    let partialReply = "";
     try {
-      const context = await buildContext(district, chatLang);
-      const reply = await sendChat(history, chatLang, context);
-      if (reply) {
-        appendMessage(targetId, { role: "assistant", content: reply });
+      let reply: string | null;
+      if (agentRequest) {
+        const result = await runAgent(
+          question,
+          chatLang,
+          {
+            farmer: { district: district || null },
+            farm: farmProfile,
+            soil: soilContext,
+          },
+          history.slice(-12),
+        );
+        if (!mounted.current) return;
+        const activity: AgentActivity = {
+          sessionId: targetId,
+          trace: result.trace,
+          changes: [],
+          pages: [],
+        };
+        reply = result.reply;
+        if (cancelledRequest.current || activeSessionRef.current !== targetId) {
+          reply = [
+            reply,
+            t(
+              "Farm changes were not applied because you switched chats. Send the task again to apply them.",
+              "চ্যাট বদলানোর কারণে খামারের পরিবর্তন করা হয়নি। পরিবর্তনের জন্য আবার অনুরোধ পাঠান।",
+            ),
+          ]
+            .filter(Boolean)
+            .join("\n\n");
+        } else if (
+          result.actions.some((action) => action.type !== "open_page") &&
+          JSON.stringify(farmRef.current) !== JSON.stringify(farmProfile)
+        ) {
+          activity.error = t(
+            "Your farm changed while this task was running. No agent changes were applied. Send the task again using the current farm details.",
+            "কাজ চলার সময় খামারের তথ্য বদলেছে। এজেন্ট কোনো পরিবর্তন করেনি। বর্তমান তথ্য দিয়ে আবার অনুরোধ পাঠান।",
+          );
+          reply = [reply, activity.error].filter(Boolean).join("\n\n");
+        } else {
+          try {
+            const before = farmRef.current;
+            const applied = applyAgentActions(before, result.actions);
+            if (applied.changes.length) {
+              saveProfile(applied.profile);
+              farmRef.current = applied.profile;
+              activity.before = before;
+              activity.after = applied.profile;
+              activity.changes = applied.changes;
+              const receipt =
+                t("Saved in this browser:", "এই ব্রাউজারে সংরক্ষিত:") +
+                "\n" +
+                applied.changes.map((change) => `- ${change[chatLang]}`).join("\n");
+              reply = [reply, receipt].filter(Boolean).join("\n\n");
+            }
+            if (
+              !applied.changes.length &&
+              result.actions.some((action) => action.type !== "open_page")
+            ) {
+              reply = [
+                reply,
+                t(
+                  "Your farm already matches the requested changes.",
+                  "আপনার খামারের তথ্য ইতিমধ্যে অনুরোধের সঙ্গে মিলে আছে।",
+                ),
+              ]
+                .filter(Boolean)
+                .join("\n\n");
+            }
+            activity.pages = applied.pages;
+          } catch {
+            activity.error = t(
+              "Farm changes could not be saved. Check browser storage and try again. No changes were applied.",
+              "খামারের পরিবর্তন সংরক্ষণ করা যায়নি। ব্রাউজারের স্টোরেজ দেখুন ও আবার চেষ্টা করুন। কোনো পরিবর্তন করা হয়নি।",
+            );
+            reply = [reply, activity.error].filter(Boolean).join("\n\n");
+          }
+        }
+        setAgentActivity(activity);
       } else {
-        appendMessage(targetId, {
-          role: "assistant",
-          content: t(
-            "The offline AI is unavailable right now. Please try again in a moment.",
-            "অফলাইন এআই এই মুহূর্তে অনুপলব্ধ। একটু পরে আবার চেষ্টা করুন।",
-          ),
+        const context = await buildContext(district, chatLang, soilContext, farmProfile, history);
+        reply = await streamChat(history, chatLang, context, (piece) => {
+          partialReply += piece;
+          if (mounted.current) setStreamedReply((current) => current + piece);
         });
       }
-    } catch {
-      setError({
-        sessionId: targetId,
-        message: t(
-          "Connection error. Check the server.",
-          "সংযোগ সমস্যা। সার্ভার ঠিক আছে কিনা দেখুন।",
-        ),
-      });
+      if (!mounted.current) return;
+      if (reply) {
+        appendMessage(targetId, { role: "assistant", content: reply });
+      } else throw new ChatError("unavailable");
+    } catch (cause) {
+      if (mounted.current && partialReply) {
+        appendMessage(targetId, { role: "assistant", content: partialReply, incomplete: true });
+        setStreamedReply("");
+      }
+      if (mounted.current)
+        setError({
+          sessionId: targetId,
+          message: agentRequest
+            ? t(
+                "The agent could not complete this task. No farm changes were applied. Please try again.",
+                "এজেন্ট কাজটি শেষ করতে পারেনি। খামারে কোনো পরিবর্তন করা হয়নি। আবার চেষ্টা করুন।",
+              )
+            : partialReply
+              ? ""
+              : chatErrorMessage(cause, chatLang),
+        });
     } finally {
       sendingRef.current = false;
-      setSending(false);
-      setPendingSessionId(null);
+      if (mounted.current) {
+        setSending(false);
+        setPendingSessionId(null);
+        if (!partialReply) setStreamedReply("");
+      }
+    }
+  }
+
+  function undoAgentChanges() {
+    if (!agentActivity?.before || !agentActivity.after || sending || agentActivity.undone) return;
+    try {
+      const restored = revertAgentChanges(
+        farmRef.current,
+        agentActivity.before,
+        agentActivity.after,
+      );
+      const changed = JSON.stringify(restored) !== JSON.stringify(farmRef.current);
+      if (changed) {
+        saveProfile(restored);
+        farmRef.current = restored;
+      }
+      const receipt = changed
+        ? t(
+            "Reverted the agent changes that had not been edited again. Later farm edits were kept.",
+            "এজেন্টের যে পরিবর্তনগুলো পরে বদলানো হয়নি সেগুলো ফিরিয়ে নেওয়া হয়েছে। পরের পরিবর্তন রাখা হয়েছে।",
+          )
+        : t(
+            "Nothing was reverted because those farm details changed again. Your current edits were kept.",
+            "তথ্য আবার বদলানো হয়েছে বলে কিছু ফিরিয়ে নেওয়া হয়নি। বর্তমান পরিবর্তন রাখা হয়েছে।",
+          );
+      setAgentActivity({ ...agentActivity, undone: true, error: undefined, undoReceipt: receipt });
+      appendMessage(agentActivity.sessionId, { role: "assistant", content: receipt });
+    } catch {
+      setAgentActivity({
+        ...agentActivity,
+        error: t(
+          "These changes could not be undone. Your current farm profile was kept.",
+          "পরিবর্তন ফিরিয়ে নেওয়া যায়নি। খামারের বর্তমান তথ্য রাখা হয়েছে।",
+        ),
+      });
     }
   }
 
   function handleNewChat() {
+    if (sendingRef.current) cancelledRequest.current = true;
+    activeSessionRef.current = null;
     newChat();
     setInput("");
     setError(null);
@@ -150,20 +354,37 @@ function ChatPage() {
   }
 
   function handleSelectChat(id: string) {
+    if (sendingRef.current && id !== activeSessionRef.current) cancelledRequest.current = true;
+    activeSessionRef.current = id;
     selectSession(id);
     setInput("");
     setError(null);
     setMobileHistoryOpen(false);
   }
 
+  function handleDeleteChat(id: string) {
+    if (activeSessionRef.current === id) {
+      if (sendingRef.current) cancelledRequest.current = true;
+      activeSessionRef.current = null;
+    }
+    deleteSession(id);
+  }
+
   function handleClearAll() {
+    if (sendingRef.current) cancelledRequest.current = true;
+    activeSessionRef.current = null;
     clearAll();
     setInput("");
     setError(null);
     setMobileHistoryOpen(false);
   }
 
-  const suggested = ready && messages.length === 0 && !input.trim() ? QUICK_PROMPTS : [];
+  const suggested =
+    ready && messages.length === 0 && !input.trim()
+      ? mode === "agent"
+        ? AGENT_PROMPTS
+        : QUICK_PROMPTS
+      : [];
 
   return (
     <div className="flex h-full min-h-0 gap-4">
@@ -177,7 +398,7 @@ function ChatPage() {
           onNew={handleNewChat}
           onSelect={handleSelectChat}
           onRename={renameSession}
-          onDelete={deleteSession}
+          onDelete={handleDeleteChat}
           onClearAll={handleClearAll}
         />
       </aside>
@@ -199,7 +420,7 @@ function ChatPage() {
             onNew={handleNewChat}
             onSelect={handleSelectChat}
             onRename={renameSession}
-            onDelete={deleteSession}
+            onDelete={handleDeleteChat}
             onClearAll={handleClearAll}
             onClose={() => setMobileHistoryOpen(false)}
           />
@@ -243,10 +464,17 @@ function ChatPage() {
               <MapPin className="h-4 w-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none" />
               <select
                 value={district}
-                onChange={(e) => setDistrict(e.target.value)}
+                onChange={(e) => updateProfile({ district: e.target.value })}
                 className="appearance-none rounded-lg border border-border bg-card pl-9 pr-8 py-1.5 text-sm text-foreground outline-none focus:ring-2 focus:ring-primary/40 cursor-pointer"
                 aria-label={t("District", "জেলা")}
               >
+                {!DISTRICTS.some((item) => item.name === district) && (
+                  <option value={district}>
+                    {soilProfile?.result.area.district_en === district
+                      ? t(district, soilProfile.result.area.district_bn ?? district)
+                      : district || t("District unknown", "জেলা অজানা")}
+                  </option>
+                )}
                 {DISTRICTS.map((d) => (
                   <option key={d.name} value={d.name}>
                     {t(d.name, d.nameBn)}
@@ -259,6 +487,20 @@ function ChatPage() {
             </div>
           </div>
         </div>
+
+        {soilContext && soilProfile && (
+          <div className="mt-3 rounded-xl border border-primary/25 bg-primary/10 px-4 py-3 text-sm text-foreground">
+            <p className="flex items-center gap-2 font-medium">
+              <MapPin className="h-4 w-4 text-primary" aria-hidden="true" />
+              {t("Local soil context included", "এলাকার মাটির তথ্য যুক্ত আছে")}:{" "}
+              {t(soilProfile.result.area.name_en, soilProfile.result.area.name_bn)}
+            </p>
+            <p className="mt-1 text-xs text-muted-foreground">
+              {t("Estimated for your area", "আপনার এলাকার আনুমানিক তথ্য")}
+              {soilProfile.result.is_sample && t(" · Unverified sample", " · যাচাই না করা নমুনা")}
+            </p>
+          </div>
+        )}
 
         <div className="mt-6 flex flex-1 min-h-0 flex-col overflow-hidden rounded-2xl bg-card shadow-card ring-1 ring-border">
           {!ready ? (
@@ -274,7 +516,14 @@ function ChatPage() {
                     <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-primary/10 ring-1 ring-inset ring-primary/20">
                       <MessageCircle className="h-6 w-6 text-primary" />
                     </div>
-                    <p className="mt-4 text-muted-foreground">{t(GREETINGS.en, GREETINGS.bn)}</p>
+                    <p className="mt-4 text-muted-foreground">
+                      {mode === "agent"
+                        ? t(
+                            "Tell me a task. I can check weather and prices, read your farm, or add and update crops.",
+                            "একটি কাজ বলুন। আবহাওয়া ও বাজারদর দেখা, খামারের তথ্য পড়া বা ফসল যোগ ও পরিবর্তন করতে পারি।",
+                          )
+                        : t(GREETINGS.en, GREETINGS.bn)}
+                    </p>
                   </div>
                 )}
 
@@ -308,30 +557,41 @@ function ChatPage() {
                   </div>
                 ))}
 
-                {pending && (
+                {(pending || (visibleError && streamedReply)) && (
                   <div className="flex gap-3 justify-start">
                     <div className="h-8 w-8 shrink-0 rounded-xl bg-gradient-primary shadow-glow flex items-center justify-center mt-1">
                       <Bot className="h-4 w-4 text-primary-foreground" />
                     </div>
                     <div className="rounded-2xl rounded-bl-md bg-muted text-foreground px-4 py-2.5 text-sm leading-relaxed max-w-[85%] sm:max-w-[75%]">
-                      <span className="flex items-center gap-1.5 py-1">
-                        {[0, 1, 2].map((d) => (
-                          <span
-                            key={d}
-                            className="h-2 w-2 rounded-full bg-muted-foreground animate-pulse"
-                            style={{ animationDelay: `${d * 150}ms` }}
-                          />
-                        ))}
-                      </span>
+                      {streamedReply ? (
+                        <ReactMarkdown>{streamedReply}</ReactMarkdown>
+                      ) : (
+                        <span className="flex items-center gap-1.5 py-1">
+                          {[0, 1, 2].map((d) => (
+                            <span
+                              key={d}
+                              className="h-2 w-2 rounded-full bg-muted-foreground animate-pulse"
+                              style={{ animationDelay: `${d * 150}ms` }}
+                            />
+                          ))}
+                        </span>
+                      )}
                     </div>
                   </div>
                 )}
 
                 {visibleError && (
-                  <div className="text-sm text-red-500 dark:text-red-400 text-center">
+                  <div role="alert" className="text-sm text-red-500 dark:text-red-400 text-center">
                     {visibleError}
                   </div>
                 )}
+                <AgentActivityPanel
+                  activity={agentActivity?.sessionId === activeId ? agentActivity : undefined}
+                  pending={pending && mode === "agent"}
+                  lang={chatLang}
+                  onUndo={undoAgentChanges}
+                  disabled={sending}
+                />
                 <div ref={endRef} />
               </div>
 
@@ -352,6 +612,34 @@ function ChatPage() {
               )}
 
               <div className="p-4 sm:p-6 border-t border-border mt-3">
+                <div className="mb-3 flex flex-wrap items-center gap-3">
+                  <AgentModeSwitch
+                    mode={mode}
+                    onChange={setMode}
+                    disabled={sending}
+                    available={agentAvailable}
+                    lang={chatLang}
+                  />
+                  <p className="max-w-md text-xs text-muted-foreground">
+                    {mode === "agent"
+                      ? t(
+                          "Ask me to check data or update your farm. Changes can be undone.",
+                          "তথ্য দেখতে বা খামার বদলাতে বলুন। পরিবর্তন ফিরিয়ে নিতে পারবেন।",
+                        )
+                      : t(
+                          "Ask questions and get farming advice.",
+                          "প্রশ্ন করুন ও কৃষি পরামর্শ নিন।",
+                        )}
+                  </p>
+                </div>
+                {!agentAvailable && (
+                  <p className="mb-3 text-xs text-muted-foreground">
+                    {t(
+                      "Agent mode is temporarily unavailable. You can still use Chat.",
+                      "এজেন্ট মোড এখন অনুপলব্ধ। চ্যাট ব্যবহার করতে পারেন।",
+                    )}
+                  </p>
+                )}
                 <form
                   className="flex items-center gap-2"
                   onSubmit={(e) => {
@@ -362,10 +650,16 @@ function ChatPage() {
                   <input
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
-                    placeholder={t(
-                      "Ask about crops, pests, weather…",
-                      "ফসল, পোকা, আবহাওয়া নিয়ে প্রশ্ন করুন…",
-                    )}
+                    aria-label={t("Message", "বার্তা")}
+                    maxLength={4000}
+                    placeholder={
+                      mode === "agent"
+                        ? t("Tell me what to do for your farm…", "আপনার খামারের জন্য কী করব বলুন…")
+                        : t(
+                            "Ask about crops, pests, weather…",
+                            "ফসল, পোকা, আবহাওয়া নিয়ে প্রশ্ন করুন…",
+                          )
+                    }
                     className="flex-1 rounded-xl bg-muted px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
                     disabled={sending}
                   />

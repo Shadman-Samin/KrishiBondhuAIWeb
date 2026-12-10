@@ -11,28 +11,30 @@ import {
   type ChatSession,
 } from "@/lib/chat-sessions";
 
-export function useChatSessions() {
+export function useChatSessions(ownerUid: string | null) {
   const [sessions, setSessions] = useState<ChatSession[]>([]);
   const [activeId, setActiveId] = useState<string | null>(null);
-  const [ready, setReady] = useState(false);
+  const [loadedOwner, setLoadedOwner] = useState<string | null | undefined>(undefined);
   const [storageError, setStorageError] = useState(false);
 
   useEffect(() => {
-    const loaded = loadChatStore();
+    const loaded = loadChatStore(ownerUid);
     setSessions(loaded.sessions);
     setActiveId(loaded.activeId);
-    setReady(true);
-  }, []);
+    setLoadedOwner(ownerUid);
+  }, [ownerUid]);
+
+  const ready = loadedOwner === ownerUid;
 
   useEffect(() => {
     if (!ready) return;
-    setStorageError(!saveChatStore(sessions));
-  }, [sessions, ready]);
+    setStorageError(!saveChatStore(sessions, ownerUid));
+  }, [sessions, ready, ownerUid]);
 
   useEffect(() => {
     if (!ready) return;
-    saveActiveChatId(activeId);
-  }, [activeId, ready]);
+    saveActiveChatId(activeId, ownerUid);
+  }, [activeId, ready, ownerUid]);
 
   const activeSession = useMemo(
     () => sessions.find((session) => session.id === activeId) ?? null,

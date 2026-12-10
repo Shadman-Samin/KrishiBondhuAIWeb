@@ -1,0 +1,21 @@
+{
+  "framework": "CrewAI",
+  "model": "qwen2.5:0.5b",
+  "base_url": "http://127.0.0.1:11434/v1",
+  "max_output_tokens": 150,
+  "network_policy": "loopback-only",
+  "timestamp_utc": "2026-11-20T16:29:18.564458+00:00",
+  "command": "E:\\Temp_User\\opencode\\crew-workbench-venv\\Scripts\\python.exe KrishiBondhuVision/scripts/agent_workbench.py crew --output submission/evidence/agent-crewai.json",
+  "grounding_source": "KrishiBondhuVision/api/rag/store.py::_DOCS[general]",
+  "passage": "Use clean seed, balanced fertilizer, and good field hygiene. Remove affected leaves and spray neem oil (5 ml/L) every 5-7 days. Consult local extension for targeted fungicide for the specific crop. Maintain regular monitoring. Clear drainage channels before monsoon.",
+  "versions": {
+    "crewai": "0.186.1",
+    "openai": "3.3.0"
+  },
+  "success": true,
+  "response": "Use clean seed, balanced fertilizer, and good field hygiene. Remove affected leaves and spray neem oil (5 ml/L) every 5-7 days. Consult local extension for targeted fungicide for the specific crop. Maintain regular monitoring. Clear drainage channels before monsoon.",
+  "error": null,
+  "scope": "local SDK comparison, not production or multiagent",
+  "usage": "total_tokens=324 prompt_tokens=255 cached_prompt_tokens=3 completion_tokens=69 successful_requests=1",
+  "elapsed_seconds": 53.656
+}

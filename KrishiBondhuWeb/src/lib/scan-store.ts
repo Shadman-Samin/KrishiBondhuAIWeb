@@ -15,10 +15,12 @@ export type PreparedScanImage = {
   thumbnail: string;
 };
 
+type StoredScan = ScanRecord & { owner: string };
+
 export const MAX_SCANS = 24;
 
 const DB_NAME = "krishibondhu_local";
-const DB_VERSION = 1;
+const DB_VERSION = 2;
 const STORE = "scans";
 
 export function newScanId() {
@@ -37,9 +39,15 @@ function openDb(): Promise<IDBDatabase> {
     const request = window.indexedDB.open(DB_NAME, DB_VERSION);
     request.onupgradeneeded = () => {
       const db = request.result;
+      let store: IDBObjectStore;
       if (!db.objectStoreNames.contains(STORE)) {
-        const store = db.createObjectStore(STORE, { keyPath: "id" });
+        store = db.createObjectStore(STORE, { keyPath: "id" });
         store.createIndex("createdAt", "createdAt");
+      } else {
+        store = request.transaction!.objectStore(STORE);
+      }
+      if (!store.indexNames.contains("byOwner")) {
+        store.createIndex("byOwner", "owner");
       }
     };
     request.onsuccess = () => resolve(request.result);
@@ -55,30 +63,32 @@ function requestValue<T>(request: IDBRequest<T>): Promise<T> {
   });
 }
 
-export async function listScans(): Promise<ScanRecord[]> {
+export async function listScans(ownerUid: string): Promise<ScanRecord[]> {
   const db = await openDb();
   try {
-    const rows = await requestValue(db.transaction(STORE, "readonly").objectStore(STORE).getAll());
+    const index = db.transaction(STORE, "readonly").objectStore(STORE).index("byOwner");
+    const rows = await requestValue(index.getAll(IDBKeyRange.only(ownerUid)));
     return (rows as ScanRecord[]).sort((a, b) => b.createdAt - a.createdAt);
   } finally {
     db.close();
   }
 }
 
-export async function saveScan(record: ScanRecord): Promise<void> {
+export async function saveScan(record: ScanRecord, ownerUid: string): Promise<void> {
   const db = await openDb();
   try {
     await new Promise<void>((resolve, reject) => {
       const tx = db.transaction(STORE, "readwrite");
       const store = tx.objectStore(STORE);
-      store.put(record);
+      const index = store.index("byOwner");
+      store.put({ ...record, owner: ownerUid } satisfies StoredScan);
 
-      const countRequest = store.count();
+      const countRequest = index.count(IDBKeyRange.only(ownerUid));
       countRequest.onsuccess = () => {
         let excess = countRequest.result - MAX_SCANS;
         if (excess <= 0) return;
 
-        const cursorRequest = store.index("createdAt").openCursor();
+        const cursorRequest = index.openCursor(IDBKeyRange.only(ownerUid));
         cursorRequest.onsuccess = () => {
           const cursor = cursorRequest.result;
           if (!cursor || excess <= 0) return;
@@ -97,12 +107,17 @@ export async function saveScan(record: ScanRecord): Promise<void> {
   }
 }
 
-export async function deleteScanRecord(id: string): Promise<void> {
+export async function deleteScanRecord(id: string, ownerUid: string): Promise<void> {
   const db = await openDb();
   try {
     await new Promise<void>((resolve, reject) => {
       const tx = db.transaction(STORE, "readwrite");
-      tx.objectStore(STORE).delete(id);
+      const store = tx.objectStore(STORE);
+      const getRequest = store.get(id);
+      getRequest.onsuccess = () => {
+        const row = getRequest.result as StoredScan | undefined;
+        if (row?.owner === ownerUid) store.delete(id);
+      };
       tx.oncomplete = () => resolve();
       tx.onerror = () => reject(tx.error ?? new Error("Could not delete scan"));
       tx.onabort = () => reject(tx.error ?? new Error("Could not delete scan"));
@@ -112,12 +127,21 @@ export async function deleteScanRecord(id: string): Promise<void> {
   }
 }
 
-export async function clearScanRecords(): Promise<void> {
+export async function clearScanRecords(ownerUid: string): Promise<void> {
   const db = await openDb();
   try {
     await new Promise<void>((resolve, reject) => {
       const tx = db.transaction(STORE, "readwrite");
-      tx.objectStore(STORE).clear();
+      const cursorRequest = tx
+        .objectStore(STORE)
+        .index("byOwner")
+        .openCursor(IDBKeyRange.only(ownerUid));
+      cursorRequest.onsuccess = () => {
+        const cursor = cursorRequest.result;
+        if (!cursor) return;
+        cursor.delete();
+        cursor.continue();
+      };
       tx.oncomplete = () => resolve();
       tx.onerror = () => reject(tx.error ?? new Error("Could not clear scans"));
       tx.onabort = () => reject(tx.error ?? new Error("Could not clear scans"));

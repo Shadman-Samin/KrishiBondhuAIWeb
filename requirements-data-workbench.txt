@@ -1,0 +1,11 @@
+# Optional local CLI only. Install in the isolated data-workbench environment.
+deltalake==1.6.6
+pyarrow==25.0.1
+duckdb==1.5.6
+plotly==7.1.0
+altair==5.5.0
+prefect==3.4.25
+dagster==1.11.16
+requests==2.34.2
+# Prefect 3.4's ephemeral API uses Body(min_items=...), removed in newer FastAPI.
+fastapi==0.118.0

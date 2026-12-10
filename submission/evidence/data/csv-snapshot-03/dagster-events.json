@@ -1,0 +1,87 @@
+[
+  {
+    "event_type": "PIPELINE_START",
+    "step_key": null,
+    "message": "Started execution of run for \"krishibondhu_local_price_snapshot\"."
+  },
+  {
+    "event_type": "ENGINE_EVENT",
+    "step_key": null,
+    "message": "Executing steps in process (pid: 20024)"
+  },
+  {
+    "event_type": "RESOURCE_INIT_STARTED",
+    "step_key": null,
+    "message": "Starting initialization of resources [io_manager]."
+  },
+  {
+    "event_type": "RESOURCE_INIT_SUCCESS",
+    "step_key": null,
+    "message": "Finished initialization of resources [io_manager]."
+  },
+  {
+    "event_type": "LOGS_CAPTURED",
+    "step_key": null,
+    "message": "Started capturing logs in process (pid: 20024)."
+  },
+  {
+    "event_type": "STEP_START",
+    "step_key": "validate_csv_op",
+    "message": "Started execution of step \"validate_csv_op\"."
+  },
+  {
+    "event_type": "STEP_OUTPUT",
+    "step_key": "validate_csv_op",
+    "message": "Yielded output \"result\" of type \"Any\". (Type check passed)."
+  },
+  {
+    "event_type": "HANDLED_OUTPUT",
+    "step_key": "validate_csv_op",
+    "message": "Handled output \"result\" using IO manager \"io_manager\""
+  },
+  {
+    "event_type": "STEP_SUCCESS",
+    "step_key": "validate_csv_op",
+    "message": "Finished execution of step \"validate_csv_op\" in 519ms."
+  },
+  {
+    "event_type": "STEP_START",
+    "step_key": "snapshot_op",
+    "message": "Started execution of step \"snapshot_op\"."
+  },
+  {
+    "event_type": "LOADED_INPUT",
+    "step_key": "snapshot_op",
+    "message": "Loaded input \"validated_csv\" using input manager \"io_manager\", from output \"result\" of step \"validate_csv_op\""
+  },
+  {
+    "event_type": "STEP_INPUT",
+    "step_key": "snapshot_op",
+    "message": "Got input \"validated_csv\" of type \"Any\". (Type check passed)."
+  },
+  {
+    "event_type": "STEP_OUTPUT",
+    "step_key": "snapshot_op",
+    "message": "Yielded output \"result\" of type \"Any\". (Type check passed)."
+  },
+  {
+    "event_type": "HANDLED_OUTPUT",
+    "step_key": "snapshot_op",
+    "message": "Handled output \"result\" using IO manager \"io_manager\""
+  },
+  {
+    "event_type": "STEP_SUCCESS",
+    "step_key": "snapshot_op",
+    "message": "Finished execution of step \"snapshot_op\" in 870ms."
+  },
+  {
+    "event_type": "ENGINE_EVENT",
+    "step_key": null,
+    "message": "Finished steps in process (pid: 20024) in 4.06s"
+  },
+  {
+    "event_type": "PIPELINE_SUCCESS",
+    "step_key": null,
+    "message": "Finished execution of run for \"krishibondhu_local_price_snapshot\"."
+  }
+]

@@ -23,6 +23,8 @@ LIMITS = {
     "/chat": (30, 60),
     "/chat/stream": (30, 60),
     "/agent/run": (30, 60),
+    "/agent/task": (30, 60),
+    "/internal/market/sync": (2, 60),
 }
 
 

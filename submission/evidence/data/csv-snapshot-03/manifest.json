@@ -1,0 +1,121 @@
+{
+  "started_at_utc": "2026-11-20T12:15:18.605616+00:00",
+  "command": [
+    "E:\\Temp_User\\opencode\\data-workbench-venv\\Scripts\\python.exe",
+    "F:\\KrishiBondhu\\KrishiBondhuVision\\scripts\\data_workbench.py",
+    "--csv",
+    "F:\\KrishiBondhu\\submission\\evidence\\data\\api-snapshot-01\\prices.csv",
+    "--output-dir",
+    "F:\\KrishiBondhu\\submission\\evidence\\data\\csv-snapshot-03"
+  ],
+  "python": "3.10.5",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "packages": {
+    "deltalake": "1.6.6",
+    "pyarrow": "25.0.1",
+    "duckdb": "1.5.6",
+    "plotly": "7.1.0",
+    "altair": "5.5.0",
+    "prefect": "3.4.25",
+    "dagster": "1.11.16",
+    "requests": "2.34.2",
+    "fastapi": "0.118.0"
+  },
+  "local_cli_only": true,
+  "active_schedule": false,
+  "visual_qa": "Not performed here; Firefox inspection reserved for main agent. No browser opened.",
+  "chart_assets": "Local Plotly bundle; Vega 5.30.0/Vega-Lite 5.20.1/Vega-Embed 6.26.0 and fonts use HTTPS CDNs",
+  "acquisition": {
+    "transport": "local_csv",
+    "csv_path": "F:\\KrishiBondhu\\submission\\evidence\\data\\api-snapshot-01\\prices.csv",
+    "fallback": null,
+    "input_sha256": "b58eb588e9ede4af01df99869b76f357e10b66c10d4e5d44d13cbeb1c9d4fd07",
+    "provenance_note": "CSV source labels are supplied by its author, not independently verified"
+  },
+  "source_dates": [
+    "2026-11-20"
+  ],
+  "source_date_counts": {
+    "2026-11-20": 22
+  },
+  "row_source_counts": {
+    "dam": 22
+  },
+  "snapshot": {
+    "archive_path": "F:\\KrishiBondhu\\submission\\evidence\\data\\csv-snapshot-03\\delta",
+    "row_count": 22,
+    "duckdb_row_count": 22,
+    "delta_version": 0,
+    "read_back_equal": true,
+    "committed_parquet_files": [
+      "F:/KrishiBondhu/submission/evidence/data/csv-snapshot-03/delta/part-00000-e5d92d0c-4c9e-4fd8-a123-9a694482b19b-c000.snappy.parquet"
+    ],
+    "read_method": "DeltaTable.file_uris -> DuckDB read_parquet; in-memory DuckDB"
+  },
+  "prices_csv_sha256": "b58eb588e9ede4af01df99869b76f357e10b66c10d4e5d44d13cbeb1c9d4fd07",
+  "workflows": {
+    "runtime_directory": "E:\\Temp_User\\opencode\\data-workbench-runtime-r131ife3",
+    "prefect": {
+      "success": true,
+      "state": "Completed",
+      "flow_run_id": "507d94e4-21e7-4143-b6f5-0cbe7d62a602",
+      "local_api_url": "http://127.0.0.1:8360/api",
+      "validation_row_count": 22,
+      "snapshot": {
+        "archive_path": "F:\\KrishiBondhu\\submission\\evidence\\data\\csv-snapshot-03\\prefect-delta",
+        "row_count": 22,
+        "duckdb_row_count": 22,
+        "delta_version": 0,
+        "read_back_equal": true,
+        "committed_parquet_files": [
+          "F:/KrishiBondhu/submission/evidence/data/csv-snapshot-03/prefect-delta/part-00000-d316d9fe-61a2-4dfa-857c-159bc1569df4-c000.snappy.parquet"
+        ],
+        "read_method": "DeltaTable.file_uris -> DuckDB read_parquet; in-memory DuckDB"
+      },
+      "validation_task": {
+        "state": "Completed",
+        "task_run_id": "01a1f8e2-4d00-7e7d-b6ba-1085007a0f16"
+      },
+      "snapshot_task": {
+        "state": "Completed",
+        "task_run_id": "01a1f8e2-4eb8-778a-b10a-13b4e76d9e5b"
+      },
+      "temporary_server_stopped": true
+    },
+    "dagster": {
+      "success": true,
+      "run_id": "f7db71a3-48e0-4312-88b1-1acd2f2ff87f",
+      "snapshot": {
+        "archive_path": "F:\\KrishiBondhu\\submission\\evidence\\data\\csv-snapshot-03\\dagster-delta",
+        "row_count": 22,
+        "duckdb_row_count": 22,
+        "delta_version": 0,
+        "read_back_equal": true,
+        "committed_parquet_files": [
+          "F:/KrishiBondhu/submission/evidence/data/csv-snapshot-03/dagster-delta/part-00000-295602e2-130c-4bfc-b086-1afa24e0168d-c000.snappy.parquet"
+        ],
+        "read_method": "DeltaTable.file_uris -> DuckDB read_parquet; in-memory DuckDB"
+      }
+    }
+  },
+  "success": true,
+  "completed_at_utc": "2026-11-20T12:16:10.336493+00:00",
+  "artifacts": [
+    "dagster-delta\\_delta_log\\00000000000000000000.json",
+    "dagster-delta\\part-00000-295602e2-130c-4bfc-b086-1afa24e0168d-c000.snappy.parquet",
+    "dagster-events.json",
+    "delta\\_delta_log\\00000000000000000000.json",
+    "delta\\part-00000-e5d92d0c-4c9e-4fd8-a123-9a694482b19b-c000.snappy.parquet",
+    "duckdb-readback.csv",
+    "plotly-prices.html",
+    "plotly-prices.json",
+    "plotly.min.js",
+    "prefect-delta\\_delta_log\\00000000000000000000.json",
+    "prefect-delta\\part-00000-d316d9fe-61a2-4dfa-857c-159bc1569df4-c000.snappy.parquet",
+    "prices.csv",
+    "source.json",
+    "vega-lite-prices.html",
+    "vega-lite-prices.vl.json",
+    "workflows.json"
+  ]
+}

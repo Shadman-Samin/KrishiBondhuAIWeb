@@ -1,0 +1,440 @@
+[
+  {
+    "file": "S01_01_Bangladesh_Rice_Fields_Aerial_Opening.mp4",
+    "pexelsId": "30697578",
+    "originalTitle": "Scenic Aerial View of Bangladesh's Lush Rice Fields",
+    "creator": "Emrul Kausar Emon",
+    "creatorProfile": "https://www.pexels.com/@emrulkausar/",
+    "creatorLocation": "Dhaka, Bangladesh",
+    "sourcePage": "https://www.pexels.com/video/scenic-aerial-view-of-bangladesh-s-lush-rice-fields-30697578/",
+    "downloadUrl": "https://videos.pexels.com/video-files/30697578/13135276_1920_1080_60fps.mp4",
+    "license": "Pexels",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "acquiredDate": "2026-11-17",
+    "caveat": "Bangladesh explicitly identified in source metadata; not independently geolocated.",
+    "verification": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "r_frame_rate": "60000/1001"
+        }
+      ],
+      "format": {
+        "duration": "27.794433",
+        "size": "27247050"
+      }
+    },
+    "fullVideoDecodeCheck": "Passed: ffmpeg full video-stream decode, no reported errors",
+    "visualReview": "Midpoint preview frame inspected; not a full visual playback review"
+  },
+  {
+    "file": "S01_02_Bangladesh_Green_Rice_Fields_Alternate.mp4",
+    "pexelsId": "30697494",
+    "originalTitle": "Lush Green Rice Fields in Rural Bangladesh",
+    "creator": "Emrul Kausar Emon",
+    "creatorProfile": "https://www.pexels.com/@emrulkausar/",
+    "creatorLocation": "Dhaka, Bangladesh",
+    "sourcePage": "https://www.pexels.com/video/lush-green-rice-fields-in-rural-bangladesh-30697494/",
+    "downloadUrl": "https://videos.pexels.com/video-files/30697494/13134846_1920_1080_60fps.mp4",
+    "license": "Pexels",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "acquiredDate": "2026-11-17",
+    "caveat": "Bangladesh explicitly identified in source metadata; not independently geolocated.",
+    "verification": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "r_frame_rate": "60000/1001"
+        }
+      ],
+      "format": {
+        "duration": "7.474133",
+        "size": "7252967"
+      }
+    },
+    "fullVideoDecodeCheck": "Passed: ffmpeg full video-stream decode, no reported errors",
+    "visualReview": "Midpoint preview frame inspected; not a full visual playback review"
+  },
+  {
+    "file": "S01_03_Healthy_Rice_Plants_Closeup_Illustrative.mp4",
+    "pexelsId": "39614049",
+    "originalTitle": "Close-up of Vibrant Green Rice Plants in Field",
+    "creator": "Nothing Ahead",
+    "creatorProfile": "https://www.pexels.com/@ian-panelo/",
+    "creatorLocation": "Philippines",
+    "sourcePage": "https://www.pexels.com/video/close-up-of-vibrant-green-rice-plants-in-field-39614049/",
+    "downloadUrl": "https://videos.pexels.com/video-files/39614049/16886128_1920_1080_60fps.mp4",
+    "license": "Pexels",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "acquiredDate": "2026-11-17",
+    "caveat": "Creator based in Philippines; filming location unverified. Healthy rice detail, NOT a diseased leaf.",
+    "verification": {
+      "programs": [],
+      "stream_groups": [
+        {
+          "streams": [
+            {
+              "codec_name": "h264",
+              "codec_type": "video",
+              "width": 1920,
+              "height": 1080,
+              "r_frame_rate": "60000/1001"
+            },
+            {
+              "codec_type": "data",
+              "r_frame_rate": "0/0"
+            }
+          ]
+        }
+      ],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "r_frame_rate": "60000/1001"
+        },
+        {
+          "codec_type": "data",
+          "r_frame_rate": "0/0"
+        }
+      ],
+      "format": {
+        "duration": "14.681333",
+        "size": "18339250"
+      }
+    },
+    "fullVideoDecodeCheck": "Passed: ffmpeg full video-stream decode, no reported errors",
+    "visualReview": "Midpoint preview frame inspected; not a full visual playback review"
+  },
+  {
+    "file": "S02_01_Hand_Holding_Phone_GREENSCREEN_Optional.mp4",
+    "pexelsId": "12280159",
+    "originalTitle": "Hand Holding Phone",
+    "creator": "Mger Akopian",
+    "creatorProfile": "https://www.pexels.com/@spitak/",
+    "creatorLocation": null,
+    "sourcePage": "https://www.pexels.com/video/hand-holding-phone-12280159/",
+    "downloadUrl": "https://videos.pexels.com/video-files/12280159/12280159-hd_1920_1080_60fps.mp4",
+    "license": "Pexels",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "acquiredDate": "2026-11-17",
+    "caveat": "Unverified location; replace green screen with your own UI or omit. Not a farmer testimonial.",
+    "verification": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "r_frame_rate": "60/1"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "r_frame_rate": "0/0"
+        }
+      ],
+      "format": {
+        "duration": "8.666667",
+        "size": "5440435"
+      }
+    },
+    "fullVideoDecodeCheck": "Passed: ffmpeg full video-stream decode, no reported errors",
+    "visualReview": "Midpoint preview frame inspected; not a full visual playback review"
+  },
+  {
+    "file": "S05_01_Hands_Handling_Seedlings_And_Soil.mp4",
+    "pexelsId": "9737857",
+    "originalTitle": "Close-up of person planting seedlings",
+    "creator": "K    ",
+    "creatorProfile": "https://www.pexels.com/@kelly/",
+    "creatorLocation": null,
+    "sourcePage": "https://www.pexels.com/video/close-up-of-person-planting-seedlings-9737857/",
+    "downloadUrl": "https://videos.pexels.com/video-files/9737857/9737857-hd_1920_1080_24fps.mp4",
+    "license": "Pexels",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "acquiredDate": "2026-11-17",
+    "caveat": "Unverified location; generic illustrative planting detail, NOT soil testing.",
+    "verification": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "r_frame_rate": "24/1"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "r_frame_rate": "0/0"
+        }
+      ],
+      "format": {
+        "duration": "18.666667",
+        "size": "8343253"
+      }
+    },
+    "fullVideoDecodeCheck": "Passed: ffmpeg full video-stream decode, no reported errors",
+    "visualReview": "Midpoint preview frame inspected; not a full visual playback review"
+  },
+  {
+    "file": "S05_02_Hands_Holding_Soil_Closeup.mp4",
+    "pexelsId": "11960802",
+    "originalTitle": "Close-up View of Land in Hands",
+    "creator": "Sergei Skrynnik",
+    "creatorProfile": "https://www.pexels.com/@screeny42/",
+    "creatorLocation": "Moscow, Russia",
+    "sourcePage": "https://www.pexels.com/video/close-up-view-of-land-in-hands-11960802/",
+    "downloadUrl": "https://videos.pexels.com/video-files/11960802/11960802-hd_1920_1080_25fps.mp4",
+    "license": "Pexels",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "acquiredDate": "2026-11-17",
+    "caveat": "Creator based in Russia; filming location unverified. Generic illustrative hands-only insert, NOT soil testing.",
+    "verification": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "r_frame_rate": "25/1"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "r_frame_rate": "0/0"
+        }
+      ],
+      "format": {
+        "duration": "3.925000",
+        "size": "2063339"
+      }
+    },
+    "fullVideoDecodeCheck": "Passed: ffmpeg full video-stream decode, no reported errors",
+    "visualReview": "Midpoint preview frame inspected; not a full visual playback review"
+  },
+  {
+    "file": "S06_01_Tropical_Rain_On_Banana_Leaves.mp4",
+    "pexelsId": "32089669",
+    "originalTitle": "Tropical Rainfall on Banana Leaves in Slow Motion",
+    "creator": "Srinivas Kashyap",
+    "creatorProfile": "https://www.pexels.com/@kashyapps/",
+    "creatorLocation": "India",
+    "sourcePage": "https://www.pexels.com/video/tropical-rainfall-on-banana-leaves-in-slow-motion-32089669/",
+    "downloadUrl": "https://videos.pexels.com/video-files/32089669/13678860_1920_1080_24fps.mp4",
+    "license": "Pexels",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "acquiredDate": "2026-11-17",
+    "caveat": "Creator based in India; filming location unverified. WEATHER ONLY; not banana disease detection.",
+    "verification": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "r_frame_rate": "24000/1001"
+        }
+      ],
+      "format": {
+        "duration": "24.983292",
+        "size": "18154186"
+      }
+    },
+    "fullVideoDecodeCheck": "Passed: ffmpeg full video-stream decode, no reported errors",
+    "visualReview": "Midpoint preview frame inspected; not a full visual playback review"
+  },
+  {
+    "file": "S06_02_Monsoon_Rain_On_Green_Leaves.mp4",
+    "pexelsId": "27135368",
+    "originalTitle": "Rain",
+    "creator": "Shilpesh Patil",
+    "creatorProfile": "https://www.pexels.com/@shilpnirmit/",
+    "creatorLocation": "India",
+    "sourcePage": "https://www.pexels.com/video/rain-27135368/",
+    "downloadUrl": "https://videos.pexels.com/video-files/27135368/12082552_1920_1080_60fps.mp4",
+    "license": "Pexels",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "acquiredDate": "2026-11-17",
+    "caveat": "Creator based in India; filming location unverified. Illustrative rainfall.",
+    "verification": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "r_frame_rate": "60000/1001"
+        }
+      ],
+      "format": {
+        "duration": "5.755750",
+        "size": "21910825"
+      }
+    },
+    "fullVideoDecodeCheck": "Passed: ffmpeg full video-stream decode, no reported errors",
+    "visualReview": "Midpoint preview frame inspected; not a full visual playback review"
+  },
+  {
+    "file": "S07_01_Bangladesh_Vegetable_Market.mp4",
+    "pexelsId": "34402895",
+    "originalTitle": "Vibrant Vegetable Market in Bangladesh",
+    "creator": "Sky Bangla",
+    "creatorProfile": "https://www.pexels.com/@sky-bangla-2156836233/",
+    "creatorLocation": "Rajshahi, Bangladesh",
+    "sourcePage": "https://www.pexels.com/video/vibrant-vegetable-market-in-bangladesh-34402895/",
+    "downloadUrl": "https://videos.pexels.com/video-files/34402895/14574613_1920_1080_30fps.mp4",
+    "license": "Pexels",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "acquiredDate": "2026-11-17",
+    "caveat": "Bangladesh explicitly identified in source metadata; creator based in Rajshahi. Not an endorsement by vendors.",
+    "verification": {
+      "programs": [],
+      "stream_groups": [
+        {
+          "streams": [
+            {
+              "codec_name": "h264",
+              "codec_type": "video",
+              "width": 1920,
+              "height": 1080,
+              "r_frame_rate": "30000/1001"
+            },
+            {
+              "codec_type": "data",
+              "r_frame_rate": "0/0"
+            }
+          ]
+        }
+      ],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "r_frame_rate": "30000/1001"
+        },
+        {
+          "codec_type": "data",
+          "r_frame_rate": "0/0"
+        }
+      ],
+      "format": {
+        "duration": "9.642967",
+        "size": "6159167"
+      }
+    },
+    "fullVideoDecodeCheck": "Passed: ffmpeg full video-stream decode, no reported errors",
+    "visualReview": "Midpoint preview frame inspected; not a full visual playback review"
+  },
+  {
+    "file": "S07_02_Dhaka_Market_Yellow_Melons.mp4",
+    "pexelsId": "36483611",
+    "originalTitle": "Vibrant Yellow Melons at a Bustling Market",
+    "creator": "Somogro Bangladesh",
+    "creatorProfile": "https://www.pexels.com/@somogrobangladesh/",
+    "creatorLocation": "Dhaka, Bangladesh",
+    "sourcePage": "https://www.pexels.com/video/vibrant-yellow-melons-at-a-bustling-market-36483611/",
+    "downloadUrl": "https://videos.pexels.com/video-files/36483611/15470411_1920_1080_60fps.mp4",
+    "license": "Pexels",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "acquiredDate": "2026-11-17",
+    "caveat": "Bangladesh and Dhaka tags; creator based in Dhaka. Not an endorsement by vendors.",
+    "verification": {
+      "programs": [],
+      "stream_groups": [
+        {
+          "streams": [
+            {
+              "codec_name": "h264",
+              "codec_type": "video",
+              "width": 1920,
+              "height": 1080,
+              "r_frame_rate": "60000/1001"
+            },
+            {
+              "codec_type": "data",
+              "r_frame_rate": "0/0"
+            }
+          ]
+        }
+      ],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "r_frame_rate": "60000/1001"
+        },
+        {
+          "codec_type": "data",
+          "r_frame_rate": "0/0"
+        }
+      ],
+      "format": {
+        "duration": "16.316300",
+        "size": "11818766"
+      }
+    },
+    "fullVideoDecodeCheck": "Passed: ffmpeg full video-stream decode, no reported errors",
+    "visualReview": "Midpoint preview frame inspected; not a full visual playback review"
+  },
+  {
+    "file": "S09_01_Bangladesh_Fields_Aerial_Closing.mp4",
+    "pexelsId": "17776646",
+    "originalTitle": "Beautiful Bangladeshi landscape",
+    "creator": " Arif  Rifat",
+    "creatorProfile": "https://www.pexels.com/@raf007/",
+    "creatorLocation": "Dhaka",
+    "sourcePage": "https://www.pexels.com/video/beautiful-bangladeshi-landscape-17776646/",
+    "downloadUrl": "https://videos.pexels.com/video-files/17776646/17776646-hd_1920_1080_60fps.mp4",
+    "license": "Pexels",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "acquiredDate": "2026-11-17",
+    "caveat": "Bangladesh explicitly identified in source metadata; not independently geolocated.",
+    "verification": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "r_frame_rate": "60000/1001"
+        }
+      ],
+      "format": {
+        "duration": "19.518333",
+        "size": "14020385"
+      }
+    },
+    "fullVideoDecodeCheck": "Passed: ffmpeg full video-stream decode, no reported errors",
+    "visualReview": "Midpoint preview frame inspected; not a full visual playback review"
+  }
+]

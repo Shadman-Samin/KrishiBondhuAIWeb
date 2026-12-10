@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KrishiBondhu Market Field Notes | Plotly</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+:root{--bg-primary:#F3F5EF;--surface:#FFFFFF;--accent:#16A34A;--fg:#1D3327}
+*{box-sizing:border-box}body{margin:0;background:var(--bg-primary);color:var(--fg);font-family:Inter,sans-serif;line-height:1.6}
+main{max-width:1120px;margin:auto;padding:clamp(20px,4vw,56px)}header{border-left:4px solid var(--accent);padding-left:20px;margin-bottom:28px}
+.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-weight:600;color:#326746}
+h1{font-family:"Space Grotesk",sans-serif;font-size:clamp(30px,4vw,48px);letter-spacing:-.04em;line-height:1.1;margin:12px 0}
+h2{font-family:"Space Grotesk",sans-serif;font-size:22px;letter-spacing:-.03em;margin:0 0 8px}p{margin:8px 0}
+.metadata{display:flex;flex-wrap:wrap;gap:12px 32px;margin:24px 0;font-size:14px;font-variant-numeric:tabular-nums}
+section{padding:24px;background:var(--surface);border:1px solid #DCE4D7;margin-bottom:20px;min-width:0}
+#chart{width:100%;min-height:704px}.vega-embed{width:100%}.vega-embed svg{max-width:100%;height:auto}
+.table-scroll{max-height:560px;overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:14px;font-variant-numeric:tabular-nums}
+th{position:sticky;top:0;background:#EAF0E5;font-weight:600}th,td{padding:12px 14px;border-bottom:1px solid #E2E8DE;white-space:nowrap}
+td:nth-child(2){text-align:right}footer{font-size:13px;color:#45604C}a{color:#126E33}a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+@media(max-width:600px){section{padding:14px}header{padding-left:14px}.metadata{gap:8px 18px}}
+</style></head><body><main>
+<header><div class="eyebrow">KrishiBondhu / Local Research / Plotly</div><h1>Market Field Notes</h1>
+<p>A source-dated price snapshot. Observation dates are not fetch dates.</p><p><strong>Source: api. Fallback: none.</strong></p></header>
+<div class="metadata"><span><strong>22</strong> recorded rows</span><span>Source dates: <strong>2026-11-20 to 2026-11-20</strong></span>
+<span><strong>1</strong> distinct dates</span></div>
+<section><h2>Recorded Prices</h2><p>Each point is one archived row. Hover for its date, market, unit, and source.</p><div id="chart"></div></section>
+<section><h2>Source Table</h2><p>Price is BDT per recorded unit. No averaging, interpolation, or date replacement.</p><div class="table-scroll" tabindex="0" aria-label="Scrollable source price table">
+<table><thead><tr><th>Crop</th><th>Price (BDT)</th><th>Source Date</th><th>Market</th><th>Unit</th><th>Source</th></tr></thead><tbody><tr><td>Aman-Coarse</td><td>49.0</td><td>2026-11-20</td><td></td><td>kg</td><td>dam</td></tr><tr><td>Aman-Fine</td><td>73.5</td><td>2026-11-20</td><td></td><td>kg</td><td>dam</td></tr><tr><td>Aman-Medium</td><td>58.0</td><td>2026-11-20</td><td></td><td>kg</td><td>dam</td></tr><tr><td>Ata (packet)</td><td>59.5</td><td>2026-11-20</td><td></td><td>kg</td><td>dam</td></tr><tr><td>Beef</td><td>739.5</td><td>2026-11-20</td><td></td><td>kg</td><td>dam</td></tr><tr><td>Boro-Coarse</td><td>48.0</td><td>2026-11-20</td><td></td><td>kg</td><td>dam</td></tr><tr><td>Boro-Fine</td><td>68.0</td><td>2026-11-20</td><td></td><td>kg</td><td>dam</td></tr><tr><td>Boro-Medium</td><td>56.0</td><td>2026-11-20</td><td></td><td>kg</td><td>dam</td></tr><tr><td>Egg Farm-Red</td><td>47.5</td><td>2026-11-20</td><td></td><td>kg</td><td>dam</td></tr><tr><td>Farm-raised Hen</td><td>164.5</td><td>2026-11-20</td><td></td><td>kg</td><td>dam</td></tr><tr><td>Garlic-Imported</td><td>198.0</td><td>2026-11-20</td><td></td><td>kg</td><td>dam</td></tr><tr><td>Garlic-local</td><td>179.5</td><td>2026-11-20</td><td></td><td>kg</td><td>dam</td></tr><tr><td>Ginger-Imported</td><td>176.5</td><td>2026-11-20</td><td></td><td>kg</td><td>dam</td></tr><tr><td>Ginger-local</td><td>164.0</td><td>2026-11-20</td><td></td><td>kg</td><td>dam</td></tr><tr><td>Gram-Whole</td><td>87.5</td><td>2026-11-20</td><td></td><td>kg</td><td>dam</td></tr><tr><td>Green Chili</td><td>227.5</td><td>2026-11-20</td><td></td><td>kg</td><td>dam</td></tr><tr><td>Iodized Salt (Packed)</td><td>36.0</td><td>2026-11-20</td><td></td><td>kg</td><td>dam</td></tr><tr><td>Mung</td><td>125.0</td><td>2026-11-20</td><td></td><td>kg</td><td>dam</td></tr><tr><td>Mutton</td><td>1000.0</td><td>2026-11-20</td><td></td><td>kg</td><td>dam</td></tr><tr><td>Onion-local</td><td>62.0</td><td>2026-11-20</td><td></td><td>kg</td><td>dam</td></tr><tr><td>Soybean</td><td>164.0</td><td>2026-11-20</td><td></td><td>kg</td><td>dam</td></tr><tr><td>Sugar (Local)</td><td>133.5</td><td>2026-11-20</td><td></td><td>kg</td><td>dam</td></tr></tbody></table></div></section>
+<footer>Local CLI evidence only. Not a production bulk-upload UI, active schedule, trend, or economic forecast.</footer>
+</main><script src="./plotly.min.js"></script><script>const figure={
+  "data": [
+    {
+      "customdata": [
+        [
+          "2026-11-20",
+          "",
+          "kg",
+          "dam"
+        ],
+        [
+          "2026-11-20",
+          "",
+          "kg",
+          "dam"
+        ],
+        [
+          "2026-11-20",
+          "",
+          "kg",
+          "dam"
+        ],
+        [
+          "2026-11-20",
+          "",
+          "kg",
+          "dam"
+        ],
+        [
+          "2026-11-20",
+          "",
+          "kg",
+          "dam"
+        ],
+        [
+          "2026-11-20",
+          "",
+          "kg",
+          "dam"
+        ],
+        [
+          "2026-11-20",
+          "",
+          "kg",
+          "dam"
+        ],
+        [
+          "2026-11-20",
+          "",
+          "kg",
+          "dam"
+        ],
+        [
+          "2026-11-20",
+          "",
+          "kg",
+          "dam"
+        ],
+        [
+          "2026-11-20",
+          "",
+          "kg",
+          "dam"
+        ],
+        [
+          "2026-11-20",
+          "",
+          "kg",
+          "dam"
+        ],
+        [
+          "2026-11-20",
+          "",
+          "kg",
+          "dam"
+        ],
+        [
+          "2026-11-20",
+          "",
+          "kg",
+          "dam"
+        ],
+        [
+          "2026-11-20",
+          "",
+          "kg",
+          "dam"
+        ],
+        [
+          "2026-11-20",
+          "",
+          "kg",
+          "dam"
+        ],
+        [
+          "2026-11-20",
+          "",
+          "kg",
+          "dam"
+        ],
+        [
+          "2026-11-20",
+          "",
+          "kg",
+          "dam"
+        ],
+        [
+          "2026-11-20",
+          "",
+          "kg",
+          "dam"
+        ],
+        [
+          "2026-11-20",
+          "",
+          "kg",
+          "dam"
+        ],
+        [
+          "2026-11-20",
+          "",
+          "kg",
+          "dam"
+        ],
+        [
+          "2026-11-20",
+          "",
+          "kg",
+          "dam"
+        ],
+        [
+          "2026-11-20",
+          "",
+          "kg",
+          "dam"
+        ]
+      ],
+      "hovertemplate": "%{y}: %{x} BDT \u002f %{customdata[2]}\u003cbr\u003eSource date: %{customdata[0]}\u003cbr\u003eMarket: %{customdata[1]}\u003cbr\u003eSource: %{customdata[3]}\u003cextra\u003e\u003c\u002fextra\u003e",
+      "marker": {
+        "color": "#16A34A",
+        "opacity": 0.8,
+        "size": 10
+      },
+      "mode": "markers",
+      "name": "2026-11-20",
+      "x": [
+        49.0,
+        73.5,
+        58.0,
+        59.5,
+        739.5,
+        48.0,
+        68.0,
+        56.0,
+        47.5,
+        164.5,
+        198.0,
+        179.5,
+        176.5,
+        164.0,
+        87.5,
+        227.5,
+        36.0,
+        125.0,
+        1000.0,
+        62.0,
+        164.0,
+        133.5
+      ],
+      "y": [
+        "Aman-Coarse",
+        "Aman-Fine",
+        "Aman-Medium",
+        "Ata (packet)",
+        "Beef",
+        "Boro-Coarse",
+        "Boro-Fine",
+        "Boro-Medium",
+        "Egg Farm-Red",
+        "Farm-raised Hen",
+        "Garlic-Imported",
+        "Garlic-local",
+        "Ginger-Imported",
+        "Ginger-local",
+        "Gram-Whole",
+        "Green Chili",
+        "Iodized Salt (Packed)",
+        "Mung",
+        "Mutton",
+        "Onion-local",
+        "Soybean",
+        "Sugar (Local)"
+      ],
+      "type": "scatter"
+    }
+  ],
+  "layout": {
+    "template": {
+      "data": {
+        "scatter": [
+          {
+            "type": "scatter"
+          }
+        ]
+      }
+    },
+    "font": {
+      "family": "Inter, sans-serif",
+      "size": 14,
+      "color": "#1D3327"
+    },
+    "margin": {
+      "l": 110,
+      "r": 20,
+      "t": 24,
+      "b": 90
+    },
+    "xaxis": {
+      "title": {
+        "text": "Price (BDT per recorded unit)"
+      },
+      "gridcolor": "#E2E8DE",
+      "zeroline": false
+    },
+    "yaxis": {
+      "title": {},
+      "categoryorder": "category descending"
+    },
+    "legend": {
+      "title": {
+        "text": "Source date"
+      },
+      "orientation": "h",
+      "y": -0.15
+    },
+    "height": 704,
+    "paper_bgcolor": "#FFFFFF",
+    "plot_bgcolor": "#FFFFFF"
+  }
+};Plotly.newPlot("chart",figure.data,figure.layout,{responsive:true,displayModeBar:false});</script></body></html>

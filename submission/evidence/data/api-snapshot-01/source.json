@@ -1,0 +1,193 @@
+{
+  "acquisition": {
+    "requested_url": "https://hodoly163-krishibondhu-api.hf.space/market-prices",
+    "method": "GET",
+    "fetched_at_utc": "2026-11-20T12:06:11.787203+00:00",
+    "http_status": 200,
+    "fallback": null,
+    "api_failure": null,
+    "transport": "api",
+    "api_updated_at": "2026-11-20",
+    "api_sources": [
+      "dam"
+    ]
+  },
+  "rows": [
+    {
+      "crop": "Aman-Fine",
+      "price": 73.5,
+      "date": "2026-11-20",
+      "market": "",
+      "unit": "kg",
+      "source": "dam"
+    },
+    {
+      "crop": "Aman-Medium",
+      "price": 58.0,
+      "date": "2026-11-20",
+      "market": "",
+      "unit": "kg",
+      "source": "dam"
+    },
+    {
+      "crop": "Aman-Coarse",
+      "price": 49.0,
+      "date": "2026-11-20",
+      "market": "",
+      "unit": "kg",
+      "source": "dam"
+    },
+    {
+      "crop": "Boro-Fine",
+      "price": 68.0,
+      "date": "2026-11-20",
+      "market": "",
+      "unit": "kg",
+      "source": "dam"
+    },
+    {
+      "crop": "Boro-Medium",
+      "price": 56.0,
+      "date": "2026-11-20",
+      "market": "",
+      "unit": "kg",
+      "source": "dam"
+    },
+    {
+      "crop": "Boro-Coarse",
+      "price": 48.0,
+      "date": "2026-11-20",
+      "market": "",
+      "unit": "kg",
+      "source": "dam"
+    },
+    {
+      "crop": "Ata (packet)",
+      "price": 59.5,
+      "date": "2026-11-20",
+      "market": "",
+      "unit": "kg",
+      "source": "dam"
+    },
+    {
+      "crop": "Farm-raised Hen",
+      "price": 164.5,
+      "date": "2026-11-20",
+      "market": "",
+      "unit": "kg",
+      "source": "dam"
+    },
+    {
+      "crop": "Beef",
+      "price": 739.5,
+      "date": "2026-11-20",
+      "market": "",
+      "unit": "kg",
+      "source": "dam"
+    },
+    {
+      "crop": "Egg Farm-Red",
+      "price": 47.5,
+      "date": "2026-11-20",
+      "market": "",
+      "unit": "kg",
+      "source": "dam"
+    },
+    {
+      "crop": "Sugar (Local)",
+      "price": 133.5,
+      "date": "2026-11-20",
+      "market": "",
+      "unit": "kg",
+      "source": "dam"
+    },
+    {
+      "crop": "Iodized Salt (Packed)",
+      "price": 36.0,
+      "date": "2026-11-20",
+      "market": "",
+      "unit": "kg",
+      "source": "dam"
+    },
+    {
+      "crop": "Mung",
+      "price": 125.0,
+      "date": "2026-11-20",
+      "market": "",
+      "unit": "kg",
+      "source": "dam"
+    },
+    {
+      "crop": "Gram-Whole",
+      "price": 87.5,
+      "date": "2026-11-20",
+      "market": "",
+      "unit": "kg",
+      "source": "dam"
+    },
+    {
+      "crop": "Soybean",
+      "price": 164.0,
+      "date": "2026-11-20",
+      "market": "",
+      "unit": "kg",
+      "source": "dam"
+    },
+    {
+      "crop": "Onion-local",
+      "price": 62.0,
+      "date": "2026-11-20",
+      "market": "",
+      "unit": "kg",
+      "source": "dam"
+    },
+    {
+      "crop": "Garlic-local",
+      "price": 179.5,
+      "date": "2026-11-20",
+      "market": "",
+      "unit": "kg",
+      "source": "dam"
+    },
+    {
+      "crop": "Garlic-Imported",
+      "price": 198.0,
+      "date": "2026-11-20",
+      "market": "",
+      "unit": "kg",
+      "source": "dam"
+    },
+    {
+      "crop": "Green Chili",
+      "price": 227.5,
+      "date": "2026-11-20",
+      "market": "",
+      "unit": "kg",
+      "source": "dam"
+    },
+    {
+      "crop": "Ginger-local",
+      "price": 164.0,
+      "date": "2026-11-20",
+      "market": "",
+      "unit": "kg",
+      "source": "dam"
+    },
+    {
+      "crop": "Ginger-Imported",
+      "price": 176.5,
+      "date": "2026-11-20",
+      "market": "",
+      "unit": "kg",
+      "source": "dam"
+    },
+    {
+      "crop": "Mutton",
+      "price": 1000.0,
+      "date": "2026-11-20",
+      "market": "",
+      "unit": "kg",
+      "source": "dam"
+    }
+  ]
+}

@@ -60,7 +60,10 @@ function isChatMessage(value: unknown): value is ChatMessage {
   if (!value || typeof value !== "object") return false;
   const message = value as Partial<ChatMessage>;
   return (
-    (message.role === "user" || message.role === "assistant") && typeof message.content === "string"
+    (message.role === "user" || message.role === "assistant") &&
+    typeof message.content === "string" &&
+    (message.incomplete === undefined ||
+      (message.role === "assistant" && message.incomplete === true))
   );
 }
 
@@ -89,8 +92,19 @@ function readStorage(key: string) {
   }
 }
 
-export function loadChatStore(): { sessions: ChatSession[]; activeId: string | null } {
-  const raw = readStorage(CHAT_SESSIONS_KEY);
+function sessionsKey(ownerUid: string | null) {
+  return ownerUid ? `${CHAT_SESSIONS_KEY}_${ownerUid}` : CHAT_SESSIONS_KEY;
+}
+
+function activeKey(ownerUid: string | null) {
+  return ownerUid ? `${CHAT_ACTIVE_KEY}_${ownerUid}` : CHAT_ACTIVE_KEY;
+}
+
+export function loadChatStore(ownerUid: string | null): {
+  sessions: ChatSession[];
+  activeId: string | null;
+} {
+  const raw = readStorage(sessionsKey(ownerUid));
   let hadStore = false;
   let sessions: ChatSession[] = [];
 
@@ -108,7 +122,7 @@ export function loadChatStore(): { sessions: ChatSession[]; activeId: string | n
     }
   }
 
-  if (!hadStore) {
+  if (!hadStore && !ownerUid) {
     const legacy = readStorage(LEGACY_CHAT_KEY);
     if (legacy) {
       try {
@@ -126,7 +140,7 @@ export function loadChatStore(): { sessions: ChatSession[]; activeId: string | n
               messages: capMessages(messages),
             };
             sessions = [session];
-            if (saveChatStore(sessions)) {
+            if (saveChatStore(sessions, ownerUid)) {
               try {
                 localStorage.removeItem(LEGACY_CHAT_KEY);
               } catch {
@@ -142,7 +156,7 @@ export function loadChatStore(): { sessions: ChatSession[]; activeId: string | n
   }
 
   sessions = capSessions(sessions);
-  const savedActive = readStorage(CHAT_ACTIVE_KEY);
+  const savedActive = readStorage(activeKey(ownerUid));
   const activeId =
     savedActive && sessions.some((session) => session.id === savedActive)
       ? savedActive
@@ -151,20 +165,20 @@ export function loadChatStore(): { sessions: ChatSession[]; activeId: string | n
   return { sessions, activeId };
 }
 
-export function saveChatStore(sessions: ChatSession[]) {
+export function saveChatStore(sessions: ChatSession[], ownerUid: string | null) {
   try {
     const store: ChatStore = { version: 1, sessions: capSessions(sessions) };
-    localStorage.setItem(CHAT_SESSIONS_KEY, JSON.stringify(store));
+    localStorage.setItem(sessionsKey(ownerUid), JSON.stringify(store));
     return true;
   } catch {
     return false;
   }
 }
 
-export function saveActiveChatId(id: string | null) {
+export function saveActiveChatId(id: string | null, ownerUid: string | null) {
   try {
-    if (id) localStorage.setItem(CHAT_ACTIVE_KEY, id);
-    else localStorage.removeItem(CHAT_ACTIVE_KEY);
+    if (id) localStorage.setItem(activeKey(ownerUid), id);
+    else localStorage.removeItem(activeKey(ownerUid));
   } catch {
     // active selection is best-effort
   }

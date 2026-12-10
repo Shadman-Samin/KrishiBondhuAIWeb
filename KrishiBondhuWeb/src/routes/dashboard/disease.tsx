@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, useRef, useEffect } from "react";
 import { useLang } from "@/lib/i18n";
+import { useAuth } from "@/lib/auth";
 import { DISEASES, MODEL_CLASS_TO_DISEASE, type Disease } from "@/data/diseases";
 import {
   predictDisease,
@@ -70,7 +71,9 @@ function severityTone(severity: Disease["severity"]) {
 }
 
 function DiseaseDetectionPage() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
+  const { user } = useAuth();
+  const ownerUid = user?.uid ?? null;
   const [selectedIdx, setSelectedIdx] = useState<number | null>(null);
   const [dragOver, setDragOver] = useState(false);
   const [preview, setPreview] = useState<string | null>(null);
@@ -81,6 +84,7 @@ function DiseaseDetectionPage() {
   const [error, setError] = useState<string | null>(null);
   const [scans, setScans] = useState<ScanRecord[]>([]);
   const [activeScanId, setActiveScanId] = useState<string | null>(null);
+  const [scanAt, setScanAt] = useState<number | null>(null);
   const [historyReady, setHistoryReady] = useState(false);
   const [historyError, setHistoryError] = useState(false);
   const [mobileHistoryOpen, setMobileHistoryOpen] = useState(false);
@@ -89,23 +93,32 @@ function DiseaseDetectionPage() {
   const analyzingRef = useRef(false);
   const removedScanIdsRef = useRef<Set<string>>(new Set());
   const clearGenerationRef = useRef(0);
+  const disposedRef = useRef(false);
 
   useEffect(() => {
+    disposedRef.current = false;
+    return () => {
+      disposedRef.current = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!ownerUid) return;
     let cancelled = false;
-    listScans()
+    listScans(ownerUid)
       .then((rows) => {
-        if (!cancelled) setScans(rows);
+        if (!cancelled && !disposedRef.current) setScans(rows);
       })
       .catch(() => {
-        if (!cancelled) setHistoryError(true);
+        if (!cancelled && !disposedRef.current) setHistoryError(true);
       })
       .finally(() => {
-        if (!cancelled) setHistoryReady(true);
+        if (!cancelled && !disposedRef.current) setHistoryReady(true);
       });
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [ownerUid]);
 
   useEffect(() => {
     return () => {
@@ -121,17 +134,25 @@ function DiseaseDetectionPage() {
   const diseaseInfo = disease !== null ? DISEASES[disease] : null;
   const tone = diseaseInfo ? severityTone(diseaseInfo.severity) : null;
 
-  async function persistRecord(record: ScanRecord, generation: number) {
-    if (generation !== clearGenerationRef.current || removedScanIdsRef.current.has(record.id)) {
+  async function persistRecord(record: ScanRecord, generation: number, owner: string) {
+    if (
+      disposedRef.current ||
+      generation !== clearGenerationRef.current ||
+      removedScanIdsRef.current.has(record.id)
+    ) {
       return false;
     }
 
     try {
-      await saveScan(record);
+      await saveScan(record, owner);
 
-      if (generation !== clearGenerationRef.current || removedScanIdsRef.current.has(record.id)) {
+      if (
+        disposedRef.current ||
+        generation !== clearGenerationRef.current ||
+        removedScanIdsRef.current.has(record.id)
+      ) {
         try {
-          await deleteScanRecord(record.id);
+          await deleteScanRecord(record.id, owner);
         } catch {
           // The record was already removed.
         }
@@ -154,13 +175,24 @@ function DiseaseDetectionPage() {
   }
 
   const analyze = async (file: File) => {
-    if (analyzingRef.current) return;
+    if (analyzingRef.current || !ownerUid) return;
+    if (!/^image\/(jpeg|png)$/.test(file.type) || file.size > 10 * 1024 * 1024) {
+      setError(
+        t(
+          "Choose a JPEG or PNG photo smaller than 10 MB.",
+          "১০ এমবির কম আকারের JPEG বা PNG ছবি বেছে নিন।",
+        ),
+      );
+      return;
+    }
+    const owner = ownerUid;
     analyzingRef.current = true;
 
     const requestId = ++scanRequestRef.current;
     const historyGeneration = clearGenerationRef.current;
     const scanId = newScanId();
     const startedAt = Date.now();
+    setScanAt(startedAt);
 
     setPreview((old) => {
       if (old) URL.revokeObjectURL(old);
@@ -176,7 +208,7 @@ function DiseaseDetectionPage() {
 
     try {
       const [res, media] = await Promise.all([predictDisease(file), prepareScanImage(file)]);
-      if (requestId !== scanRequestRef.current) return;
+      if (disposedRef.current || requestId !== scanRequestRef.current) return;
 
       setResult(res);
       setAnalyzing(false);
@@ -189,8 +221,8 @@ function DiseaseDetectionPage() {
         result: res,
         advice: null,
       };
-      const saved = await persistRecord(record, historyGeneration);
-      if (saved && requestId === scanRequestRef.current) {
+      const saved = await persistRecord(record, historyGeneration, owner);
+      if (saved && !disposedRef.current && requestId === scanRequestRef.current) {
         setActiveScanId(scanId);
       }
 
@@ -202,17 +234,17 @@ function DiseaseDetectionPage() {
             : null;
         const nextAdvice = await getAdvice(res, idx !== null ? DISEASES[idx] : null);
 
-        if (requestId === scanRequestRef.current) {
+        if (!disposedRef.current && requestId === scanRequestRef.current) {
           setAdvice(nextAdvice);
           setAdviceLoading(false);
         }
 
         if (nextAdvice) {
-          await persistRecord({ ...record, advice: nextAdvice }, historyGeneration);
+          await persistRecord({ ...record, advice: nextAdvice }, historyGeneration, owner);
         }
       }
     } catch (e) {
-      if (requestId !== scanRequestRef.current) return;
+      if (disposedRef.current || requestId !== scanRequestRef.current) return;
       setAnalyzing(false);
       setAdviceLoading(false);
       const detail = e instanceof Error ? e.message : String(e);
@@ -250,6 +282,7 @@ function DiseaseDetectionPage() {
     setDragOver(false);
     setSelectedIdx(null);
     setAnalyzing(false);
+    setScanAt(null);
     setAdviceLoading(false);
     setResult(null);
     setAdvice(null);
@@ -265,6 +298,7 @@ function DiseaseDetectionPage() {
     setDragOver(false);
     setSelectedIdx(null);
     setResult(scan.result);
+    setScanAt(scan.createdAt);
     setAdvice(scan.advice);
     setAnalyzing(false);
     setAdviceLoading(false);
@@ -274,29 +308,34 @@ function DiseaseDetectionPage() {
   }
 
   async function handleDeleteScan(id: string) {
+    if (!ownerUid) return;
+    const owner = ownerUid;
     removedScanIdsRef.current.add(id);
     try {
-      await deleteScanRecord(id);
+      await deleteScanRecord(id, owner);
+      if (disposedRef.current || ownerUid !== owner) return;
       setScans((prev) => prev.filter((scan) => scan.id !== id));
       if (activeScanId === id) startNewScan();
     } catch {
-      setHistoryError(true);
+      if (!disposedRef.current && ownerUid === owner) setHistoryError(true);
     }
   }
 
   async function handleClearAllScans() {
+    if (!ownerUid) return;
+    const owner = ownerUid;
     clearGenerationRef.current += 1;
     for (const scan of scans) removedScanIdsRef.current.add(scan.id);
     try {
-      await clearScanRecords();
+      await clearScanRecords(owner);
+      if (disposedRef.current || ownerUid !== owner) return;
       setScans([]);
       startNewScan();
     } catch {
-      setHistoryError(true);
+      if (!disposedRef.current && ownerUid === owner) setHistoryError(true);
     }
   }
 
-  const top3 = result?.detections.slice(0, 3) ?? [];
   const confPct = result?.top ? Math.round(result.top.conf * 100) : 0;
 
   return (
@@ -483,7 +522,7 @@ function DiseaseDetectionPage() {
                 <div className="flex flex-wrap items-center gap-2">
                   <h3 className="font-semibold font-display">
                     {result.top
-                      ? t("Diagnosis result", "নির্ণয়ের ফলাফল")
+                      ? t("Possible model match", "সম্ভাব্য মডেল মিল")
                       : t("No disease detected", "কোনো রোগ শনাক্ত হয়নি")}
                   </h3>
                   {activeScanId && (
@@ -509,7 +548,7 @@ function DiseaseDetectionPage() {
                 {result.top && (
                   <div className="text-right">
                     <span className="inline-flex items-center rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 ring-1 ring-inset ring-emerald-500/20 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-500/30">
-                      {confPct}% {t("confidence", "নিশ্চিততা")}
+                      {confPct}% {t("model confidence", "মডেলের আত্মবিশ্বাসের স্কোর")}
                     </span>
                     <div className="mt-1.5 h-1.5 w-24 overflow-hidden rounded-full bg-emerald-500/15">
                       <div
@@ -519,19 +558,42 @@ function DiseaseDetectionPage() {
                     </div>
                   </div>
                 )}
-                {tone && (
-                  <span
-                    className={cn(
-                      "inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset",
-                      tone.badge,
-                    )}
-                  >
-                    <AlertTriangle className="h-3 w-3" />
-                    {t(`Severity: ${tone.label.en}`, `তীব্রতা: ${tone.label.bn}`)}
-                  </span>
-                )}
               </div>
             </div>
+
+            {result.top && (
+              <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900 dark:border-amber-500/20 dark:bg-amber-500/10 dark:text-amber-100">
+                <p className="mb-1 font-semibold">{t("Needs review", "যাচাই প্রয়োজন")}</p>
+                <p>
+                  {t(
+                    "A model score is not diagnostic accuracy or a confirmed diagnosis. Check the affected plant with a local agricultural extension officer before treatment.",
+                    "মডেলের স্কোর রোগ নির্ণয়ের নির্ভুলতা নয় এবং এটি নিশ্চিত রোগ নির্ণয়ও নয়। চিকিৎসার আগে স্থানীয় কৃষি সম্প্রসারণ কর্মকর্তার সঙ্গে আক্রান্ত গাছটি যাচাই করুন।",
+                  )}
+                </p>
+                {scanAt && (
+                  <p className="mt-1 text-xs opacity-80">
+                    {t("Scanned", "স্ক্যান")}:{" "}
+                    {new Date(scanAt).toLocaleString(lang === "bn" ? "bn-BD" : "en-BD", {
+                      timeZone: "Asia/Dhaka",
+                    })}
+                  </p>
+                )}
+                <p className="mt-2 text-xs opacity-80">
+                  {t(
+                    "Detector: KrishiDrishti-11X. This response does not include a model version identifier or calibrated diagnostic accuracy. Banana sigatoka is outside its class coverage.",
+                    "শনাক্তকারী: কৃষিদৃষ্টি-১১এক্স। এই উত্তরে মডেলের সংস্করণ পরিচয় বা পরীক্ষিত রোগ নির্ণয়ের নির্ভুলতা নেই। কলার সিগাটোকা এর শ্রেণির আওতাভুক্ত নয়।",
+                  )}
+                </p>
+                {result.top.box.length === 4 &&
+                  result.top.box[2] > result.top.box[0] &&
+                  result.top.box[3] > result.top.box[1] && (
+                    <p className="mt-1 text-xs opacity-80">
+                      {t("Detected area (image pixels)", "শনাক্ত এলাকার অবস্থান (ছবির পিক্সেল)")}:{" "}
+                      {result.top.box.map((value) => Math.round(value)).join(", ")}
+                    </p>
+                  )}
+              </div>
+            )}
 
             {result.top && (advice || adviceLoading) && (
               <div
@@ -561,19 +623,6 @@ function DiseaseDetectionPage() {
                     </p>
                   )
                 )}
-              </div>
-            )}
-
-            {top3.length > 1 && (
-              <div className="mt-4 flex flex-wrap gap-2">
-                {top3.map((d) => (
-                  <span
-                    key={d.class}
-                    className="rounded-full border border-border bg-background/60 px-3 py-1 text-xs text-muted-foreground"
-                  >
-                    {d.class} · {(d.conf * 100).toFixed(1)}%
-                  </span>
-                ))}
               </div>
             )}
           </div>
@@ -675,6 +724,12 @@ function DiseaseDetectionPage() {
 
             <div className="pt-4">
               <h4 className="text-sm font-medium mb-1.5">{t("Symptoms", "উপসর্গ")}</h4>
+              <p className="mb-2 text-xs text-muted-foreground">
+                {t(
+                  "App reference; a publication source is not recorded for this entry.",
+                  "অ্যাপের তথ্যসূত্র; এই তথ্যের প্রকাশনার উৎস নথিভুক্ত নেই।",
+                )}
+              </p>
               <ul className="text-sm text-muted-foreground space-y-1.5 leading-relaxed">
                 {diseaseInfo.symptoms.map((s, i) => (
                   <li key={i} className="flex gap-2">
@@ -685,30 +740,11 @@ function DiseaseDetectionPage() {
               </ul>
             </div>
 
-            <div className="mt-5 grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="rounded-xl border border-emerald-200/70 bg-emerald-50 p-4 dark:border-emerald-500/20 dark:bg-emerald-500/10">
-                <h4 className="text-sm font-medium text-emerald-700 dark:text-emerald-300 mb-1 flex items-center gap-1.5">
-                  <Leaf className="h-4 w-4" /> {t("Organic Treatment", "জৈব চিকিৎসা")}
-                </h4>
-                <p className="text-sm text-emerald-900 dark:text-emerald-100 leading-relaxed">
-                  {t(diseaseInfo.organicTreatment, diseaseInfo.organicTreatmentBn)}
-                </p>
-              </div>
-              <div className="rounded-xl border border-blue-200/70 bg-blue-50 p-4 dark:border-blue-500/20 dark:bg-blue-500/10">
-                <h4 className="text-sm font-medium text-blue-700 dark:text-blue-300 mb-1">
-                  {t("Chemical Treatment", "রাসায়নিক চিকিৎসা")}
-                </h4>
-                <p className="text-sm text-blue-900 dark:text-blue-100 leading-relaxed">
-                  {t(diseaseInfo.chemicalTreatment, diseaseInfo.chemicalTreatmentBn)}
-                </p>
-              </div>
-            </div>
-
-            <div className="mt-4 rounded-xl border border-border bg-accent/40 p-4">
-              <h4 className="text-sm font-medium mb-1">{t("Prevention", "প্রতিরোধ")}</h4>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                {t(diseaseInfo.prevention, diseaseInfo.preventionBn)}
-              </p>
+            <div className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-amber-900 dark:border-amber-500/20 dark:bg-amber-500/10 dark:text-amber-100">
+              {t(
+                "This general reference is not a confirmed diagnosis or a treatment prescription. Consult a local agricultural extension officer for crop-specific management. If using a pesticide, follow its approved product label.",
+                "এই সাধারণ তথ্য নিশ্চিত রোগ নির্ণয় বা চিকিৎসার নির্দেশ নয়। ফসলভিত্তিক ব্যবস্থাপনার জন্য স্থানীয় কৃষি সম্প্রসারণ কর্মকর্তার পরামর্শ নিন। কীটনাশক ব্যবহার করলে অনুমোদিত পণ্যের লেবেল অনুসরণ করুন।",
+              )}
             </div>
           </div>
         )}

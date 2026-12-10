@@ -21,6 +21,7 @@ export default defineConfig({
         "/predict": "http://localhost:8000",
         "/advise": "http://localhost:8000",
         "/chat": "http://localhost:8000",
+        "/agent": "http://localhost:8000",
         "/health": "http://localhost:8000",
         "/market-prices": "http://localhost:8000",
         "/disease": "http://localhost:8000",

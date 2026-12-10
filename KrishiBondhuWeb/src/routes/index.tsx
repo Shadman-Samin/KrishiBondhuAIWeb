@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import {
   Leaf,
@@ -383,13 +383,13 @@ function Nav() {
               {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
             <Link
-              to="/dashboard"
+              to="/login"
               className="hidden sm:inline text-sm text-muted-foreground hover:text-foreground"
             >
               {t("Sign in", "সাইন ইন")}
             </Link>
             <Link
-              to="/dashboard"
+              to="/login"
               className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-primary text-primary-foreground shadow-glow hover:scale-[1.03] hover:shadow-elevated transition-all duration-300 px-5 py-2.5 text-sm font-medium"
             >
               {t("Get Started", "শুরু করুন")} <ArrowRight className="h-4 w-4" />
@@ -403,6 +403,7 @@ function Nav() {
 
 function Hero() {
   const { t, lang } = useLang();
+  const navigate = useNavigate();
   const sectionRef = useRef<HTMLElement | null>(null);
   const tiltRef = useRef<HTMLDivElement | null>(null);
   const rafRef = useRef(0);
@@ -489,7 +490,7 @@ function Hero() {
               )}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <MagneticButton size="lg">
+              <MagneticButton size="lg" onClick={() => navigate({ to: "/login" })}>
                 {t("Get Started", "শুরু করুন")} <ArrowRight className="h-4 w-4" />
               </MagneticButton>
               <MagneticButton size="lg" variant="outline">

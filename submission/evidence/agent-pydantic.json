@@ -1,0 +1,21 @@
+{
+  "framework": "Pydantic-AI",
+  "model": "qwen2.5:0.5b",
+  "base_url": "http://127.0.0.1:11434/v1",
+  "max_output_tokens": 150,
+  "network_policy": "loopback-only",
+  "timestamp_utc": "2026-11-20T16:27:20.120694+00:00",
+  "command": "E:\\Temp_User\\opencode\\agent-workbench-venv\\Scripts\\python.exe KrishiBondhuVision/scripts/agent_workbench.py pydantic --output submission/evidence/agent-pydantic.json",
+  "grounding_source": "KrishiBondhuVision/api/rag/store.py::_DOCS[general]",
+  "passage": "Use clean seed, balanced fertilizer, and good field hygiene. Remove affected leaves and spray neem oil (5 ml/L) every 5-7 days. Consult local extension for targeted fungicide for the specific crop. Maintain regular monitoring. Clear drainage channels before monsoon.",
+  "versions": {
+    "pydantic-ai-slim": "0.8.1",
+    "openai": "1.109.1"
+  },
+  "success": false,
+  "response": null,
+  "error": "ModuleNotFoundError: No module named 'opentelemetry._events'",
+  "scope": "local SDK comparison, not production or multiagent",
+  "traceback": "Traceback (most recent call last):\n  File \"F:\\KrishiBondhu\\KrishiBondhuVision\\scripts\\agent_workbench.py\", line 150, in main\n    response, usage = run(args.framework, passage)\n  File \"F:\\KrishiBondhu\\KrishiBondhuVision\\scripts\\agent_workbench.py\", line 83, in run\n    from pydantic_ai import Agent\n  File \"E:\\Temp_User\\opencode\\agent-workbench-venv\\lib\\site-packages\\pydantic_ai\\__init__.py\", line 3, in <module>\n    from .agent import Agent, CallToolsNode, EndStrategy, ModelRequestNode, UserPromptNode, capture_run_messages\n  File \"E:\\Temp_User\\opencode\\agent-workbench-venv\\lib\\site-packages\\pydantic_ai\\agent\\__init__.py\", line 19, in <module>\n    from .. import (\n  File \"E:\\Temp_User\\opencode\\agent-workbench-venv\\lib\\site-packages\\pydantic_ai\\_agent_graph.py\", line 16, in <module>\n    from pydantic_ai._function_schema import _takes_ctx as is_takes_ctx  # type: ignore\n  File \"E:\\Temp_User\\opencode\\agent-workbench-venv\\lib\\site-packages\\pydantic_ai\\_function_schema.py\", line 23, in <module>\n    from ._run_context import RunContext\n  File \"E:\\Temp_User\\opencode\\agent-workbench-venv\\lib\\site-packages\\pydantic_ai\\_run_context.py\", line 11, in <module>\n    from . import _utils, messages as _messages\n  File \"E:\\Temp_User\\opencode\\agent-workbench-venv\\lib\\site-packages\\pydantic_ai\\messages.py\", line 14, in <module>\n    from opentelemetry._events import Event  # pyright: ignore[reportPrivateImportUsage]\nModuleNotFoundError: No module named 'opentelemetry._events'\n",
+  "elapsed_seconds": 13.563
+}

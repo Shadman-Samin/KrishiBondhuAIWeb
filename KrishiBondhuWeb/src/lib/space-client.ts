@@ -2,6 +2,9 @@
 // Active only when VITE_BACKEND=space. Signatures mirror model-api.ts so pages
 // stay unchanged. Space: https://huggingface.co/spaces/hodoly163/krishibondhu-demo
 import { Client } from "@gradio/client";
+import { formatChatContext, selectRelevantContext } from "@/lib/chat-context";
+import { ChatError } from "@/lib/chat-errors";
+import { filterChatHistory } from "@/lib/model-api";
 import type {
   Advice,
   ChatLang,
@@ -13,12 +16,12 @@ import type {
 } from "@/lib/model-api";
 
 const SPACE_URL =
-  (import.meta.env.VITE_SPACE_URL as string) ||
-  "https://hodoly163-krishibondhu-demo.hf.space";
+  (import.meta.env.VITE_SPACE_URL as string) || "https://hodoly163-krishibondhu-demo.hf.space";
 
 let client: Client | null = null;
 async function getClient(): Promise<Client> {
-  if (!client) client = await withRetry(() => Client.connect(SPACE_URL));
+  if (!client)
+    client = await withRetry(() => Client.connect(SPACE_URL, { events: ["data", "status"] }));
   return client;
 }
 
@@ -32,7 +35,9 @@ function shortCause(e: unknown): string {
 function describeFailure(e: unknown): Error {
   const raw = shortCause(e);
   if (/quota|exceeded/i.test(raw))
-    return new Error(`Free demo GPU is busy right now. Please try again in a little while. (${raw})`);
+    return new Error(
+      `Free demo GPU is busy right now. Please try again in a little while. (${raw})`,
+    );
   return new Error(`Demo Space may be waking up (cold start). Try once more. (${raw})`);
 }
 
@@ -68,9 +73,9 @@ function parseDetections(summary: string): PredictionResult["detections"] {
 
 export async function predictDisease(file: File): Promise<PredictionResult> {
   const c = await getClient();
-  const res = (await withRetry(() =>
-    c.predict("/predict", { image: file }),
-  )) as { data: [string, string, string] };
+  const res = (await withRetry(() => c.predict("/predict", { image: file }))) as {
+    data: [string, string, string];
+  };
   const [summary, adviceEn, adviceBn] = res.data;
   lastSpaceAdvice = { en: adviceEn || undefined, bn: adviceBn || undefined };
   const detections = parseDetections(summary ?? "");
@@ -87,33 +92,6 @@ export async function getAdvice(
   return { en: lastSpaceAdvice.en ?? "", bn: lastSpaceAdvice.bn ?? "" };
 }
 
-function formatContext(context: Record<string, unknown> | undefined, lang: ChatLang): string {
-  if (!context || typeof context !== "object") return "";
-  const parts: string[] = [];
-  const farmer = context.farmer as { district?: string } | undefined;
-  const weather = context.weather as
-    | { temp?: number; humidity?: number; condition?: string }
-    | null
-    | undefined;
-  if (farmer?.district) parts.push(`district: ${farmer.district}`);
-  if (weather && typeof weather.temp === "number")
-    parts.push(
-      `live weather: ${weather.temp}\u00B0C, humidity ${weather.humidity}%, ${weather.condition}`,
-    );
-  const market = context.market as { crop: string; price: number; unit: string }[] | null;
-  if (Array.isArray(market) && market.length)
-    parts.push(
-      `live market: ${market
-        .slice(0, 5)
-        .map((p) => `${p.crop} \u09F3${p.price}/${p.unit}`)
-        .join("; ")}`,
-    );
-  if (!parts.length) return "";
-  return lang === "bn"
-    ? `[\u09B2\u09BE\u0987\u09AD \u09A4\u09A5\u09CD\u09AF: ${parts.join(" | ")}]`
-    : `[Live facts: ${parts.join(" | ")}]`;
-}
-
 function composeMessage(
   messages: ChatMessage[],
   current: string,
@@ -122,10 +100,11 @@ function composeMessage(
 ): string {
   // Space /chat takes a single message — fold recent history + live facts into it.
   // (The chat UI keeps showing the raw user text; this only shapes the API payload.)
+  messages = filterChatHistory(messages);
   const lines: string[] = [];
   for (const m of messages.slice(0, -1).slice(-6))
     lines.push(`${m.role === "user" ? "Farmer" : "Assistant"}: ${m.content.slice(0, 400)}`);
-  const ctx = formatContext(context, lang);
+  const ctx = formatChatContext(selectRelevantContext(context ?? {}, messages), lang);
   if (ctx) lines.push(ctx);
   lines.push(`Question: ${current}`);
   return lines.join("\n");
@@ -136,20 +115,8 @@ export async function sendChat(
   lang: ChatLang,
   context?: Record<string, unknown>,
 ): Promise<string | null> {
-  try {
-    const c = await getClient();
-    const last = [...messages].reverse().find((m) => m.role === "user");
-    if (!last) return null;
-    const res = (await withRetry(() =>
-      c.predict("/chat", {
-        message: composeMessage(messages, last.content, context, lang),
-        lang,
-      }),
-    )) as { data: [string] };
-    return res.data?.[0] ?? null;
-  } catch {
-    return null;
-  }
+  messages = filterChatHistory(messages);
+  return streamChat(messages, lang, context ?? {}, () => {});
 }
 
 export async function streamChat(
@@ -158,10 +125,86 @@ export async function streamChat(
   context: Record<string, unknown>,
   onDelta: (piece: string) => void,
 ): Promise<string | null> {
-  // Gradio SSE streaming differs from the FastAPI parser — degrade to one reply.
-  const full = await sendChat(messages, lang, context);
-  if (full) onDelta(full);
-  return full;
+  messages = filterChatHistory(messages);
+  const last = [...messages].reverse().find((m) => m.role === "user");
+  if (!last) return null;
+  let c: Client;
+  let connectTimer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    c = await Promise.race([
+      getClient(),
+      new Promise<never>((_, reject) => {
+        connectTimer = setTimeout(() => reject(new ChatError("timeout")), 90_000);
+      }),
+    ]);
+  } catch (error) {
+    throw error instanceof ChatError ? error : new ChatError("unavailable");
+  } finally {
+    clearTimeout(connectTimer);
+  }
+  const data = {
+    message: composeMessage(messages, last.content, context, lang),
+    lang,
+  };
+
+  for (let attempt = 0; attempt < 2; attempt++) {
+    let full = "";
+    let job: ReturnType<Client["submit"]> | undefined;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    try {
+      job = c.submit("/chat", data);
+      const result = (async () => {
+        let completed = false;
+        for await (const event of job!) {
+          if (event.type === "status") {
+            if (event.stage === "error")
+              throw new ChatError(
+                /quota|exceeded|429/i.test(String(event.message)) ? "rate_limit" : "unavailable",
+              );
+            if (event.stage === "complete") {
+              completed = true;
+              break;
+            }
+          }
+          if (event.type !== "data") continue;
+          const output = event.data?.[0];
+          if (typeof output !== "string") throw new ChatError("invalid_response");
+          // Gradio yields cumulative snapshots, including on non-streaming deployments.
+          if (
+            /^(?:AI (?:service|advisor) is temporarily unavailable|No reply generated\.)/i.test(
+              output.trim(),
+            )
+          )
+            throw new ChatError("unavailable");
+          if (!output.startsWith(full)) throw new ChatError("interrupted");
+          const delta = output.slice(full.length);
+          full = output;
+          if (delta) onDelta(delta);
+        }
+        if (!completed) throw new ChatError("interrupted");
+        if (!full.trim()) throw new ChatError("unavailable");
+        return full;
+      })();
+      const expired = new Promise<never>((_, reject) => {
+        timer = setTimeout(() => {
+          void job!.cancel().catch(() => {});
+          void job!.return();
+          reject(new ChatError("timeout"));
+        }, 90_000);
+      });
+      return await Promise.race([result, expired]);
+    } catch (e) {
+      if (attempt === 0 && !full) {
+        await sleep(4000);
+        continue;
+      }
+      throw e instanceof ChatError ? e : new ChatError("connection");
+    } finally {
+      clearTimeout(timer);
+      if (job) void job.return();
+    }
+  }
+  return null;
 }
 
 function parseMarketTable(md: string): MarketPricesResponse["rows"] {
@@ -193,10 +236,7 @@ export async function fetchMarketPrices(): Promise<MarketPricesResponse> {
   return { updated_at: new Date().toISOString().slice(0, 10), sources: ["dam-space"], rows };
 }
 
-export async function fetchPriceHistory(
-  crop: string,
-  _days = 60,
-): Promise<PriceHistoryResponse> {
+export async function fetchPriceHistory(crop: string, _days = 60): Promise<PriceHistoryResponse> {
   // Space has no history endpoint — marketplace falls back to static data.
   return { crop, points: [] };
 }

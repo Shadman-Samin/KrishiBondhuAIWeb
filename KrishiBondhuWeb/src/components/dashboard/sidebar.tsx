@@ -12,10 +12,10 @@ import {
   ChevronRight,
   MessageCircle,
 } from "lucide-react";
-import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { useLang } from "@/lib/i18n";
 import { useAuth } from "@/lib/auth";
+import { useFarm } from "@/lib/farm-context";
 
 const NAV_ITEMS = [
   { to: "/dashboard", label: "Dashboard", labelBn: "ড্যাশবোর্ড", icon: LayoutDashboard },
@@ -39,6 +39,7 @@ const BOTTOM_ITEMS = [
 export function Sidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: () => void }) {
   const { t } = useLang();
   const { user } = useAuth();
+  const { profile } = useFarm();
   const matchRoute = useMatchRoute();
 
   return (
@@ -128,7 +129,9 @@ export function Sidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle:
             </div>
             <div className="leading-tight truncate">
               <div className="font-medium text-foreground truncate">{user.name}</div>
-              <div className="text-xs text-muted-foreground truncate">{user.district}</div>
+              <div className="text-xs text-muted-foreground truncate">
+                {profile.district.trim() || t("District not set", "জেলা নির্ধারিত নয়")}
+              </div>
             </div>
           </div>
         )}

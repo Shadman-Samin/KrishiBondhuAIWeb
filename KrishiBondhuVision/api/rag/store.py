@@ -1,13 +1,13 @@
-"""In-memory RAG store. See package docstring for technique disclosures."""
+"""Lexical retrieval with variable-length chunks and optional Chroma/Kuzu stores."""
 import math
 import re
 from collections import Counter
 
 TECHNIQUES = [
     "naive_rag",
-    "vector_db",  # in-memory TF-IDF cosine store (no external service)
+    "vector_db",  # Chroma stores lexical TF-IDF vectors, not learned embeddings.
     "contextual_rag",
-    "semantic_chunking",
+    "variable_chunking",
     "graph_rag",
 ]
 
@@ -20,7 +20,7 @@ _DOC_CONTEXT = {
 }
 
 # Seed KB mirrors the curated cards in api/server.py::_DISEASE_KB plus a
-# general-hygiene fallback doc. Each doc -> semantic chunks (sentence windows).
+# general-hygiene fallback doc. Chunk boundaries follow sections and word budgets.
 _DOCS = [
     {
         "id": "rice_blast",
@@ -80,20 +80,48 @@ def _sentences(text: str):
     return [p.strip() for p in parts if p.strip()]
 
 
+def chunk_text(text: str, max_words: int = 48):
+    """Group complete sentences by word budget and explicit treatment sections."""
+    if max_words < 1:
+        raise ValueError("max_words must be positive")
+    chunks, current = [], []
+    for sentence in _sentences(text):
+        words = sentence.split()
+        section = re.match(r"^(Organic treatment|Chemical treatment|Prevention):", sentence)
+        if current and (section or len(current) + len(words) > max_words):
+            chunks.append(" ".join(current))
+            current = []
+        while len(words) > max_words:
+            chunks.append(" ".join(words[:max_words]))
+            words = words[max_words:]
+        current.extend(words)
+    if current:
+        chunks.append(" ".join(current))
+    return chunks
+
+
+def deduplicate_passages(passages):
+    """Remove same-source lexical duplicates; retain distinct numbers/doses."""
+    seen, result = set(), []
+    for passage in passages:
+        key = (passage.get("doc"), re.sub(r"[^\w]+", " ", passage["text"].casefold()).strip())
+        if key not in seen:
+            seen.add(key)
+            result.append(passage)
+    return result
+
+
 def _build_index():
-    """Semantic chunks: 1-2 sentence windows per doc, each with contextual prefix."""
+    """Variable-length chunks with manually authored document-level context."""
     chunks = []
     for doc in _DOCS:
         ctx = _DOC_CONTEXT.get(doc["id"], "")
-        for i, sent in enumerate(_sentences(doc["text"])):
-            window = sent
-            if i + 1 < len(_sentences(doc["text"])):
-                window = sent + " " + _sentences(doc["text"])[i + 1]
+        for window in chunk_text(doc["text"]):
             chunks.append(
                 {
                     "doc": doc["id"],
                     "title": doc["title"],
-                    # Contextual RAG: prepend chunk-specific global context.
+                    # Manual document context enriches lexical indexing.
                     "context": ctx,
                     "text": window,
                     "full": f"[{doc['title']} | Context: {ctx}] {window}",
@@ -119,6 +147,49 @@ def _build_index():
 
 _CHUNKS, _VECS, _IDF = _build_index()
 
+_VS = None
+_VS_FAILED = False
+_GRAPH_DB = None
+_GRAPH_TRIED = False
+
+
+def _vs():
+    """Use Python TF-IDF by default; optional Chroma requires explicit opt-in."""
+    global _VS, _VS_FAILED
+    import os
+
+    # Chroma stores the same lexical vectors; its cold import measured 13s on
+    # the demo host, so it must not block the default request path.
+    if os.environ.get("RAG_VECTOR_STORE", "python").casefold() != "chroma":
+        return None
+    if _VS is None and not _VS_FAILED:
+        try:
+            from .vector_store import VectorStore
+
+            _VS = VectorStore(_CHUNKS, _IDF)
+        except Exception:
+            _VS_FAILED = True
+    return _VS
+
+
+def _graph_db():
+    """Lazy Kuzu graph DB seeded from _GRAPH (falls back to dict)."""
+    global _GRAPH_DB, _GRAPH_TRIED
+    if not _GRAPH_TRIED:
+        _GRAPH_TRIED = True
+        try:
+            from .. import graph as _g
+
+            _GRAPH_DB = _g if _g.ensure(_GRAPH) else None
+        except Exception:
+            _GRAPH_DB = None
+    return _GRAPH_DB
+
+
+def _entity_names(query: str):
+    q = (query or "").lower()
+    return [e for e in _GRAPH if e.replace("_", " ") in q or e in q]
+
 
 def _query_vec(q: str):
     tf = Counter(_tokens(q))
@@ -137,10 +208,15 @@ def _cosine(a: dict, b: dict) -> float:
 
 def _graph_boost(query: str, doc_id: str) -> float:
     """+0.15 if a graph neighbour of a query-mentioned entity matches the chunk doc."""
-    q = query.lower()
+    names = _entity_names(query)
+    if not names:
+        return 0.0
+    gdb = _graph_db()
+    if gdb is not None:
+        return 0.15 if doc_id in gdb.docs_for_entities(names) else 0.0
     boost = 0.0
     for entity, node in _GRAPH.items():
-        if entity.replace("_", " ") in q or entity in q:
+        if entity.replace("_", " ") in query.lower() or entity in query.lower():
             related_docs = set(node.get("diseases", []) + node.get("related", []))
             if doc_id in related_docs:
                 boost += 0.15
@@ -151,25 +227,43 @@ def retrieve(query: str, top_k: int = 2):
     """Return top_k chunks as {title, text, context, score, doc} dicts."""
     if not query or not query.strip():
         return []
-    qv = _query_vec(query)
     scored = []
-    for c, v in zip(_CHUNKS, _VECS):
-        s = _cosine(qv, v) + _graph_boost(query, c["doc"])
-        scored.append((s, c))
+    vs = _vs()
+    if vs is not None:
+        try:
+            scored = [
+                (h["score"] + _graph_boost(query, _CHUNKS[h["idx"]]["doc"]), _CHUNKS[h["idx"]])
+                for h in vs.query(query, top_k * 3)
+            ]
+        except Exception:
+            scored = []
+    if not scored:
+        qv = _query_vec(query)
+        for c, v in zip(_CHUNKS, _VECS):
+            s = _cosine(qv, v) + _graph_boost(query, c["doc"])
+            scored.append((s, c))
     scored.sort(key=lambda x: x[0], reverse=True)
     out = []
-    for s, c in scored[: max(1, top_k)]:
+    for s, c in scored:
         if s <= 0:
             continue
         out.append(
             {"doc": c["doc"], "title": c["title"], "text": c["text"],
              "context": c["context"], "score": round(s, 4)}
         )
-    return out
+    return deduplicate_passages(out)[: max(1, top_k)]
 
 
 def get_graph_neighbors(entity: str):
     """Multi-hop neighbours for an entity (crop/disease), for disclosure + tracing."""
+    gdb = _graph_db()
+    if gdb is not None:
+        try:
+            out = gdb.neighbors(entity)
+            if any(out.get(k) for k in ("diseases", "crops", "treatments", "related")):
+                return out
+        except Exception:
+            pass
     key = entity.lower().strip().replace(" ", "_")
     node = _GRAPH.get(key, {})
     return {

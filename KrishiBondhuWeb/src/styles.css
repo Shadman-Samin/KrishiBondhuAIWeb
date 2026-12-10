@@ -2,6 +2,41 @@
 @source "../src";
 @import "tw-animate-css";
 
+@media print {
+  html:has(.soil-page),
+  body:has(.soil-page) {
+    background: white !important;
+  }
+  body:has(.soil-page) *:not(.soil-page):not(.soil-page *):not(:has(.soil-page)) {
+    display: none !important;
+  }
+  body:has(.soil-page),
+  body:has(.soil-page) *:has(.soil-page) {
+    background: white !important;
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+    position: static !important;
+  }
+  body:has(.soil-page) .soil-page,
+  body:has(.soil-page) .soil-page * {
+    color: #14251a !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  body:has(.soil-page) .soil-page {
+    max-width: none;
+    padding: 20px;
+    background: white !important;
+  }
+  body:has(.soil-page) .soil-no-print {
+    display: none !important;
+  }
+  .soil-page article {
+    break-inside: avoid;
+  }
+}
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {

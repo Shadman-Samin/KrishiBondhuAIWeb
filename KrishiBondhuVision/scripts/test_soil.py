@@ -163,6 +163,9 @@ class SoilApiTests(unittest.TestCase):
         self.assertEqual(result["confidence"]["level"], "high")
         self.assertTrue(result["confidence"]["your_test"])
         self.assertEqual(result["profile"]["texture"]["value"], "sandy")
+        self.assertFalse(result["is_sample"])
+        self.assertNotIn("sample_data", result["warnings"])
+        self.assertIn("sample_methodology", result["warnings"])
         self.assertIn("strong_acidity", result["warnings"])
         self.assertIn("waterlogging", result["warnings"])
         self.assertEqual(result["applied_refinements"]["optional_lab_values"]["ph"], 4.5)
@@ -304,6 +307,21 @@ class SoilApiTests(unittest.TestCase):
             blocked = self.client.get("/api/areas")
             self.assertEqual(blocked.status_code, 429)
             self.assertIn("retry-after", blocked.headers)
+
+
+class SoilServerIntegrationTests(unittest.TestCase):
+    def test_private_route_errors_are_never_cached_by_the_app(self):
+        from api.server import app
+
+        with TestClient(app) as client:
+            responses = [
+                client.get("/api/soil/by-location", params={"lat": 100, "lng": 90}),
+                client.post("/api/soil/resolve-location", json={"lat": 0, "lng": 0}),
+                client.post("/api/soil/recommendations", json={"upazilaId": "missing", "crop": "aman"}),
+            ]
+        for response in responses:
+            self.assertGreaterEqual(response.status_code, 400)
+            self.assertEqual(response.headers.get("cache-control"), "no-store")
 
 
 if __name__ == "__main__":

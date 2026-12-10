@@ -1,17 +1,4 @@
-import {
-  Menu,
-  Search,
-  Bell,
-  LogOut,
-  Languages,
-  Sprout,
-  AlertTriangle,
-  CloudSun,
-  Store,
-  X,
-  Moon,
-  Sun,
-} from "lucide-react";
+import { Menu, Search, Bell, LogOut, Languages, X, Moon, Sun } from "lucide-react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { useLang } from "@/lib/i18n";
 import { useAuth } from "@/lib/auth";
@@ -19,70 +6,6 @@ import { useTheme } from "@/lib/theme";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useState, useRef, useEffect } from "react";
 import { search, type SearchResult } from "@/lib/search";
-
-type Notification = {
-  id: number;
-  icon: React.ElementType;
-  title: string;
-  titleBn: string;
-  desc: string;
-  descBn: string;
-  time: string;
-  timeBn: string;
-  unread: boolean;
-  color: string;
-};
-
-const NOTIFICATIONS: Notification[] = [
-  {
-    id: 1,
-    icon: CloudSun,
-    title: "Heavy rain expected tomorrow",
-    titleBn: "আগামীকাল ভারী বৃষ্টি প্রত্যাশিত",
-    desc: "Dhaka division — secure harvested crops.",
-    descBn: "ঢাকা বিভাগ — ফসল কাটা ফসল সুরক্ষিত করুন।",
-    time: "2h ago",
-    timeBn: "২ ঘণ্টা আগে",
-    unread: true,
-    color: "text-blue-500",
-  },
-  {
-    id: 2,
-    icon: AlertTriangle,
-    title: "Blast disease risk: High",
-    titleBn: "ব্লাস্ট রোগের ঝুঁকি: উচ্চ",
-    desc: "Rice crops in your area — monitor closely.",
-    descBn: "আপনার এলাকার ধান — ঘনিষ্ঠভাবে পর্যবেক্ষণ করুন।",
-    time: "5h ago",
-    timeBn: "৫ ঘণ্টা আগে",
-    unread: true,
-    color: "text-red-500",
-  },
-  {
-    id: 3,
-    icon: Store,
-    title: "Rice price up 2.1%",
-    titleBn: "ধানের দাম ২.১% বেড়েছে",
-    desc: "Current: ৳38/kg in Comilla market.",
-    descBn: "বর্তমান: ৳৩৮/কেজি কুমিল্লা বাজারে।",
-    time: "1d ago",
-    timeBn: "১ দিন আগে",
-    unread: false,
-    color: "text-green-500",
-  },
-  {
-    id: 4,
-    icon: Sprout,
-    title: "Crop calendar reminder",
-    titleBn: "ফসল তালিকা রিমাইন্ডার",
-    desc: "Time to prepare seedbed for Rabi season crops.",
-    descBn: "রবি মৌসুমের ফসলের জন্য বীজ তৈরি করার সময়।",
-    time: "2d ago",
-    timeBn: "২ দিন আগে",
-    unread: false,
-    color: "text-primary",
-  },
-];
 
 const CATEGORY_LABEL: Record<string, { en: string; bn: string }> = {
   crop: { en: "Crops", bn: "ফসল" },
@@ -100,11 +23,8 @@ export function Topbar({ onMenuClick }: { onMenuClick: () => void }) {
   const [results, setResults] = useState<SearchResult[]>([]);
   const [searchOpen, setSearchOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
-  const [notifications, setNotifications] = useState(NOTIFICATIONS);
   const searchRef = useRef<HTMLDivElement>(null);
   const notifRef = useRef<HTMLDivElement>(null);
-
-  const unreadCount = notifications.filter((n) => n.unread).length;
 
   useEffect(() => {
     setResults(search(query));
@@ -118,10 +38,6 @@ export function Topbar({ onMenuClick }: { onMenuClick: () => void }) {
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
-
-  function markAllRead() {
-    setNotifications((prev) => prev.map((n) => ({ ...n, unread: false })));
-  }
 
   function selectResult(r: SearchResult) {
     setQuery("");
@@ -196,11 +112,11 @@ export function Topbar({ onMenuClick }: { onMenuClick: () => void }) {
       <div className="flex items-center gap-1.5 ml-auto shrink-0">
         <button
           onClick={() => setLang(lang === "en" ? "bn" : "en")}
-          className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 px-2.5 py-1.5 text-xs font-medium text-foreground hover:border-primary/40 hover:text-primary transition"
+          className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 px-2.5 py-1.5 text-xs font-medium text-foreground hover:border-primary/40 hover:text-primary transition"
           aria-label="Toggle language"
         >
           <Languages className="h-3.5 w-3.5" />
-          {lang === "en" ? "বাং" : "EN"}
+          <span className="hidden sm:inline">{lang === "en" ? "বাং" : "EN"}</span>
         </button>
 
         <button
@@ -213,17 +129,12 @@ export function Topbar({ onMenuClick }: { onMenuClick: () => void }) {
 
         <div ref={notifRef} className="relative">
           <button
-            onClick={() => {
-              setNotifOpen(!notifOpen);
-              if (!notifOpen) markAllRead();
-            }}
+            onClick={() => setNotifOpen(!notifOpen)}
             className="relative p-2 rounded-full border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 hover:border-primary/40 hover:text-primary transition"
-            aria-label="Notifications"
+            aria-label={t("Notifications", "নোটিফিকেশন")}
+            aria-expanded={notifOpen}
           >
             <Bell className="h-4 w-4" />
-            {unreadCount > 0 && (
-              <span className="absolute top-1 right-1 h-2 w-2 rounded-full bg-primary" />
-            )}
           </button>
 
           {notifOpen && (
@@ -232,41 +143,10 @@ export function Topbar({ onMenuClick }: { onMenuClick: () => void }) {
               <div className="absolute right-0 top-full mt-2 w-80 rounded-2xl border border-black/10 dark:border-white/10 bg-white/90 dark:bg-[#121E16]/90 backdrop-blur-xl shadow-lg overflow-hidden z-50">
                 <div className="flex items-center justify-between px-4 py-3 border-b border-black/10 dark:border-white/10">
                   <span className="font-semibold text-sm">{t("Notifications", "নোটিফিকেশন")}</span>
-                  {unreadCount > 0 && (
-                    <span className="text-xs text-primary font-medium">{unreadCount} new</span>
-                  )}
                 </div>
-                <div className="max-h-72 overflow-y-auto">
-                  {notifications.map((n) => {
-                    const Icon = n.icon;
-                    return (
-                      <div
-                        key={n.id}
-                        className={`flex items-start gap-3 px-4 py-3 border-b border-black/5 dark:border-white/5 last:border-0 hover:bg-black/5 dark:hover:bg-white/5 transition-colors ${n.unread ? "bg-primary/5" : ""}`}
-                      >
-                        <div className={`mt-0.5 ${n.color}`}>
-                          <Icon className="h-4 w-4" />
-                        </div>
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-center gap-2">
-                            <span className="text-sm font-medium truncate">
-                              {t(n.title, n.titleBn)}
-                            </span>
-                            {n.unread && (
-                              <span className="h-1.5 w-1.5 rounded-full bg-primary shrink-0" />
-                            )}
-                          </div>
-                          <p className="text-xs text-muted-foreground mt-0.5">
-                            {t(n.desc, n.descBn)}
-                          </p>
-                          <span className="text-[11px] text-muted-foreground/70 mt-1 block">
-                            {t(n.time, n.timeBn)}
-                          </span>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
+                <p className="px-4 py-6 text-sm text-muted-foreground">
+                  {t("No notifications available.", "কোনো নোটিফিকেশন নেই।")}
+                </p>
               </div>
             </>
           )}
@@ -311,7 +191,7 @@ export function Topbar({ onMenuClick }: { onMenuClick: () => void }) {
                 </Link>
                 <button
                   onClick={() => {
-                    signOut();
+                    void signOut().catch(() => {});
                     setMenuOpen(false);
                   }}
                   className="flex items-center gap-2 w-full px-3 py-2 text-sm text-muted-foreground hover:text-foreground hover:bg-accent"

@@ -1,0 +1,1736 @@
+[
+  {
+    "input": "F:\\KrishiBondhu\\video\\S01_01_Bangladesh_Rice_Fields_Aerial_Opening.mp4",
+    "stock": true,
+    "startSeconds": 10,
+    "selectedSeconds": 5,
+    "file": "clips/S01_01_Bangladesh_Rice_Fields_Aerial_Opening_5s.mp4",
+    "caution": null,
+    "originalName": "S01_01_Bangladesh_Rice_Fields_Aerial_Opening.mp4",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "30/1"
+        }
+      ],
+      "format": {
+        "start_time": "0.000000",
+        "duration": "5.000000",
+        "size": "6937403"
+      }
+    },
+    "atoms": [
+      "ftyp",
+      "moov",
+      "free",
+      "mdat"
+    ],
+    "seekChecks": [
+      {
+        "seconds": 4,
+        "result": "Decoded frame successfully from local file"
+      },
+      {
+        "seconds": 0.75,
+        "result": "Decoded frame successfully from local file"
+      },
+      {
+        "seconds": 2.5,
+        "result": "Decoded frame successfully from local file"
+      }
+    ],
+    "decodeCheck": "Full video/audio decode passed",
+    "keyframes": 10,
+    "originalPath": "originals/S01_01_Bangladesh_Rice_Fields_Aerial_Opening.mp4",
+    "source": {
+      "file": "S01_01_Bangladesh_Rice_Fields_Aerial_Opening.mp4",
+      "pexelsId": "30697578",
+      "originalTitle": "Scenic Aerial View of Bangladesh's Lush Rice Fields",
+      "creator": "Emrul Kausar Emon",
+      "creatorProfile": "https://www.pexels.com/@emrulkausar/",
+      "creatorLocation": "Dhaka, Bangladesh",
+      "sourcePage": "https://www.pexels.com/video/scenic-aerial-view-of-bangladesh-s-lush-rice-fields-30697578/",
+      "downloadUrl": "https://videos.pexels.com/video-files/30697578/13135276_1920_1080_60fps.mp4",
+      "license": "Pexels",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "acquiredDate": "2026-11-17",
+      "caveat": "Bangladesh explicitly identified in source metadata; not independently geolocated.",
+      "verification": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1920,
+            "height": 1080,
+            "r_frame_rate": "60000/1001"
+          }
+        ],
+        "format": {
+          "duration": "27.794433",
+          "size": "27247050"
+        }
+      },
+      "fullVideoDecodeCheck": "Passed: ffmpeg full video-stream decode, no reported errors",
+      "visualReview": "Midpoint preview frame inspected; not a full visual playback review"
+    }
+  },
+  {
+    "input": "F:\\KrishiBondhu\\video\\S01_02_Bangladesh_Green_Rice_Fields_Alternate.mp4",
+    "stock": true,
+    "startSeconds": 2,
+    "selectedSeconds": 4,
+    "file": "clips/S01_02_Bangladesh_Green_Rice_Fields_Alternate_4s.mp4",
+    "caution": null,
+    "originalName": "S01_02_Bangladesh_Green_Rice_Fields_Alternate.mp4",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "30/1"
+        }
+      ],
+      "format": {
+        "start_time": "0.000000",
+        "duration": "4.000000",
+        "size": "5211857"
+      }
+    },
+    "atoms": [
+      "ftyp",
+      "moov",
+      "free",
+      "mdat"
+    ],
+    "seekChecks": [
+      {
+        "seconds": 3.2,
+        "result": "Decoded frame successfully from local file"
+      },
+      {
+        "seconds": 0.6,
+        "result": "Decoded frame successfully from local file"
+      },
+      {
+        "seconds": 2,
+        "result": "Decoded frame successfully from local file"
+      }
+    ],
+    "decodeCheck": "Full video/audio decode passed",
+    "keyframes": 8,
+    "originalPath": "originals/S01_02_Bangladesh_Green_Rice_Fields_Alternate.mp4",
+    "source": {
+      "file": "S01_02_Bangladesh_Green_Rice_Fields_Alternate.mp4",
+      "pexelsId": "30697494",
+      "originalTitle": "Lush Green Rice Fields in Rural Bangladesh",
+      "creator": "Emrul Kausar Emon",
+      "creatorProfile": "https://www.pexels.com/@emrulkausar/",
+      "creatorLocation": "Dhaka, Bangladesh",
+      "sourcePage": "https://www.pexels.com/video/lush-green-rice-fields-in-rural-bangladesh-30697494/",
+      "downloadUrl": "https://videos.pexels.com/video-files/30697494/13134846_1920_1080_60fps.mp4",
+      "license": "Pexels",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "acquiredDate": "2026-11-17",
+      "caveat": "Bangladesh explicitly identified in source metadata; not independently geolocated.",
+      "verification": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1920,
+            "height": 1080,
+            "r_frame_rate": "60000/1001"
+          }
+        ],
+        "format": {
+          "duration": "7.474133",
+          "size": "7252967"
+        }
+      },
+      "fullVideoDecodeCheck": "Passed: ffmpeg full video-stream decode, no reported errors",
+      "visualReview": "Midpoint preview frame inspected; not a full visual playback review"
+    }
+  },
+  {
+    "input": "F:\\KrishiBondhu\\video\\S01_03_Healthy_Rice_Plants_Closeup_Illustrative.mp4",
+    "stock": true,
+    "startSeconds": 5,
+    "selectedSeconds": 4,
+    "file": "clips/S01_03_Healthy_Rice_Plants_Closeup_Illustrative_4s.mp4",
+    "caution": null,
+    "originalName": "S01_03_Healthy_Rice_Plants_Closeup_Illustrative.mp4",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "30/1"
+        }
+      ],
+      "format": {
+        "start_time": "0.000000",
+        "duration": "4.000000",
+        "size": "5106573"
+      }
+    },
+    "atoms": [
+      "ftyp",
+      "moov",
+      "free",
+      "mdat"
+    ],
+    "seekChecks": [
+      {
+        "seconds": 3.2,
+        "result": "Decoded frame successfully from local file"
+      },
+      {
+        "seconds": 0.6,
+        "result": "Decoded frame successfully from local file"
+      },
+      {
+        "seconds": 2,
+        "result": "Decoded frame successfully from local file"
+      }
+    ],
+    "decodeCheck": "Full video/audio decode passed",
+    "keyframes": 8,
+    "originalPath": "originals/S01_03_Healthy_Rice_Plants_Closeup_Illustrative.mp4",
+    "source": {
+      "file": "S01_03_Healthy_Rice_Plants_Closeup_Illustrative.mp4",
+      "pexelsId": "39614049",
+      "originalTitle": "Close-up of Vibrant Green Rice Plants in Field",
+      "creator": "Nothing Ahead",
+      "creatorProfile": "https://www.pexels.com/@ian-panelo/",
+      "creatorLocation": "Philippines",
+      "sourcePage": "https://www.pexels.com/video/close-up-of-vibrant-green-rice-plants-in-field-39614049/",
+      "downloadUrl": "https://videos.pexels.com/video-files/39614049/16886128_1920_1080_60fps.mp4",
+      "license": "Pexels",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "acquiredDate": "2026-11-17",
+      "caveat": "Creator based in Philippines; filming location unverified. Healthy rice detail, NOT a diseased leaf.",
+      "verification": {
+        "programs": [],
+        "stream_groups": [
+          {
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1920,
+                "height": 1080,
+                "r_frame_rate": "60000/1001"
+              },
+              {
+                "codec_type": "data",
+                "r_frame_rate": "0/0"
+              }
+            ]
+          }
+        ],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1920,
+            "height": 1080,
+            "r_frame_rate": "60000/1001"
+          },
+          {
+            "codec_type": "data",
+            "r_frame_rate": "0/0"
+          }
+        ],
+        "format": {
+          "duration": "14.681333",
+          "size": "18339250"
+        }
+      },
+      "fullVideoDecodeCheck": "Passed: ffmpeg full video-stream decode, no reported errors",
+      "visualReview": "Midpoint preview frame inspected; not a full visual playback review"
+    }
+  },
+  {
+    "input": "F:\\KrishiBondhu\\video\\S02_01_Hand_Holding_Phone_GREENSCREEN_Optional.mp4",
+    "stock": true,
+    "startSeconds": 2,
+    "selectedSeconds": 4,
+    "file": "clips/S02_01_Hand_Holding_Phone_GREENSCREEN_Optional_4s.mp4",
+    "caution": null,
+    "originalName": "S02_01_Hand_Holding_Phone_GREENSCREEN_Optional.mp4",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "30/1"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "r_frame_rate": "0/0"
+        }
+      ],
+      "format": {
+        "start_time": "0.000000",
+        "duration": "4.000000",
+        "size": "3369880"
+      }
+    },
+    "atoms": [
+      "ftyp",
+      "moov",
+      "free",
+      "mdat"
+    ],
+    "seekChecks": [
+      {
+        "seconds": 3.2,
+        "result": "Decoded frame successfully from local file"
+      },
+      {
+        "seconds": 0.6,
+        "result": "Decoded frame successfully from local file"
+      },
+      {
+        "seconds": 2,
+        "result": "Decoded frame successfully from local file"
+      }
+    ],
+    "decodeCheck": "Full video/audio decode passed",
+    "keyframes": 8,
+    "originalPath": "originals/S02_01_Hand_Holding_Phone_GREENSCREEN_Optional.mp4",
+    "source": {
+      "file": "S02_01_Hand_Holding_Phone_GREENSCREEN_Optional.mp4",
+      "pexelsId": "12280159",
+      "originalTitle": "Hand Holding Phone",
+      "creator": "Mger Akopian",
+      "creatorProfile": "https://www.pexels.com/@spitak/",
+      "creatorLocation": null,
+      "sourcePage": "https://www.pexels.com/video/hand-holding-phone-12280159/",
+      "downloadUrl": "https://videos.pexels.com/video-files/12280159/12280159-hd_1920_1080_60fps.mp4",
+      "license": "Pexels",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "acquiredDate": "2026-11-17",
+      "caveat": "Unverified location; replace green screen with your own UI or omit. Not a farmer testimonial.",
+      "verification": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1920,
+            "height": 1080,
+            "r_frame_rate": "60/1"
+          },
+          {
+            "codec_name": "aac",
+            "codec_type": "audio",
+            "r_frame_rate": "0/0"
+          }
+        ],
+        "format": {
+          "duration": "8.666667",
+          "size": "5440435"
+        }
+      },
+      "fullVideoDecodeCheck": "Passed: ffmpeg full video-stream decode, no reported errors",
+      "visualReview": "Midpoint preview frame inspected; not a full visual playback review"
+    }
+  },
+  {
+    "input": "F:\\KrishiBondhu\\video\\S05_01_Hands_Handling_Seedlings_And_Soil.mp4",
+    "stock": true,
+    "startSeconds": 7,
+    "selectedSeconds": 4,
+    "file": "clips/S05_01_Hands_Handling_Seedlings_And_Soil_4s.mp4",
+    "caution": null,
+    "originalName": "S05_01_Hands_Handling_Seedlings_And_Soil.mp4",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "30/1"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "r_frame_rate": "0/0"
+        }
+      ],
+      "format": {
+        "start_time": "0.000000",
+        "duration": "4.000000",
+        "size": "2918982"
+      }
+    },
+    "atoms": [
+      "ftyp",
+      "moov",
+      "free",
+      "mdat"
+    ],
+    "seekChecks": [
+      {
+        "seconds": 3.2,
+        "result": "Decoded frame successfully from local file"
+      },
+      {
+        "seconds": 0.6,
+        "result": "Decoded frame successfully from local file"
+      },
+      {
+        "seconds": 2,
+        "result": "Decoded frame successfully from local file"
+      }
+    ],
+    "decodeCheck": "Full video/audio decode passed",
+    "keyframes": 8,
+    "originalPath": "originals/S05_01_Hands_Handling_Seedlings_And_Soil.mp4",
+    "source": {
+      "file": "S05_01_Hands_Handling_Seedlings_And_Soil.mp4",
+      "pexelsId": "9737857",
+      "originalTitle": "Close-up of person planting seedlings",
+      "creator": "K    ",
+      "creatorProfile": "https://www.pexels.com/@kelly/",
+      "creatorLocation": null,
+      "sourcePage": "https://www.pexels.com/video/close-up-of-person-planting-seedlings-9737857/",
+      "downloadUrl": "https://videos.pexels.com/video-files/9737857/9737857-hd_1920_1080_24fps.mp4",
+      "license": "Pexels",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "acquiredDate": "2026-11-17",
+      "caveat": "Unverified location; generic illustrative planting detail, NOT soil testing.",
+      "verification": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1920,
+            "height": 1080,
+            "r_frame_rate": "24/1"
+          },
+          {
+            "codec_name": "aac",
+            "codec_type": "audio",
+            "r_frame_rate": "0/0"
+          }
+        ],
+        "format": {
+          "duration": "18.666667",
+          "size": "8343253"
+        }
+      },
+      "fullVideoDecodeCheck": "Passed: ffmpeg full video-stream decode, no reported errors",
+      "visualReview": "Midpoint preview frame inspected; not a full visual playback review"
+    }
+  },
+  {
+    "input": "F:\\KrishiBondhu\\video\\S05_02_Hands_Holding_Soil_Closeup.mp4",
+    "stock": true,
+    "startSeconds": 0,
+    "selectedSeconds": 3,
+    "file": "clips/S05_02_Hands_Holding_Soil_Closeup_3s.mp4",
+    "caution": null,
+    "originalName": "S05_02_Hands_Holding_Soil_Closeup.mp4",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "30/1"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "r_frame_rate": "0/0"
+        }
+      ],
+      "format": {
+        "start_time": "0.000000",
+        "duration": "3.000000",
+        "size": "3234560"
+      }
+    },
+    "atoms": [
+      "ftyp",
+      "moov",
+      "free",
+      "mdat"
+    ],
+    "seekChecks": [
+      {
+        "seconds": 2.4000000000000004,
+        "result": "Decoded frame successfully from local file"
+      },
+      {
+        "seconds": 0.44999999999999996,
+        "result": "Decoded frame successfully from local file"
+      },
+      {
+        "seconds": 1.5,
+        "result": "Decoded frame successfully from local file"
+      }
+    ],
+    "decodeCheck": "Full video/audio decode passed",
+    "keyframes": 6,
+    "originalPath": "originals/S05_02_Hands_Holding_Soil_Closeup.mp4",
+    "source": {
+      "file": "S05_02_Hands_Holding_Soil_Closeup.mp4",
+      "pexelsId": "11960802",
+      "originalTitle": "Close-up View of Land in Hands",
+      "creator": "Sergei Skrynnik",
+      "creatorProfile": "https://www.pexels.com/@screeny42/",
+      "creatorLocation": "Moscow, Russia",
+      "sourcePage": "https://www.pexels.com/video/close-up-view-of-land-in-hands-11960802/",
+      "downloadUrl": "https://videos.pexels.com/video-files/11960802/11960802-hd_1920_1080_25fps.mp4",
+      "license": "Pexels",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "acquiredDate": "2026-11-17",
+      "caveat": "Creator based in Russia; filming location unverified. Generic illustrative hands-only insert, NOT soil testing.",
+      "verification": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1920,
+            "height": 1080,
+            "r_frame_rate": "25/1"
+          },
+          {
+            "codec_name": "aac",
+            "codec_type": "audio",
+            "r_frame_rate": "0/0"
+          }
+        ],
+        "format": {
+          "duration": "3.925000",
+          "size": "2063339"
+        }
+      },
+      "fullVideoDecodeCheck": "Passed: ffmpeg full video-stream decode, no reported errors",
+      "visualReview": "Midpoint preview frame inspected; not a full visual playback review"
+    }
+  },
+  {
+    "input": "F:\\KrishiBondhu\\video\\S06_01_Tropical_Rain_On_Banana_Leaves.mp4",
+    "stock": true,
+    "startSeconds": 10,
+    "selectedSeconds": 4,
+    "file": "clips/S06_01_Tropical_Rain_On_Banana_Leaves_4s.mp4",
+    "caution": null,
+    "originalName": "S06_01_Tropical_Rain_On_Banana_Leaves.mp4",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "30/1"
+        }
+      ],
+      "format": {
+        "start_time": "0.000000",
+        "duration": "4.000000",
+        "size": "4336988"
+      }
+    },
+    "atoms": [
+      "ftyp",
+      "moov",
+      "free",
+      "mdat"
+    ],
+    "seekChecks": [
+      {
+        "seconds": 3.2,
+        "result": "Decoded frame successfully from local file"
+      },
+      {
+        "seconds": 0.6,
+        "result": "Decoded frame successfully from local file"
+      },
+      {
+        "seconds": 2,
+        "result": "Decoded frame successfully from local file"
+      }
+    ],
+    "decodeCheck": "Full video/audio decode passed",
+    "keyframes": 8,
+    "originalPath": "originals/S06_01_Tropical_Rain_On_Banana_Leaves.mp4",
+    "source": {
+      "file": "S06_01_Tropical_Rain_On_Banana_Leaves.mp4",
+      "pexelsId": "32089669",
+      "originalTitle": "Tropical Rainfall on Banana Leaves in Slow Motion",
+      "creator": "Srinivas Kashyap",
+      "creatorProfile": "https://www.pexels.com/@kashyapps/",
+      "creatorLocation": "India",
+      "sourcePage": "https://www.pexels.com/video/tropical-rainfall-on-banana-leaves-in-slow-motion-32089669/",
+      "downloadUrl": "https://videos.pexels.com/video-files/32089669/13678860_1920_1080_24fps.mp4",
+      "license": "Pexels",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "acquiredDate": "2026-11-17",
+      "caveat": "Creator based in India; filming location unverified. WEATHER ONLY; not banana disease detection.",
+      "verification": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1920,
+            "height": 1080,
+            "r_frame_rate": "24000/1001"
+          }
+        ],
+        "format": {
+          "duration": "24.983292",
+          "size": "18154186"
+        }
+      },
+      "fullVideoDecodeCheck": "Passed: ffmpeg full video-stream decode, no reported errors",
+      "visualReview": "Midpoint preview frame inspected; not a full visual playback review"
+    }
+  },
+  {
+    "input": "F:\\KrishiBondhu\\video\\S06_02_Monsoon_Rain_On_Green_Leaves.mp4",
+    "stock": true,
+    "startSeconds": 1,
+    "selectedSeconds": 4,
+    "file": "clips/S06_02_Monsoon_Rain_On_Green_Leaves_4s.mp4",
+    "caution": null,
+    "originalName": "S06_02_Monsoon_Rain_On_Green_Leaves.mp4",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "30/1"
+        }
+      ],
+      "format": {
+        "start_time": "0.000000",
+        "duration": "4.000000",
+        "size": "8820462"
+      }
+    },
+    "atoms": [
+      "ftyp",
+      "moov",
+      "free",
+      "mdat"
+    ],
+    "seekChecks": [
+      {
+        "seconds": 3.2,
+        "result": "Decoded frame successfully from local file"
+      },
+      {
+        "seconds": 0.6,
+        "result": "Decoded frame successfully from local file"
+      },
+      {
+        "seconds": 2,
+        "result": "Decoded frame successfully from local file"
+      }
+    ],
+    "decodeCheck": "Full video/audio decode passed",
+    "keyframes": 8,
+    "originalPath": "originals/S06_02_Monsoon_Rain_On_Green_Leaves.mp4",
+    "source": {
+      "file": "S06_02_Monsoon_Rain_On_Green_Leaves.mp4",
+      "pexelsId": "27135368",
+      "originalTitle": "Rain",
+      "creator": "Shilpesh Patil",
+      "creatorProfile": "https://www.pexels.com/@shilpnirmit/",
+      "creatorLocation": "India",
+      "sourcePage": "https://www.pexels.com/video/rain-27135368/",
+      "downloadUrl": "https://videos.pexels.com/video-files/27135368/12082552_1920_1080_60fps.mp4",
+      "license": "Pexels",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "acquiredDate": "2026-11-17",
+      "caveat": "Creator based in India; filming location unverified. Illustrative rainfall.",
+      "verification": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1920,
+            "height": 1080,
+            "r_frame_rate": "60000/1001"
+          }
+        ],
+        "format": {
+          "duration": "5.755750",
+          "size": "21910825"
+        }
+      },
+      "fullVideoDecodeCheck": "Passed: ffmpeg full video-stream decode, no reported errors",
+      "visualReview": "Midpoint preview frame inspected; not a full visual playback review"
+    }
+  },
+  {
+    "input": "F:\\KrishiBondhu\\video\\S07_01_Bangladesh_Vegetable_Market.mp4",
+    "stock": true,
+    "startSeconds": 3,
+    "selectedSeconds": 4,
+    "file": "clips/S07_01_Bangladesh_Vegetable_Market_4s.mp4",
+    "caution": null,
+    "originalName": "S07_01_Bangladesh_Vegetable_Market.mp4",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "30/1"
+        }
+      ],
+      "format": {
+        "start_time": "0.000000",
+        "duration": "4.000000",
+        "size": "4334129"
+      }
+    },
+    "atoms": [
+      "ftyp",
+      "moov",
+      "free",
+      "mdat"
+    ],
+    "seekChecks": [
+      {
+        "seconds": 3.2,
+        "result": "Decoded frame successfully from local file"
+      },
+      {
+        "seconds": 0.6,
+        "result": "Decoded frame successfully from local file"
+      },
+      {
+        "seconds": 2,
+        "result": "Decoded frame successfully from local file"
+      }
+    ],
+    "decodeCheck": "Full video/audio decode passed",
+    "keyframes": 8,
+    "originalPath": "originals/S07_01_Bangladesh_Vegetable_Market.mp4",
+    "source": {
+      "file": "S07_01_Bangladesh_Vegetable_Market.mp4",
+      "pexelsId": "34402895",
+      "originalTitle": "Vibrant Vegetable Market in Bangladesh",
+      "creator": "Sky Bangla",
+      "creatorProfile": "https://www.pexels.com/@sky-bangla-2156836233/",
+      "creatorLocation": "Rajshahi, Bangladesh",
+      "sourcePage": "https://www.pexels.com/video/vibrant-vegetable-market-in-bangladesh-34402895/",
+      "downloadUrl": "https://videos.pexels.com/video-files/34402895/14574613_1920_1080_30fps.mp4",
+      "license": "Pexels",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "acquiredDate": "2026-11-17",
+      "caveat": "Bangladesh explicitly identified in source metadata; creator based in Rajshahi. Not an endorsement by vendors.",
+      "verification": {
+        "programs": [],
+        "stream_groups": [
+          {
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1920,
+                "height": 1080,
+                "r_frame_rate": "30000/1001"
+              },
+              {
+                "codec_type": "data",
+                "r_frame_rate": "0/0"
+              }
+            ]
+          }
+        ],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1920,
+            "height": 1080,
+            "r_frame_rate": "30000/1001"
+          },
+          {
+            "codec_type": "data",
+            "r_frame_rate": "0/0"
+          }
+        ],
+        "format": {
+          "duration": "9.642967",
+          "size": "6159167"
+        }
+      },
+      "fullVideoDecodeCheck": "Passed: ffmpeg full video-stream decode, no reported errors",
+      "visualReview": "Midpoint preview frame inspected; not a full visual playback review"
+    }
+  },
+  {
+    "input": "F:\\KrishiBondhu\\video\\S07_02_Dhaka_Market_Yellow_Melons.mp4",
+    "stock": true,
+    "startSeconds": 6,
+    "selectedSeconds": 4,
+    "file": "clips/S07_02_Dhaka_Market_Yellow_Melons_4s.mp4",
+    "caution": null,
+    "originalName": "S07_02_Dhaka_Market_Yellow_Melons.mp4",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "30/1"
+        }
+      ],
+      "format": {
+        "start_time": "0.000000",
+        "duration": "4.000000",
+        "size": "2675189"
+      }
+    },
+    "atoms": [
+      "ftyp",
+      "moov",
+      "free",
+      "mdat"
+    ],
+    "seekChecks": [
+      {
+        "seconds": 3.2,
+        "result": "Decoded frame successfully from local file"
+      },
+      {
+        "seconds": 0.6,
+        "result": "Decoded frame successfully from local file"
+      },
+      {
+        "seconds": 2,
+        "result": "Decoded frame successfully from local file"
+      }
+    ],
+    "decodeCheck": "Full video/audio decode passed",
+    "keyframes": 8,
+    "originalPath": "originals/S07_02_Dhaka_Market_Yellow_Melons.mp4",
+    "source": {
+      "file": "S07_02_Dhaka_Market_Yellow_Melons.mp4",
+      "pexelsId": "36483611",
+      "originalTitle": "Vibrant Yellow Melons at a Bustling Market",
+      "creator": "Somogro Bangladesh",
+      "creatorProfile": "https://www.pexels.com/@somogrobangladesh/",
+      "creatorLocation": "Dhaka, Bangladesh",
+      "sourcePage": "https://www.pexels.com/video/vibrant-yellow-melons-at-a-bustling-market-36483611/",
+      "downloadUrl": "https://videos.pexels.com/video-files/36483611/15470411_1920_1080_60fps.mp4",
+      "license": "Pexels",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "acquiredDate": "2026-11-17",
+      "caveat": "Bangladesh and Dhaka tags; creator based in Dhaka. Not an endorsement by vendors.",
+      "verification": {
+        "programs": [],
+        "stream_groups": [
+          {
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1920,
+                "height": 1080,
+                "r_frame_rate": "60000/1001"
+              },
+              {
+                "codec_type": "data",
+                "r_frame_rate": "0/0"
+              }
+            ]
+          }
+        ],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1920,
+            "height": 1080,
+            "r_frame_rate": "60000/1001"
+          },
+          {
+            "codec_type": "data",
+            "r_frame_rate": "0/0"
+          }
+        ],
+        "format": {
+          "duration": "16.316300",
+          "size": "11818766"
+        }
+      },
+      "fullVideoDecodeCheck": "Passed: ffmpeg full video-stream decode, no reported errors",
+      "visualReview": "Midpoint preview frame inspected; not a full visual playback review"
+    }
+  },
+  {
+    "input": "F:\\KrishiBondhu\\video\\S09_01_Bangladesh_Fields_Aerial_Closing.mp4",
+    "stock": true,
+    "startSeconds": 6,
+    "selectedSeconds": 5,
+    "file": "clips/S09_01_Bangladesh_Fields_Aerial_Closing_5s.mp4",
+    "caution": null,
+    "originalName": "S09_01_Bangladesh_Fields_Aerial_Closing.mp4",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "30/1"
+        }
+      ],
+      "format": {
+        "start_time": "0.000000",
+        "duration": "5.000000",
+        "size": "8123657"
+      }
+    },
+    "atoms": [
+      "ftyp",
+      "moov",
+      "free",
+      "mdat"
+    ],
+    "seekChecks": [
+      {
+        "seconds": 4,
+        "result": "Decoded frame successfully from local file"
+      },
+      {
+        "seconds": 0.75,
+        "result": "Decoded frame successfully from local file"
+      },
+      {
+        "seconds": 2.5,
+        "result": "Decoded frame successfully from local file"
+      }
+    ],
+    "decodeCheck": "Full video/audio decode passed",
+    "keyframes": 10,
+    "originalPath": "originals/S09_01_Bangladesh_Fields_Aerial_Closing.mp4",
+    "source": {
+      "file": "S09_01_Bangladesh_Fields_Aerial_Closing.mp4",
+      "pexelsId": "17776646",
+      "originalTitle": "Beautiful Bangladeshi landscape",
+      "creator": " Arif  Rifat",
+      "creatorProfile": "https://www.pexels.com/@raf007/",
+      "creatorLocation": "Dhaka",
+      "sourcePage": "https://www.pexels.com/video/beautiful-bangladeshi-landscape-17776646/",
+      "downloadUrl": "https://videos.pexels.com/video-files/17776646/17776646-hd_1920_1080_60fps.mp4",
+      "license": "Pexels",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "acquiredDate": "2026-11-17",
+      "caveat": "Bangladesh explicitly identified in source metadata; not independently geolocated.",
+      "verification": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1920,
+            "height": 1080,
+            "r_frame_rate": "60000/1001"
+          }
+        ],
+        "format": {
+          "duration": "19.518333",
+          "size": "14020385"
+        }
+      },
+      "fullVideoDecodeCheck": "Passed: ffmpeg full video-stream decode, no reported errors",
+      "visualReview": "Midpoint preview frame inspected; not a full visual playback review"
+    }
+  },
+  {
+    "input": "F:\\KrishiBondhu\\87mJdtlB0ac_43-50s.mp4",
+    "stock": false,
+    "startSeconds": 1,
+    "selectedSeconds": 5,
+    "file": "clips/LOCAL_S01_Crop_Loss_News_Article_SUBTITLES_5s.mp4",
+    "caution": "Third-party article and subtitles visible; source rights unverified.",
+    "originalName": "87mJdtlB0ac_43-50s.mp4",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "30/1"
+        }
+      ],
+      "format": {
+        "start_time": "0.000000",
+        "duration": "5.000000",
+        "size": "6050667"
+      }
+    },
+    "atoms": [
+      "ftyp",
+      "moov",
+      "free",
+      "mdat"
+    ],
+    "seekChecks": [
+      {
+        "seconds": 4,
+        "result": "Decoded frame successfully from local file"
+      },
+      {
+        "seconds": 0.75,
+        "result": "Decoded frame successfully from local file"
+      },
+      {
+        "seconds": 2.5,
+        "result": "Decoded frame successfully from local file"
+      }
+    ],
+    "decodeCheck": "Full video/audio decode passed",
+    "keyframes": 10
+  },
+  {
+    "input": "F:\\KrishiBondhu\\0-2s_tsl1hnGnRDk.mp4",
+    "stock": false,
+    "startSeconds": 0,
+    "selectedSeconds": 2,
+    "file": "clips/LOCAL_S01_Field_Harvester_PORTRAIT_2s.mp4",
+    "caution": "Machinery; filming location unverified.",
+    "originalName": "0-2s_tsl1hnGnRDk.mp4",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 608,
+          "height": 1080,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "30/1"
+        }
+      ],
+      "format": {
+        "start_time": "0.000000",
+        "duration": "2.000000",
+        "size": "2668406"
+      }
+    },
+    "atoms": [
+      "ftyp",
+      "moov",
+      "free",
+      "mdat"
+    ],
+    "seekChecks": [
+      {
+        "seconds": 1.6,
+        "result": "Decoded frame successfully from local file"
+      },
+      {
+        "seconds": 0.3,
+        "result": "Decoded frame successfully from local file"
+      },
+      {
+        "seconds": 1,
+        "result": "Decoded frame successfully from local file"
+      }
+    ],
+    "decodeCheck": "Full video/audio decode passed",
+    "keyframes": 4
+  },
+  {
+    "input": "F:\\KrishiBondhu\\0-2s_Hsvio47Q-OU.mp4",
+    "stock": false,
+    "startSeconds": 0,
+    "selectedSeconds": 2,
+    "file": "clips/LOCAL_S01_Night_Crop_Harvester_PORTRAIT_2s.mp4",
+    "caution": "Night machinery; not disease or weather evidence.",
+    "originalName": "0-2s_Hsvio47Q-OU.mp4",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 608,
+          "height": 1080,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "30/1"
+        }
+      ],
+      "format": {
+        "start_time": "0.000000",
+        "duration": "2.000000",
+        "size": "1560157"
+      }
+    },
+    "atoms": [
+      "ftyp",
+      "moov",
+      "free",
+      "mdat"
+    ],
+    "seekChecks": [
+      {
+        "seconds": 1.6,
+        "result": "Decoded frame successfully from local file"
+      },
+      {
+        "seconds": 0.3,
+        "result": "Decoded frame successfully from local file"
+      },
+      {
+        "seconds": 1,
+        "result": "Decoded frame successfully from local file"
+      }
+    ],
+    "decodeCheck": "Full video/audio decode passed",
+    "keyframes": 4
+  },
+  {
+    "input": "F:\\KrishiBondhu\\-LvcQ-x-S9M_5m36-5m39.mp4",
+    "stock": false,
+    "startSeconds": 0,
+    "selectedSeconds": 3,
+    "file": "clips/LOCAL_S01_Rural_Road_Walking_WATERMARK_3s.mp4",
+    "caution": "Visible source watermark; source rights unverified.",
+    "originalName": "-LvcQ-x-S9M_5m36-5m39.mp4",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "30/1"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "r_frame_rate": "0/0"
+        }
+      ],
+      "format": {
+        "start_time": "0.000000",
+        "duration": "3.000000",
+        "size": "10076550"
+      }
+    },
+    "atoms": [
+      "ftyp",
+      "moov",
+      "free",
+      "mdat"
+    ],
+    "seekChecks": [
+      {
+        "seconds": 2.4000000000000004,
+        "result": "Decoded frame successfully from local file"
+      },
+      {
+        "seconds": 0.44999999999999996,
+        "result": "Decoded frame successfully from local file"
+      },
+      {
+        "seconds": 1.5,
+        "result": "Decoded frame successfully from local file"
+      }
+    ],
+    "decodeCheck": "Full video/audio decode passed",
+    "keyframes": 6
+  },
+  {
+    "input": "F:\\KrishiBondhu\\85kTHwJ1Ju8_18-25s.mp4",
+    "stock": false,
+    "startSeconds": 1,
+    "selectedSeconds": 5,
+    "file": "clips/LOCAL_S01_Sunrise_Field_Aerial_5s.mp4",
+    "caution": "Filming location and source rights unverified.",
+    "originalName": "85kTHwJ1Ju8_18-25s.mp4",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "30/1"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "r_frame_rate": "0/0"
+        }
+      ],
+      "format": {
+        "start_time": "0.000000",
+        "duration": "5.000000",
+        "size": "9455712"
+      }
+    },
+    "atoms": [
+      "ftyp",
+      "moov",
+      "free",
+      "mdat"
+    ],
+    "seekChecks": [
+      {
+        "seconds": 4,
+        "result": "Decoded frame successfully from local file"
+      },
+      {
+        "seconds": 0.75,
+        "result": "Decoded frame successfully from local file"
+      },
+      {
+        "seconds": 2.5,
+        "result": "Decoded frame successfully from local file"
+      }
+    ],
+    "decodeCheck": "Full video/audio decode passed",
+    "keyframes": 10
+  },
+  {
+    "input": "F:\\KrishiBondhu\\87mJdtlB0ac_22-26s.mp4",
+    "stock": false,
+    "startSeconds": 0,
+    "selectedSeconds": 4,
+    "file": "clips/LOCAL_S03_Damaged_Plant_Leaves_SUBTITLES_4s.mp4",
+    "caution": "Source subtitles visible; not a model prediction or rice-disease proof.",
+    "originalName": "87mJdtlB0ac_22-26s.mp4",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "30/1"
+        }
+      ],
+      "format": {
+        "start_time": "0.000000",
+        "duration": "4.000000",
+        "size": "5410921"
+      }
+    },
+    "atoms": [
+      "ftyp",
+      "moov",
+      "free",
+      "mdat"
+    ],
+    "seekChecks": [
+      {
+        "seconds": 3.2,
+        "result": "Decoded frame successfully from local file"
+      },
+      {
+        "seconds": 0.6,
+        "result": "Decoded frame successfully from local file"
+      },
+      {
+        "seconds": 2,
+        "result": "Decoded frame successfully from local file"
+      }
+    ],
+    "decodeCheck": "Full video/audio decode passed",
+    "keyframes": 8
+  },
+  {
+    "input": "F:\\KrishiBondhu\\0-3s_brjydihD7AA.mp4",
+    "stock": false,
+    "startSeconds": 0,
+    "selectedSeconds": 3,
+    "file": "clips/LOCAL_S03_Hand_Holding_Rice_Leaf_PORTRAIT_WATERMARK_3s.mp4",
+    "caution": "Visible source watermark; do not claim diagnosis from stock detail.",
+    "originalName": "0-3s_brjydihD7AA.mp4",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 608,
+          "height": 1080,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "30/1"
+        }
+      ],
+      "format": {
+        "start_time": "0.000000",
+        "duration": "3.000000",
+        "size": "1618439"
+      }
+    },
+    "atoms": [
+      "ftyp",
+      "moov",
+      "free",
+      "mdat"
+    ],
+    "seekChecks": [
+      {
+        "seconds": 2.4000000000000004,
+        "result": "Decoded frame successfully from local file"
+      },
+      {
+        "seconds": 0.44999999999999996,
+        "result": "Decoded frame successfully from local file"
+      },
+      {
+        "seconds": 1.5,
+        "result": "Decoded frame successfully from local file"
+      }
+    ],
+    "decodeCheck": "Full video/audio decode passed",
+    "keyframes": 6
+  },
+  {
+    "input": "F:\\KrishiBondhu\\0-3s_JYy1YXSTd1M.mp4",
+    "stock": false,
+    "startSeconds": 0,
+    "selectedSeconds": 3,
+    "file": "clips/LOCAL_S03_Hand_Inspecting_Green_Leaf_PORTRAIT_3s.mp4",
+    "caution": "Do not claim a specific disease from this image.",
+    "originalName": "0-3s_JYy1YXSTd1M.mp4",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 608,
+          "height": 1080,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "30/1"
+        }
+      ],
+      "format": {
+        "start_time": "0.000000",
+        "duration": "3.000000",
+        "size": "1099661"
+      }
+    },
+    "atoms": [
+      "ftyp",
+      "moov",
+      "free",
+      "mdat"
+    ],
+    "seekChecks": [
+      {
+        "seconds": 2.4000000000000004,
+        "result": "Decoded frame successfully from local file"
+      },
+      {
+        "seconds": 0.44999999999999996,
+        "result": "Decoded frame successfully from local file"
+      },
+      {
+        "seconds": 1.5,
+        "result": "Decoded frame successfully from local file"
+      }
+    ],
+    "decodeCheck": "Full video/audio decode passed",
+    "keyframes": 6
+  },
+  {
+    "input": "F:\\KrishiBondhu\\nziA33FrhoI_50-53s.mp4",
+    "stock": false,
+    "startSeconds": 0,
+    "selectedSeconds": 3,
+    "file": "clips/LOCAL_S05_Hand_Checking_Field_Soil_3s.mp4",
+    "caution": "Hands checking soil, not a laboratory analysis.",
+    "originalName": "nziA33FrhoI_50-53s.mp4",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "30/1"
+        }
+      ],
+      "format": {
+        "start_time": "0.000000",
+        "duration": "3.000000",
+        "size": "1476364"
+      }
+    },
+    "atoms": [
+      "ftyp",
+      "moov",
+      "free",
+      "mdat"
+    ],
+    "seekChecks": [
+      {
+        "seconds": 2.4000000000000004,
+        "result": "Decoded frame successfully from local file"
+      },
+      {
+        "seconds": 0.44999999999999996,
+        "result": "Decoded frame successfully from local file"
+      },
+      {
+        "seconds": 1.5,
+        "result": "Decoded frame successfully from local file"
+      }
+    ],
+    "decodeCheck": "Full video/audio decode passed",
+    "keyframes": 6
+  },
+  {
+    "input": "F:\\KrishiBondhu\\lgZBlD-TCFE_3m35-3m39.mp4",
+    "stock": false,
+    "startSeconds": 0,
+    "selectedSeconds": 4,
+    "file": "clips/LOCAL_S05_Seedlings_Growing_In_Soil_4s.mp4",
+    "caution": "Appears illustrative plant-growth footage, not soil testing.",
+    "originalName": "lgZBlD-TCFE_3m35-3m39.mp4",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 960,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "30/1"
+        }
+      ],
+      "format": {
+        "start_time": "0.000000",
+        "duration": "4.000000",
+        "size": "6778116"
+      }
+    },
+    "atoms": [
+      "ftyp",
+      "moov",
+      "free",
+      "mdat"
+    ],
+    "seekChecks": [
+      {
+        "seconds": 3.2,
+        "result": "Decoded frame successfully from local file"
+      },
+      {
+        "seconds": 0.6,
+        "result": "Decoded frame successfully from local file"
+      },
+      {
+        "seconds": 2,
+        "result": "Decoded frame successfully from local file"
+      }
+    ],
+    "decodeCheck": "Full video/audio decode passed",
+    "keyframes": 8
+  },
+  {
+    "input": "F:\\KrishiBondhu\\0-1s_9plwsyh6xaI.mp4",
+    "stock": false,
+    "startSeconds": 0,
+    "selectedSeconds": 1,
+    "file": "clips/LOCAL_S05_Young_Plants_In_Soil_PORTRAIT_1s.mp4",
+    "caution": "Portrait, only one second; not soil analysis.",
+    "originalName": "0-1s_9plwsyh6xaI.mp4",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 608,
+          "height": 1080,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "30/1"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "r_frame_rate": "0/0"
+        }
+      ],
+      "format": {
+        "start_time": "0.000000",
+        "duration": "1.000000",
+        "size": "539810"
+      }
+    },
+    "atoms": [
+      "ftyp",
+      "moov",
+      "free",
+      "mdat"
+    ],
+    "seekChecks": [
+      {
+        "seconds": 0.8,
+        "result": "Decoded frame successfully from local file"
+      },
+      {
+        "seconds": 0.15,
+        "result": "Decoded frame successfully from local file"
+      },
+      {
+        "seconds": 0.5,
+        "result": "Decoded frame successfully from local file"
+      }
+    ],
+    "decodeCheck": "Full video/audio decode passed",
+    "keyframes": 2
+  },
+  {
+    "input": "F:\\KrishiBondhu\\87mJdtlB0ac_2m16-2m23.mp4",
+    "stock": false,
+    "startSeconds": 1,
+    "selectedSeconds": 5,
+    "file": "clips/LOCAL_S07_Potatoes_In_Field_SUBTITLES_5s.mp4",
+    "caution": "Source subtitles visible; not market-price footage.",
+    "originalName": "87mJdtlB0ac_2m16-2m23.mp4",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "30/1"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "r_frame_rate": "0/0"
+        }
+      ],
+      "format": {
+        "start_time": "0.000000",
+        "duration": "5.000000",
+        "size": "4835334"
+      }
+    },
+    "atoms": [
+      "ftyp",
+      "moov",
+      "free",
+      "mdat"
+    ],
+    "seekChecks": [
+      {
+        "seconds": 4,
+        "result": "Decoded frame successfully from local file"
+      },
+      {
+        "seconds": 0.75,
+        "result": "Decoded frame successfully from local file"
+      },
+      {
+        "seconds": 2.5,
+        "result": "Decoded frame successfully from local file"
+      }
+    ],
+    "decodeCheck": "Full video/audio decode passed",
+    "keyframes": 10
+  },
+  {
+    "input": "F:\\KrishiBondhu\\lgZBlD-TCFE_1m01-1m06.mp4",
+    "stock": false,
+    "startSeconds": 0.0024999999999999467,
+    "selectedSeconds": 5,
+    "file": "clips/LOCAL_S09_Berries_On_Plant_WATERMARK_5s.mp4",
+    "caution": "Source logo visible; not rice or Bangladesh evidence.",
+    "originalName": "lgZBlD-TCFE_1m01-1m06.mp4",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 960,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "30/1"
+        }
+      ],
+      "format": {
+        "start_time": "0.000000",
+        "duration": "4.966667",
+        "size": "4038453"
+      }
+    },
+    "atoms": [
+      "ftyp",
+      "moov",
+      "free",
+      "mdat"
+    ],
+    "seekChecks": [
+      {
+        "seconds": 3.9733336,
+        "result": "Decoded frame successfully from local file"
+      },
+      {
+        "seconds": 0.74500005,
+        "result": "Decoded frame successfully from local file"
+      },
+      {
+        "seconds": 2.4833335,
+        "result": "Decoded frame successfully from local file"
+      }
+    ],
+    "decodeCheck": "Full video/audio decode passed",
+    "keyframes": 10
+  },
+  {
+    "input": "F:\\KrishiBondhu\\nziA33FrhoI_25-31s.mp4",
+    "stock": false,
+    "startSeconds": 0.5030000000000001,
+    "selectedSeconds": 5,
+    "file": "clips/LOCAL_S09_Warm_Light_Field_Aerial_5s.mp4",
+    "caution": "Filming location and source rights unverified.",
+    "originalName": "nziA33FrhoI_25-31s.mp4",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "30/1"
+        }
+      ],
+      "format": {
+        "start_time": "0.000000",
+        "duration": "5.000000",
+        "size": "4942826"
+      }
+    },
+    "atoms": [
+      "ftyp",
+      "moov",
+      "free",
+      "mdat"
+    ],
+    "seekChecks": [
+      {
+        "seconds": 4,
+        "result": "Decoded frame successfully from local file"
+      },
+      {
+        "seconds": 0.75,
+        "result": "Decoded frame successfully from local file"
+      },
+      {
+        "seconds": 2.5,
+        "result": "Decoded frame successfully from local file"
+      }
+    ],
+    "decodeCheck": "Full video/audio decode passed",
+    "keyframes": 10
+  }
+]

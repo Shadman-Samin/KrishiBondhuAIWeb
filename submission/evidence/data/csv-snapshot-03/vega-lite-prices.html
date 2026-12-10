@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KrishiBondhu Market Field Notes | Vega-Lite</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+:root{--bg-primary:#F3F5EF;--surface:#FFFFFF;--accent:#16A34A;--fg:#1D3327}
+*{box-sizing:border-box}body{margin:0;background:var(--bg-primary);color:var(--fg);font-family:Inter,sans-serif;line-height:1.6}
+main{max-width:1120px;margin:auto;padding:clamp(20px,4vw,56px)}header{border-left:4px solid var(--accent);padding-left:20px;margin-bottom:28px}
+.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-weight:600;color:#326746}
+h1{font-family:"Space Grotesk",sans-serif;font-size:clamp(30px,4vw,48px);letter-spacing:-.04em;line-height:1.1;margin:12px 0}
+h2{font-family:"Space Grotesk",sans-serif;font-size:22px;letter-spacing:-.03em;margin:0 0 8px}p{margin:8px 0}
+.metadata{display:flex;flex-wrap:wrap;gap:12px 32px;margin:24px 0;font-size:14px;font-variant-numeric:tabular-nums}
+section{padding:24px;background:var(--surface);border:1px solid #DCE4D7;margin-bottom:20px;min-width:0}
+#chart{width:100%;min-height:704px}.vega-embed{width:100%}.vega-embed svg{max-width:100%;height:auto}
+.table-scroll{max-height:560px;overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:14px;font-variant-numeric:tabular-nums}
+th{position:sticky;top:0;background:#EAF0E5;font-weight:600}th,td{padding:12px 14px;border-bottom:1px solid #E2E8DE;white-space:nowrap}
+td:nth-child(2){text-align:right}footer{font-size:13px;color:#45604C}a{color:#126E33}a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+@media(max-width:600px){section{padding:14px}header{padding-left:14px}.metadata{gap:8px 18px}}
+</style></head><body><main>
+<header><div class="eyebrow">KrishiBondhu / Local Research / Vega-Lite</div><h1>Market Field Notes</h1>
+<p>A source-dated price snapshot. Observation dates are not fetch dates.</p><p><strong>Source: local_csv. Fallback: none.</strong></p></header>
+<div class="metadata"><span><strong>22</strong> recorded rows</span><span>Source dates: <strong>2026-11-20 to 2026-11-20</strong></span>
+<span><strong>1</strong> distinct dates</span></div>
+<section><h2>Recorded Prices</h2><p>Each point is one archived row. Hover for its date, market, unit, and source.</p><div id="chart"></div></section>
+<section><h2>Source Table</h2><p>Price is BDT per recorded unit. No averaging, interpolation, or date replacement.</p><div class="table-scroll" tabindex="0" aria-label="Scrollable source price table">
+<table><thead><tr><th>Crop</th><th>Price (BDT)</th><th>Source Date</th><th>Market</th><th>Unit</th><th>Source</th></tr></thead><tbody><tr><td>Aman-Coarse</td><td>49.0</td><td>2026-11-20</td><td></td><td>kg</td><td>dam</td></tr><tr><td>Aman-Fine</td><td>73.5</td><td>2026-11-20</td><td></td><td>kg</td><td>dam</td></tr><tr><td>Aman-Medium</td><td>58.0</td><td>2026-11-20</td><td></td><td>kg</td><td>dam</td></tr><tr><td>Ata (packet)</td><td>59.5</td><td>2026-11-20</td><td></td><td>kg</td><td>dam</td></tr><tr><td>Beef</td><td>739.5</td><td>2026-11-20</td><td></td><td>kg</td><td>dam</td></tr><tr><td>Boro-Coarse</td><td>48.0</td><td>2026-11-20</td><td></td><td>kg</td><td>dam</td></tr><tr><td>Boro-Fine</td><td>68.0</td><td>2026-11-20</td><td></td><td>kg</td><td>dam</td></tr><tr><td>Boro-Medium</td><td>56.0</td><td>2026-11-20</td><td></td><td>kg</td><td>dam</td></tr><tr><td>Egg Farm-Red</td><td>47.5</td><td>2026-11-20</td><td></td><td>kg</td><td>dam</td></tr><tr><td>Farm-raised Hen</td><td>164.5</td><td>2026-11-20</td><td></td><td>kg</td><td>dam</td></tr><tr><td>Garlic-Imported</td><td>198.0</td><td>2026-11-20</td><td></td><td>kg</td><td>dam</td></tr><tr><td>Garlic-local</td><td>179.5</td><td>2026-11-20</td><td></td><td>kg</td><td>dam</td></tr><tr><td>Ginger-Imported</td><td>176.5</td><td>2026-11-20</td><td></td><td>kg</td><td>dam</td></tr><tr><td>Ginger-local</td><td>164.0</td><td>2026-11-20</td><td></td><td>kg</td><td>dam</td></tr><tr><td>Gram-Whole</td><td>87.5</td><td>2026-11-20</td><td></td><td>kg</td><td>dam</td></tr><tr><td>Green Chili</td><td>227.5</td><td>2026-11-20</td><td></td><td>kg</td><td>dam</td></tr><tr><td>Iodized Salt (Packed)</td><td>36.0</td><td>2026-11-20</td><td></td><td>kg</td><td>dam</td></tr><tr><td>Mung</td><td>125.0</td><td>2026-11-20</td><td></td><td>kg</td><td>dam</td></tr><tr><td>Mutton</td><td>1000.0</td><td>2026-11-20</td><td></td><td>kg</td><td>dam</td></tr><tr><td>Onion-local</td><td>62.0</td><td>2026-11-20</td><td></td><td>kg</td><td>dam</td></tr><tr><td>Soybean</td><td>164.0</td><td>2026-11-20</td><td></td><td>kg</td><td>dam</td></tr><tr><td>Sugar (Local)</td><td>133.5</td><td>2026-11-20</td><td></td><td>kg</td><td>dam</td></tr></tbody></table></div></section>
+<footer>Local CLI evidence only. Not a production bulk-upload UI, active schedule, trend, or economic forecast.</footer>
+</main><script src="https://cdn.jsdelivr.net/npm/vega@5.30.0"></script><script src="https://cdn.jsdelivr.net/npm/vega-lite@5.20.1"></script><script src="https://cdn.jsdelivr.net/npm/vega-embed@6.26.0"></script><script>vegaEmbed("#chart",{
+  "config": {
+    "view": {
+      "continuousWidth": 300,
+      "continuousHeight": 300,
+      "stroke": null
+    },
+    "axis": {
+      "labelColor": "#1D3327",
+      "titleColor": "#1D3327",
+      "gridColor": "#E2E8DE",
+      "labelFontSize": 13
+    },
+    "background": "#FFFFFF",
+    "font": "Inter",
+    "legend": {
+      "labelColor": "#1D3327",
+      "titleColor": "#1D3327",
+      "labelFontSize": 13
+    }
+  },
+  "data": {
+    "values": [
+      {
+        "crop": "Aman-Coarse",
+        "price": 49.0,
+        "date": "2026-11-20",
+        "market": "",
+        "unit": "kg",
+        "source": "dam"
+      },
+      {
+        "crop": "Aman-Fine",
+        "price": 73.5,
+        "date": "2026-11-20",
+        "market": "",
+        "unit": "kg",
+        "source": "dam"
+      },
+      {
+        "crop": "Aman-Medium",
+        "price": 58.0,
+        "date": "2026-11-20",
+        "market": "",
+        "unit": "kg",
+        "source": "dam"
+      },
+      {
+        "crop": "Ata (packet)",
+        "price": 59.5,
+        "date": "2026-11-20",
+        "market": "",
+        "unit": "kg",
+        "source": "dam"
+      },
+      {
+        "crop": "Beef",
+        "price": 739.5,
+        "date": "2026-11-20",
+        "market": "",
+        "unit": "kg",
+        "source": "dam"
+      },
+      {
+        "crop": "Boro-Coarse",
+        "price": 48.0,
+        "date": "2026-11-20",
+        "market": "",
+        "unit": "kg",
+        "source": "dam"
+      },
+      {
+        "crop": "Boro-Fine",
+        "price": 68.0,
+        "date": "2026-11-20",
+        "market": "",
+        "unit": "kg",
+        "source": "dam"
+      },
+      {
+        "crop": "Boro-Medium",
+        "price": 56.0,
+        "date": "2026-11-20",
+        "market": "",
+        "unit": "kg",
+        "source": "dam"
+      },
+      {
+        "crop": "Egg Farm-Red",
+        "price": 47.5,
+        "date": "2026-11-20",
+        "market": "",
+        "unit": "kg",
+        "source": "dam"
+      },
+      {
+        "crop": "Farm-raised Hen",
+        "price": 164.5,
+        "date": "2026-11-20",
+        "market": "",
+        "unit": "kg",
+        "source": "dam"
+      },
+      {
+        "crop": "Garlic-Imported",
+        "price": 198.0,
+        "date": "2026-11-20",
+        "market": "",
+        "unit": "kg",
+        "source": "dam"
+      },
+      {
+        "crop": "Garlic-local",
+        "price": 179.5,
+        "date": "2026-11-20",
+        "market": "",
+        "unit": "kg",
+        "source": "dam"
+      },
+      {
+        "crop": "Ginger-Imported",
+        "price": 176.5,
+        "date": "2026-11-20",
+        "market": "",
+        "unit": "kg",
+        "source": "dam"
+      },
+      {
+        "crop": "Ginger-local",
+        "price": 164.0,
+        "date": "2026-11-20",
+        "market": "",
+        "unit": "kg",
+        "source": "dam"
+      },
+      {
+        "crop": "Gram-Whole",
+        "price": 87.5,
+        "date": "2026-11-20",
+        "market": "",
+        "unit": "kg",
+        "source": "dam"
+      },
+      {
+        "crop": "Green Chili",
+        "price": 227.5,
+        "date": "2026-11-20",
+        "market": "",
+        "unit": "kg",
+        "source": "dam"
+      },
+      {
+        "crop": "Iodized Salt (Packed)",
+        "price": 36.0,
+        "date": "2026-11-20",
+        "market": "",
+        "unit": "kg",
+        "source": "dam"
+      },
+      {
+        "crop": "Mung",
+        "price": 125.0,
+        "date": "2026-11-20",
+        "market": "",
+        "unit": "kg",
+        "source": "dam"
+      },
+      {
+        "crop": "Mutton",
+        "price": 1000.0,
+        "date": "2026-11-20",
+        "market": "",
+        "unit": "kg",
+        "source": "dam"
+      },
+      {
+        "crop": "Onion-local",
+        "price": 62.0,
+        "date": "2026-11-20",
+        "market": "",
+        "unit": "kg",
+        "source": "dam"
+      },
+      {
+        "crop": "Soybean",
+        "price": 164.0,
+        "date": "2026-11-20",
+        "market": "",
+        "unit": "kg",
+        "source": "dam"
+      },
+      {
+        "crop": "Sugar (Local)",
+        "price": 133.5,
+        "date": "2026-11-20",
+        "market": "",
+        "unit": "kg",
+        "source": "dam"
+      }
+    ]
+  },
+  "mark": {
+    "type": "circle",
+    "opacity": 0.8,
+    "size": 80
+  },
+  "encoding": {
+    "color": {
+      "field": "date",
+      "legend": {
+        "orient": "bottom"
+      },
+      "scale": {
+        "range": [
+          "#16A34A",
+          "#1D3327",
+          "#8A5A24",
+          "#497A93",
+          "#7D5277",
+          "#536D30"
+        ]
+      },
+      "title": "Source date",
+      "type": "nominal"
+    },
+    "tooltip": [
+      {
+        "field": "crop",
+        "type": "nominal"
+      },
+      {
+        "field": "price",
+        "type": "quantitative"
+      },
+      {
+        "field": "date",
+        "title": "Source date",
+        "type": "nominal"
+      },
+      {
+        "field": "market",
+        "type": "nominal"
+      },
+      {
+        "field": "unit",
+        "type": "nominal"
+      },
+      {
+        "field": "source",
+        "type": "nominal"
+      }
+    ],
+    "x": {
+      "field": "price",
+      "scale": {
+        "zero": false
+      },
+      "title": "Price (BDT per recorded unit)",
+      "type": "quantitative"
+    },
+    "y": {
+      "field": "crop",
+      "sort": "ascending",
+      "title": null,
+      "type": "nominal"
+    }
+  },
+  "height": 604,
+  "width": "container",
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.20.1.json"
+},{actions:false,renderer:"svg"}).catch(error=>{document.getElementById("chart").textContent="Chart load failed: "+error.message;});</script></body></html>
