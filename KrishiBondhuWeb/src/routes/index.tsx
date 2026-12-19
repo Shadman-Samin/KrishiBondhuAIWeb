@@ -177,6 +177,8 @@ function MagneticButton({
       <a
         ref={ref as React.Ref<HTMLAnchorElement>}
         href={href}
+        target="_blank"
+        rel="noopener noreferrer"
         onMouseMove={handleMove}
         onMouseLeave={handleLeave}
         className={cls}
@@ -493,7 +495,11 @@ function Hero() {
               <MagneticButton size="lg" onClick={() => navigate({ to: "/login" })}>
                 {t("Get Started", "শুরু করুন")} <ArrowRight className="h-4 w-4" />
               </MagneticButton>
-              <MagneticButton size="lg" variant="outline">
+              <MagneticButton
+                size="lg"
+                variant="outline"
+                href="https://youtu.be/KZEimU8eRxo"
+              >
                 <Play className="h-4 w-4" /> {t("Watch Demo", "ডেমো দেখুন")}
               </MagneticButton>
             </div>
@@ -1601,7 +1607,9 @@ function CTA() {
                 {t("Get Started", "শুরু করুন")} <ArrowRight className="h-4 w-4" />
               </Link>
               <a
-                href="#"
+                href="https://youtu.be/KZEimU8eRxo"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/30 text-primary-foreground px-7 py-3.5 text-base font-medium hover:bg-primary-foreground/10 transition"
               >
                 <Play className="h-4 w-4" /> {t("Watch Demo", "ডেমো দেখুন")}
