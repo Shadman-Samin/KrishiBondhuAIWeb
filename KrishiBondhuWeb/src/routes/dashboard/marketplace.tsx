@@ -7,7 +7,6 @@ import { useFarm } from "@/lib/farm-context";
 import { MARKET_LISTINGS, type Listing } from "@/data/marketplace";
 import {
   calculateNetProceeds,
-  freshnessFor,
   historyRangeDays,
   marketSeriesKey,
   isCompatibleHistory,
@@ -87,6 +86,8 @@ function MarketplacePage() {
   const mounted = useRef(false);
   const [search, setSearch] = useState("");
   const [selected, setSelected] = useState<string | null>(null);
+  const [selectedCrop, setSelectedCrop] = useState<string | null>(null);
+  const [hoveredCrop, setHoveredCrop] = useState<string | null>(null);
   const [priceType, setPriceType] = useState("all");
   const [location, setLocation] = useState("all");
   const [history, setHistory] = useState<HistoryPoint[]>([]);
@@ -275,24 +276,34 @@ function MarketplacePage() {
   const locations = [
     ...new Set(rows.map((row) => row.market ?? row.upazila ?? row.district).filter(Boolean)),
   ] as string[];
-  const comparableMarkets =
-    selectedRow && (selectedRow.reportedDate || selectedRow.observedDate)
-      ? rows.filter(
-          (row) =>
-            row.crop === selectedRow.crop &&
-            row.reportedDate === selectedRow.reportedDate &&
-            row.unit === selectedRow.unit &&
-            row.grade === selectedRow.grade &&
-            row.priceType === selectedRow.priceType &&
-            row.source === selectedRow.source &&
-            row.currency === selectedRow.currency &&
-            row.granularity === selectedRow.granularity &&
-            row.isEstimated === selectedRow.isEstimated &&
-            row.isDemo === selectedRow.isDemo &&
-            row.observedDate === selectedRow.observedDate &&
-            (row.market || row.upazila || row.district),
-        )
-      : [];
+  const cropGroups = useMemo(() => {
+    const groups = new Map<string, MarketObservation[]>();
+    for (const row of visibleRows) {
+      const group = groups.get(row.crop);
+      if (group) group.push(row);
+      else groups.set(row.crop, [row]);
+    }
+    return [...groups.entries()].map(([crop, groupRows]) => {
+      const prices = groupRows.map((row) => row.price);
+      const units = new Set(groupRows.map((row) => row.unit).filter(Boolean));
+      const marketCount = new Set(
+        groupRows.map((row) => row.market ?? row.upazila ?? row.district).filter(Boolean),
+      ).size;
+      return {
+        crop,
+        cropBn: groupRows[0].cropBn,
+        rows: groupRows,
+        min: Math.min(...prices),
+        max: Math.max(...prices),
+        unit: units.size === 1 ? [...units][0] : "",
+        marketCount,
+      };
+    });
+  }, [visibleRows]);
+  const activeCropName = hoveredCrop ?? selectedCrop;
+  const activeCropRows = activeCropName
+    ? visibleRows.filter((row) => row.crop === activeCropName)
+    : [];
   const calculator =
     calculationUnit &&
     calculationPrice !== undefined &&
@@ -559,93 +570,122 @@ function MarketplacePage() {
               </div>
             ) : (
               <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
-                {visibleRows.slice(0, 32).map((row) => (
-                  <button
-                    type="button"
-                    key={marketSeriesKey(row)}
-                    onClick={() => {
-                      setSelected(marketSeriesKey(row));
-                      const rowLocation = row.market ?? row.upazila ?? row.district;
-                      if (rowLocation) setLocation(rowLocation);
-                    }}
-                    aria-pressed={selected === marketSeriesKey(row)}
-                    className={`rounded-2xl border p-4 text-left transition ${selected === marketSeriesKey(row) ? "border-primary/60 bg-primary/10" : "border-white/10 bg-background/30 hover:border-white/25"}`}
-                  >
-                    <div className="truncate text-sm font-medium">
-                      {t(row.crop, row.cropBn ?? row.crop)}
-                    </div>
-                    <div className="mt-1 text-xl font-bold font-display">
-                      ৳{row.price.toLocaleString("en-IN")}
-                    </div>
-                    <div className="mt-1 text-xs text-muted-foreground">
-                      {row.min != null && row.max != null ? `৳${row.min}–৳${row.max} · ` : ""}
-                      {row.unit || t("Unit unknown", "একক অজানা")}
-                      {row.market ? ` · ${row.market}` : ""}
-                    </div>
-                    <div className="mt-2 text-[11px] text-muted-foreground">
-                      {row.reportedDate
-                        ? `${t("Report", "প্রতিবেদন")}: ${dateLabel(row.reportedDate)}`
-                        : row.observedDate
-                          ? `${t("Observed / fetched", "পর্যবেক্ষিত / সংগ্রহ")}: ${dateLabel(row.observedDate)}`
-                          : t("Date unavailable", "তারিখ নেই")}
-                      {row.isEstimated ? ` · ${t("estimated", "আনুমানিক")}` : ""}
-                    </div>
-                    <div className="mt-1 text-[11px] text-muted-foreground">
-                      {[
-                        row.source,
-                        row.priceType || t("Price type unknown", "দরের ধরন অজানা"),
-                        row.grade,
-                        row.granularity,
-                      ]
-                        .filter(Boolean)
-                        .join(" · ")}
-                    </div>
-                    <div className="mt-1 text-[11px] text-muted-foreground">
-                      {statusCopy(
-                        freshnessFor({
-                          reportDate: row.reportedDate,
-                          isFallback: meta.isFallback,
-                          isDemo: row.isDemo,
-                        }),
-                        t,
-                      )}
-                    </div>
-                  </button>
-                ))}
+                {cropGroups.map((group) => {
+                  const isActive = activeCropName === group.crop;
+                  const unitLabel = group.unit || t("Unit unknown", "একক অজানা");
+                  return (
+                    <button
+                      type="button"
+                      key={group.crop}
+                      onClick={() => {
+                        const closing = selectedCrop === group.crop;
+                        setSelectedCrop(closing ? null : group.crop);
+                        if (closing) setHoveredCrop(null);
+                        setSelected((previous) =>
+                          group.rows.some((row) => marketSeriesKey(row) === previous)
+                            ? previous
+                            : marketSeriesKey(group.rows[0]),
+                        );
+                      }}
+                      onMouseEnter={() => setHoveredCrop(group.crop)}
+                      onMouseLeave={() =>
+                        setHoveredCrop((current) => (current === group.crop ? null : current))
+                      }
+                      aria-expanded={isActive}
+                      className={`rounded-2xl border p-4 text-left transition ${isActive ? "border-primary/60 bg-primary/10" : "border-white/10 bg-background/30 hover:border-white/25"}`}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="truncate text-sm font-medium">
+                          {t(group.crop, group.cropBn ?? group.crop)}
+                        </span>
+                        <ChevronDown
+                          className={`h-4 w-4 shrink-0 text-muted-foreground transition-transform ${isActive ? "rotate-180" : ""}`}
+                          aria-hidden="true"
+                        />
+                      </div>
+                      <div className="mt-1 text-xl font-bold font-display">
+                        {group.min === group.max
+                          ? `৳${group.min.toLocaleString("en-IN")}`
+                          : `৳${group.min.toLocaleString("en-IN")}–৳${group.max.toLocaleString("en-IN")}`}
+                      </div>
+                      <div className="mt-1 text-xs text-muted-foreground">
+                        {group.marketCount}{" "}
+                        {t(
+                          group.marketCount === 1 ? "location" : "locations",
+                          "অবস্থান",
+                        )}{" "}
+                        · {unitLabel}
+                      </div>
+                      <div className="mt-2 text-[11px] text-muted-foreground">
+                        {t(
+                          "Click or hover to see prices by location",
+                          "অবস্থান অনুযায়ী দর দেখতে ক্লিক বা হোভার করুন",
+                        )}
+                      </div>
+                    </button>
+                  );
+                })}
               </div>
             )}
-            {!loading && visibleRows.length > 32 && (
-              <p className="mt-3 text-xs text-muted-foreground">
-                {t(
-                  `Showing 32 of ${visibleRows.length} quotations. Refine the crop or location filter.`,
-                  `${visibleRows.length}টি দরের মধ্যে ৩২টি দেখানো হচ্ছে। ফসল বা অবস্থান ফিল্টার দিয়ে কমিয়ে নিন।`,
-                )}
-              </p>
-            )}
-            {comparableMarkets.length > 1 && (
+            {!loading && activeCropRows.length > 0 && (
               <div className="mt-4 rounded-xl border border-white/10 bg-background/20 p-4">
-                <h3 className="font-semibold">
-                  {t("Comparable market quotations", "তুলনাযোগ্য বাজারদর")}
-                </h3>
-                <p className="mt-1 text-xs text-muted-foreground">
-                  {t(
-                    "Same commodity, grade, unit, source, price type, and observation date.",
-                    "একই পণ্য, মান, একক, উৎস, দরের ধরন ও পর্যবেক্ষণের তারিখ।",
-                  )}
-                </p>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h3 className="font-semibold">
+                      {t("Prices by location", "অবস্থান অনুযায়ী দর")}:{" "}
+                      {t(activeCropRows[0].crop, activeCropRows[0].cropBn ?? activeCropRows[0].crop)}
+                    </h3>
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      {t(
+                        `${activeCropRows.length} quotations. Select a location to view its history and use it in the calculator.`,
+                        `${activeCropRows.length}টি দর। ইতিহাস দেখতে ও হিসাবে ব্যবহার করতে একটি অবস্থান বেছে নিন।`,
+                      )}
+                    </p>
+                  </div>
+                </div>
                 <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-                  {comparableMarkets.map((row) => (
-                    <div
-                      key={`${row.crop}-${row.market ?? row.upazila ?? row.district}-${row.date}`}
-                      className="flex items-center justify-between gap-3 rounded-lg border border-white/5 px-3 py-2 text-sm"
-                    >
-                      <span>{row.market ?? row.upazila ?? row.district}</span>
-                      <strong>
-                        ৳{row.price.toLocaleString("en-IN")} /{" "}
-                        {row.unit || t("unit unknown", "একক অজানা")}
-                      </strong>
-                    </div>
-                  ))}
+                  {activeCropRows.map((row) => {
+                    const key = marketSeriesKey(row);
+                    const rowLocation =
+                      row.market ??
+                      row.upazila ??
+                      row.district ??
+                      t("Unknown location", "অজানা অবস্থান");
+                    return (
+                      <button
+                        type="button"
+                        key={key}
+                        onClick={() => {
+                          setSelected(key);
+                          setSelectedCrop(row.crop);
+                        }}
+                        aria-pressed={selected === key}
+                        className={`flex flex-col gap-1 rounded-lg border px-3 py-2 text-left text-sm transition ${selected === key ? "border-primary/60 bg-primary/10" : "border-white/10 bg-background/25 hover:border-white/25"}`}
+                      >
+                        <span className="flex items-center justify-between gap-3">
+                          <span className="truncate font-medium">{rowLocation}</span>
+                          <strong className="shrink-0">
+                            ৳{row.price.toLocaleString("en-IN")} /{" "}
+                            {row.unit || t("unit unknown", "একক অজানা")}
+                          </strong>
+                        </span>
+                        <span className="text-[11px] text-muted-foreground">
+                          {[
+                            row.reportedDate || row.observedDate
+                              ? dateLabel(row.reportedDate || row.observedDate || "")
+                              : "",
+                            row.priceType,
+                            row.grade,
+                            row.min != null && row.max != null && row.min !== row.max
+                              ? `৳${row.min}–৳${row.max}`
+                              : "",
+                          ]
+                            .filter(Boolean)
+                            .join(" · ")}
+                        </span>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
             )}
